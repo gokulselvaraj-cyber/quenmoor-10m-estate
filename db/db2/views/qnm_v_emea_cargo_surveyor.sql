@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_SURVEYOR: read-only projection of emea cargo surveyor for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.CARGO_REF,
+         t.SETTLEMENT_DATE,
+         t.RATE_PCT,
+         t.STATUS_CODE,
+         t.INSURED_NAME,
+         t.PERIL_CODE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_SURVEYOR TO QNMREAD;

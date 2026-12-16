@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_PREMIUM: read-only projection of apac cargo premium for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.CARGO_REF,
+         t.VESSEL_NAME,
+         t.CONTACT_EMAIL,
+         t.SUM_INSURED,
+         t.REMARKS,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_PREMIUM TO QNMREAD;

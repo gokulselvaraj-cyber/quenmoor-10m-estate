@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_ROUTE: read-only projection of broker route for the portal and reporting
+CREATE VIEW QNM.V_BROKER_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.BROKER_REF,
+         t.LINE_COUNT,
+         t.CARGO_CLASS,
+         t.PORT_OF_DISCHARGE,
+         t.PERIL_CODE,
+         t.SETTLEMENT_DATE,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_ROUTE TO QNMREAD;

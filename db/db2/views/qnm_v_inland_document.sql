@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_DOCUMENT: read-only projection of inland document for the portal and reporting
+CREATE VIEW QNM.V_INLAND_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.INLAND_REF,
+         t.VOYAGE_REF,
+         t.GROSS_AMOUNT,
+         t.LIEN_FLAG,
+         t.SURVEYOR_REF,
+         t.VESSEL_NAME,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_DOCUMENT TO QNMREAD;

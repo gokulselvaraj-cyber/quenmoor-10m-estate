@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_CURRENCY: read-only projection of emea fleet currency for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.FLEET_REF,
+         t.LIEN_FLAG,
+         t.RESERVE_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.STATUS_CODE,
+         t.UPDATED_TS,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_CURRENCY TO QNMREAD;

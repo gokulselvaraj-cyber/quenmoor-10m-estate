@@ -1,0 +1,110 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- storage-renewal-edit: storage renewal for the monthly bordereau --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Storage Renewal" />
+</jsp:include>
+<div class="qnm-page qnm-storage-renewal">
+  <h1>Storage Renewal</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Renewal no</th>
+      <th>Storage ref</th>
+      <th>Port of loading</th>
+      <th>Container count</th>
+      <th>Updated ts</th>
+      <th>Voyage ref</th>
+      <th>Line count</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${storageRenewalList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.renewalNo}" /></td>
+          <td><c:out value="${row.storageRef}" /></td>
+          <td><c:out value="${row.portOfLoading}" /></td>
+          <td><c:out value="${row.containerCount}" /></td>
+          <td><fmt:formatDate value="${row.updatedTs}" pattern="dd MMM yyyy" /></td>
+          <td><c:out value="${row.voyageRef}" /></td>
+          <td><c:out value="${row.lineCount}" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <c:if test="${storageRenewal.deductibleAmount gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="storage-renewal.deductible-amount.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${storageRenewal.cargoClass == 'A'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${storageRenewal.cargoClass}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${storageRenewal.deductibleAmount gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="storage-renewal.deductible-amount.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="deductibleAmount">Deductible amount</label>
+    <input type="text" id="deductibleAmount" name="deductibleAmount" value="${fn:escapeXml(storageRenewal.deductibleAmount)}" />
+    <span class="hint"><fmt:message key="hint.deductible-amount" /></span>
+  </div>
+  <div class="qnm-field">
+    <label for="treatyRef">Treaty ref</label>
+    <input type="text" id="treatyRef" name="treatyRef" value="${fn:escapeXml(storageRenewal.treatyRef)}" />
+    <span class="hint"><fmt:message key="hint.treaty-ref" /></span>
+  </div>
+  <c:if test="${storageRenewal.storageRef gt 0}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="storage-renewal.storage-ref.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${storageRenewal.updatedTs == 'A'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${storageRenewal.updatedTs}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${storageRenewal.cargoClass gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="storage-renewal.cargo-class.notice" />
+    </div>
+  </c:if>
+  <c:if test="${storageRenewal.updatedTs gt 100}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="storage-renewal.updated-ts.notice" />
+    </div>
+  </c:if>
+  <c:if test="${storageRenewal.storageRef gt 100}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="storage-renewal.storage-ref.notice" />
+    </div>
+  </c:if>
+  <c:if test="${storageRenewal.lineCount gt 100}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="storage-renewal.line-count.notice" />
+    </div>
+  </c:if>
+  <c:if test="${storageRenewal.storageRef gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="storage-renewal.storage-ref.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${storageRenewal.voyageRef == 'N'}">
+      <span class="badge badge-ok">New</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${storageRenewal.voyageRef}</span>
+    </c:otherwise>
+  </c:choose>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

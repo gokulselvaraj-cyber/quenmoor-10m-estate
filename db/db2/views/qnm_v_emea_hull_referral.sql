@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_REFERRAL: read-only projection of emea hull referral for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.HULL_REF,
+         t.RESERVE_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.PRIORITY,
+         t.REMARKS,
+         t.CONTAINER_COUNT,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_REFERRAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_REFERRAL TO QNMREAD;

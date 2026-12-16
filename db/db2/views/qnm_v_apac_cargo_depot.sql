@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_DEPOT: read-only projection of apac cargo depot for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.CARGO_REF,
+         t.QUANTITY,
+         t.EFFECTIVE_DATE,
+         t.VOYAGE_REF,
+         t.CARGO_CLASS,
+         t.APPROVED_FLAG,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_DEPOT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_WARRANTY: read-only projection of marine warranty for the portal and reporting
+CREATE VIEW QNM.V_MARINE_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.MARINE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.BROKER_REF,
+         t.UPDATED_TS,
+         t.CARGO_CLASS,
+         t.STATUS_CODE,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_WARRANTY TO QNMREAD;

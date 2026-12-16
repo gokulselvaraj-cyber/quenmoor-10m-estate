@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_LEDGER: read-only projection of marine ledger for the portal and reporting
+CREATE VIEW QNM.V_MARINE_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.MARINE_REF,
+         t.BROKER_REF,
+         t.GROSS_WEIGHT_KG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CREATED_BY,
+         t.UPDATED_TS,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_LEDGER TO QNMREAD;

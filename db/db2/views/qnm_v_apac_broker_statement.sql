@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_STATEMENT: read-only projection of apac broker statement for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.BROKER_REF,
+         t.VOYAGE_REF,
+         t.COUNTRY_CODE,
+         t.SUM_INSURED,
+         t.APPROVED_FLAG,
+         t.LIEN_FLAG,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_STATEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_STATEMENT TO QNMREAD;

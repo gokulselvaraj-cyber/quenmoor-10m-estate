@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_BINDER: read-only projection of cargo binder for the portal and reporting
+CREATE VIEW QNM.V_CARGO_BINDER AS
+  SELECT t.BINDER_NO,
+         t.CARGO_REF,
+         t.CONTAINER_COUNT,
+         t.STATUS_CODE,
+         t.CONTACT_EMAIL,
+         t.REMARKS,
+         t.LINE_COUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_BINDER TO QNMREAD;

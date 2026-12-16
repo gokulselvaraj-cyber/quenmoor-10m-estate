@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_WARRANTY: read-only projection of transit warranty for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.TRANSIT_REF,
+         t.TAX_AMOUNT,
+         t.QUANTITY,
+         t.PORT_OF_DISCHARGE,
+         t.SUM_INSURED,
+         t.UPDATED_TS,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_WARRANTY TO QNMREAD;

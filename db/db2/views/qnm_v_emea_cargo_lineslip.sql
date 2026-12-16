@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_LINESLIP: read-only projection of emea cargo lineslip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.CARGO_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.COUNTRY_CODE,
+         t.SURVEYOR_REF,
+         t.STATUS_CODE,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_LINESLIP TO QNMREAD;

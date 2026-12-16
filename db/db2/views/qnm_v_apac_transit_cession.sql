@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_CESSION: read-only projection of apac transit cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_CESSION AS
+  SELECT t.CESSION_NO,
+         t.TRANSIT_REF,
+         t.PERIL_CODE,
+         t.RESERVE_AMOUNT,
+         t.VESSEL_NAME,
+         t.TREATY_REF,
+         t.PORT_OF_LOADING,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_CESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_CESSION TO QNMREAD;

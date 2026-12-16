@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_CLAUSE: read-only projection of apac hull clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.HULL_REF,
+         t.COUNTRY_CODE,
+         t.NET_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.TREATY_REF,
+         t.PORT_OF_DISCHARGE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_CLAUSE TO QNMREAD;

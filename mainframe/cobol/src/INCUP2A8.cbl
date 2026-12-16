@@ -1,0 +1,285 @@
+      * ==================================================================
+      * PROGRAM  : INCUP2A8
+      * ==================================================================
+      * SYSTEM   : QUENMOOR MARINE & CARGO - POLICY ADMINISTRATION
+      * PURPOSE  : THIS PROGRAM RE-RATES THE IBERIA CARGO INCIDENT FILE
+      * ------------------------------------------------------------------
+      * DATE        INIT  REQUEST   DESCRIPTION
+      * 2002.03.24  MWC   QN49630  TUNE CURSOR FETCH
+      * 2018.06.03  PLN   QN04627  TUNE CURSOR FETCH
+      * 2020.10.14  BGE   QN46675  REMOVE OBSOLETE BRANCH
+      * ==================================================================
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. INCUP2A8.
+       AUTHOR. QNM MARINE SYSTEMS.
+       DATE-WRITTEN. 1999-05-04.
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SOURCE-COMPUTER. IBM-ZSERIES.
+       OBJECT-COMPUTER. IBM-ZSERIES.
+       INPUT-OUTPUT SECTION.
+       FILE-CONTROL.
+           SELECT IN-FILE  ASSIGN TO INFILE
+                  ORGANIZATION IS SEQUENTIAL
+                  FILE STATUS IS WS-IN-STATUS.
+           SELECT OUT-FILE ASSIGN TO OUTFILE
+                  ORGANIZATION IS SEQUENTIAL
+                  FILE STATUS IS WS-OUT-STATUS.
+           SELECT ERR-FILE ASSIGN TO ERRFILE
+                  FILE STATUS IS WS-ERR-STATUS.
+
+       DATA DIVISION.
+       FILE SECTION.
+       FD  IN-FILE
+           RECORDING MODE IS F
+           BLOCK CONTAINS 0 RECORDS.
+           COPY INCC03BD.
+       FD  OUT-FILE
+           RECORDING MODE IS F
+           BLOCK CONTAINS 0 RECORDS.
+       01  OUT-REC                    PIC X(200).
+       FD  ERR-FILE
+           RECORDING MODE IS F.
+       01  ERR-REC                    PIC X(133).
+
+       WORKING-STORAGE SECTION.
+       01  WS-SWITCHES.
+           05  WS-EOF-SW               PIC X VALUE 'N'.
+               88  WS-EOF              VALUE 'Y'.
+           05  WS-FOUND-SW             PIC X VALUE 'Y'.
+               88  WS-NOT-FOUND        VALUE 'N'.
+       01  WS-STATUS-AREA.
+           05  WS-IN-STATUS            PIC XX VALUE '00'.
+           05  WS-OUT-STATUS            PIC XX VALUE '00'.
+           05  WS-ERR-STATUS            PIC XX VALUE '00'.
+       01  WS-COUNTERS.
+           05  WS-READ-CNT           PIC S9(9) COMP VALUE ZERO.
+           05  WS-WRITE-CNT          PIC S9(9) COMP VALUE ZERO.
+           05  WS-ERR-CNT            PIC S9(9) COMP VALUE ZERO.
+           05  WS-WARN-CNT           PIC S9(9) COMP VALUE ZERO.
+           05  WS-REFER-CNT          PIC S9(9) COMP VALUE ZERO.
+           05  WS-SQL-OK             PIC S9(9) COMP VALUE ZERO.
+       01  WS-WORK-AREAS.
+           05  WS-WORK-AMT             PIC S9(11)V99 COMP-3 VALUE ZERO.
+           05  WS-TOTAL-AMT            PIC S9(13)V99 COMP-3 VALUE ZERO.
+           05  WS-RATE-PCT             PIC S9(3)V9(4) COMP-3 VALUE ZERO.
+           05  WS-SHARE-PCT            PIC S9(3)V9(4) COMP-3 VALUE 100.
+           05  WS-DECISION             PIC X VALUE SPACE.
+           05  WS-ERR-CODE             PIC X(4).
+           05  WS-ERR-TEXT             PIC X(40).
+           05  WS-RETRY-CNT            PIC 9 VALUE ZERO.
+       01  WS-DATE-WORK.
+           05  WS-DATE-YYYY            PIC 9(4).
+           05  WS-DATE-MM              PIC 99.
+           05  WS-DATE-DD              PIC 99.
+           EXEC SQL INCLUDE SQLCA END-EXEC.
+       01  HV-RECORD-NO             PIC X(12).
+       01  HV-REFERENCE             PIC X(16).
+       01  HV-INCIDENT-NO              PIC X(12).
+       01  HV-CARGO-REF                PIC X(16).
+       01  HV-LIEN-FLAG                PIC X.
+       01  HV-SUM-INSURED              PIC S9(11)V99 COMP-3.
+       01  HV-DEDUCTIBLE-AMOUNT        PIC S9(11)V99 COMP-3.
+       01  HV-TAX-AMOUNT               PIC S9(11)V99 COMP-3.
+           EXEC SQL DECLARE C1 CURSOR FOR
+              SELECT INCIDENT_NO, CARGO_REF, LIEN_FLAG, SUM_INSURED
+                FROM QNM.IBERIA_CARGO_INCIDENT
+               WHERE STATUS_CODE = 'N'
+               ORDER BY INCIDENT_NO
+           END-EXEC.
+
+       PROCEDURE DIVISION.
+       0000-MAIN.
+           PERFORM 1000-INITIALISE
+           PERFORM 2000-PROCESS-RECORD UNTIL WS-EOF
+           PERFORM 9000-TERMINATE
+           STOP RUN.
+
+       1000-INITIALISE.
+      * THIS STEP REPORTS ON THE IBERIA CARGO INCIDENT WHEN THE VESSEL CHANGES FLAG
+           OPEN INPUT  IN-FILE
+                OUTPUT OUT-FILE ERR-FILE
+           IF WS-IN-STATUS NOT = '00'
+              DISPLAY 'INCUP2A8 OPEN FAILED, STATUS ' WS-IN-STATUS
+              MOVE 16 TO RETURN-CODE
+              STOP RUN
+           END-IF
+           PERFORM 1100-READ-INPUT.
+       1000-EXIT.
+           EXIT.
+
+       1100-READ-INPUT.
+           READ IN-FILE
+              AT END SET WS-EOF TO TRUE
+              NOT AT END ADD 1 TO WS-READ-CNT
+           END-READ.
+
+       2000-PROCESS-RECORD.
+           PERFORM 2100-VALIDATE-INCIDENT-NO
+           PERFORM 2200-VALIDATE-CARGO-REF
+           PERFORM 2300-VALIDATE-LIEN-FLAG
+           PERFORM 2400-VALIDATE-SUM-INSURED
+           PERFORM 2500-VALIDATE-DEDUCTIBLE-AMOUNT
+           PERFORM 2600-VALIDATE-TAX-AMOUNT
+           PERFORM 2700-VALIDATE-CONTACT-EMAIL
+           PERFORM 2800-VALIDATE-STATUS-CODE
+           PERFORM 2900-VALIDATE-PERIL-CODE
+           PERFORM 3000-VALIDATE-REMARKS
+           PERFORM 2900-WRITE-OUTPUT
+           PERFORM 1100-READ-INPUT.
+       2000-EXIT.
+           EXIT.
+
+       2900-WRITE-OUTPUT.
+           MOVE INCC03BD TO OUT-REC
+           WRITE OUT-REC
+           ADD 1 TO WS-WRITE-CNT.
+
+       2100-VALIDATE-INCIDENT-NO.
+           IF INCC-INCIDENT-NO = SPACES
+              MOVE 'E806' TO WS-ERR-CODE
+              MOVE 'INCIDENT NO IS MISSING' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+       2100-EXIT.
+           EXIT.
+
+       2200-VALIDATE-CARGO-REF.
+           IF INCC-CARGO-REF = SPACES
+              MOVE 'E347' TO WS-ERR-CODE
+              MOVE 'CARGO REF IS MISSING' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+       2200-EXIT.
+           EXIT.
+
+       2300-VALIDATE-LIEN-FLAG.
+           IF INCC-LIEN-FLAG NOT = 'Y' AND INCC-LIEN-FLAG NOT = 'N'
+              MOVE 'N' TO INCC-LIEN-FLAG
+           END-IF
+       2300-EXIT.
+           EXIT.
+
+       2400-VALIDATE-SUM-INSURED.
+           IF INCC-SUM-INSURED NOT NUMERIC
+              MOVE ZERO TO INCC-SUM-INSURED
+           END-IF
+           IF INCC-SUM-INSURED < ZERO
+              MOVE 'E914' TO WS-ERR-CODE
+              MOVE 'SUM INSURED NEGATIVE' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+           IF INCC-SUM-INSURED > 999999999
+              ADD 1 TO WS-WARN-CNT
+           END-IF
+       2400-EXIT.
+           EXIT.
+
+       2500-VALIDATE-DEDUCTIBLE-AMOUNT.
+           IF INCC-DEDUCTIBLE-AMOUNT NOT NUMERIC
+              MOVE ZERO TO INCC-DEDUCTIBLE-AMOUNT
+           END-IF
+           IF INCC-DEDUCTIBLE-AMOUNT < ZERO
+              MOVE 'E147' TO WS-ERR-CODE
+              MOVE 'DEDUCTIBLE AMOUNT NEGATIVE' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+           IF INCC-DEDUCTIBLE-AMOUNT > 99999
+              ADD 1 TO WS-WARN-CNT
+           END-IF
+       2500-EXIT.
+           EXIT.
+
+       2600-VALIDATE-TAX-AMOUNT.
+           IF INCC-TAX-AMOUNT NOT NUMERIC
+              MOVE ZERO TO INCC-TAX-AMOUNT
+           END-IF
+           IF INCC-TAX-AMOUNT < ZERO
+              MOVE 'E784' TO WS-ERR-CODE
+              MOVE 'TAX AMOUNT NEGATIVE' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+           IF INCC-TAX-AMOUNT > 25000000
+              ADD 1 TO WS-WARN-CNT
+           END-IF
+       2600-EXIT.
+           EXIT.
+
+       2700-VALIDATE-CONTACT-EMAIL.
+           IF INCC-CONTACT-EMAIL = SPACES
+              MOVE 'E689' TO WS-ERR-CODE
+              MOVE 'CONTACT EMAIL IS MISSING' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+       2700-EXIT.
+           EXIT.
+
+       2800-VALIDATE-STATUS-CODE.
+           IF INCC-STATUS-CODE = SPACES
+              MOVE 'E967' TO WS-ERR-CODE
+              MOVE 'STATUS CODE IS MISSING' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+           EVALUATE INCC-STATUS-CODE
+              WHEN 'USD' OR 'XOL' OR 'GBP'
+                 CONTINUE
+              WHEN OTHER
+                 MOVE 'E928' TO WS-ERR-CODE
+                 MOVE 'INVALID STATUS CODE' TO WS-ERR-TEXT
+                 PERFORM 8000-WRITE-ERROR
+           END-EVALUATE
+       2800-EXIT.
+           EXIT.
+
+       2900-VALIDATE-PERIL-CODE.
+           IF INCC-PERIL-CODE = SPACES
+              MOVE 'E712' TO WS-ERR-CODE
+              MOVE 'PERIL CODE IS MISSING' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+           EVALUATE INCC-PERIL-CODE
+              WHEN 'USD' OR 'EUR' OR 'NOR'
+                 CONTINUE
+              WHEN OTHER
+                 MOVE 'E809' TO WS-ERR-CODE
+                 MOVE 'INVALID PERIL CODE' TO WS-ERR-TEXT
+                 PERFORM 8000-WRITE-ERROR
+           END-EVALUATE
+       2900-EXIT.
+           EXIT.
+
+       3000-VALIDATE-REMARKS.
+           IF INCC-REMARKS = SPACES
+              MOVE 'E493' TO WS-ERR-CODE
+              MOVE 'REMARKS IS MISSING' TO WS-ERR-TEXT
+              PERFORM 8000-WRITE-ERROR
+           END-IF
+       3000-EXIT.
+           EXIT.
+
+       8000-WRITE-ERROR.
+           ADD 1 TO WS-ERR-CNT
+           STRING WS-ERR-CODE DELIMITED BY SIZE
+                  ' ' DELIMITED BY SIZE
+                  WS-ERR-TEXT DELIMITED BY SIZE
+                  INTO ERR-REC
+           WRITE ERR-REC.
+
+       8100-DEADLOCK-RETRY.
+           ADD 1 TO WS-RETRY-CNT
+           IF WS-RETRY-CNT > 3
+              PERFORM 8200-SQL-ERROR
+           END-IF.
+
+       8200-SQL-ERROR.
+           DISPLAY 'INCUP2A8 SQL ERROR, SQLCODE ' SQLCODE
+           MOVE 12 TO RETURN-CODE.
+
+       9000-TERMINATE.
+           CLOSE IN-FILE OUT-FILE ERR-FILE
+           DISPLAY 'INCUP2A8 RECORDS READ    ' WS-READ-CNT
+           DISPLAY 'INCUP2A8 RECORDS WRITTEN ' WS-WRITE-CNT
+           DISPLAY 'INCUP2A8 ERRORS          ' WS-ERR-CNT
+           IF WS-ERR-CNT > ZERO
+              MOVE 4 TO RETURN-CODE
+           END-IF.

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_CARRIER: read-only projection of emea marine carrier for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.MARINE_REF,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.NET_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_CARRIER TO QNMREAD;

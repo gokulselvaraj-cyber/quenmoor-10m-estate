@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_CARRIER: read-only projection of apac liability carrier for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.LIABILITY_REF,
+         t.INSURED_NAME,
+         t.PRIORITY,
+         t.RATE_PCT,
+         t.REMARKS,
+         t.PERIL_CODE,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_CARRIER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_LIMIT: read-only projection of emea liability limit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.LIABILITY_REF,
+         t.LINE_COUNT,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         t.GROSS_WEIGHT_KG,
+         t.SUM_INSURED,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_LIMIT TO QNMREAD;

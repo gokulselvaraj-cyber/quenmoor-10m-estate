@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_CARRIER: read-only projection of cargo carrier for the portal and reporting
+CREATE VIEW QNM.V_CARGO_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.CARGO_REF,
+         t.CARGO_CLASS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.TAX_AMOUNT,
+         t.SUM_INSURED,
+         t.CURRENCY_CODE,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_CARRIER TO QNMREAD;

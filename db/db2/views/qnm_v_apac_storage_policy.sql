@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_POLICY: read-only projection of apac storage policy for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_POLICY AS
+  SELECT t.POLICY_NO,
+         t.STORAGE_REF,
+         t.PORT_OF_LOADING,
+         t.PRIORITY,
+         t.VOYAGE_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.BROKER_REF,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_POLICY TO QNMREAD;

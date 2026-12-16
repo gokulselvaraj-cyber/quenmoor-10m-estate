@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_RATE: read-only projection of apac storage rate for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_RATE AS
+  SELECT t.RATE_NO,
+         t.STORAGE_REF,
+         t.BROKER_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.RESERVE_AMOUNT,
+         t.INSURED_NAME,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_RATE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_RATE TO QNMREAD;

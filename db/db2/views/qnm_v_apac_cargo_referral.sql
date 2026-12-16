@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_REFERRAL: read-only projection of apac cargo referral for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.CARGO_REF,
+         t.TREATY_REF,
+         t.CANCELLED_FLAG,
+         t.SUM_INSURED,
+         t.SETTLEMENT_DATE,
+         t.CREATED_BY,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_REFERRAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_REFERRAL TO QNMREAD;

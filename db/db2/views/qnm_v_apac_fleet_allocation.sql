@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_ALLOCATION: read-only projection of apac fleet allocation for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.FLEET_REF,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         t.TAX_AMOUNT,
+         t.CREATED_TS,
+         t.EXPIRY_DATE,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_ALLOCATION t
+   WHERE t.ALLOCATION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_ALLOCATION TO QNMREAD;

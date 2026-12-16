@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_SHIPMENT: read-only projection of apac project shipment for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.PROJECT_REF,
+         t.RATE_PCT,
+         t.EXPIRY_DATE,
+         t.PERIL_CODE,
+         t.VOYAGE_REF,
+         t.NET_AMOUNT,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_SHIPMENT TO QNMREAD;

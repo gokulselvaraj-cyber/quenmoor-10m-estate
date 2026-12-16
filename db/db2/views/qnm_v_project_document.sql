@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_DOCUMENT: read-only projection of project document for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.PROJECT_REF,
+         t.UPDATED_TS,
+         t.SUM_INSURED,
+         t.CREATED_BY,
+         t.PORT_OF_DISCHARGE,
+         t.NET_AMOUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_DOCUMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_DOCUMENT TO QNMREAD;

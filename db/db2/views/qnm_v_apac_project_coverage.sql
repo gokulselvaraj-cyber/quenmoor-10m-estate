@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_COVERAGE: read-only projection of apac project coverage for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.PROJECT_REF,
+         t.SUM_INSURED,
+         t.LINE_COUNT,
+         t.RESERVE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_COVERAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_COVERAGE TO QNMREAD;

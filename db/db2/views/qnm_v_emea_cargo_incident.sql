@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_INCIDENT: read-only projection of emea cargo incident for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.CARGO_REF,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         t.INSURED_NAME,
+         t.STATUS_CODE,
+         t.CONTAINER_COUNT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_INCIDENT TO QNMREAD;

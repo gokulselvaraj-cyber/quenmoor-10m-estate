@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_DOCUMENT: read-only projection of emea transit document for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.TRANSIT_REF,
+         t.UPDATED_TS,
+         t.GROSS_AMOUNT,
+         t.EXPIRY_DATE,
+         t.QUANTITY,
+         t.CANCELLED_FLAG,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_DOCUMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_DOCUMENT TO QNMREAD;

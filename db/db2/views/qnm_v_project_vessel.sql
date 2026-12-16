@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_VESSEL: read-only projection of project vessel for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.PROJECT_REF,
+         t.SURVEYOR_REF,
+         t.PRIORITY,
+         t.PORT_OF_LOADING,
+         t.QUANTITY,
+         t.COUNTRY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_VESSEL TO QNMREAD;

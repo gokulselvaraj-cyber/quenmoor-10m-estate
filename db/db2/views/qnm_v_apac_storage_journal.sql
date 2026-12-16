@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_JOURNAL: read-only projection of apac storage journal for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.STORAGE_REF,
+         t.COUNTRY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.RATE_PCT,
+         t.PRIORITY,
+         t.NET_AMOUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_JOURNAL TO QNMREAD;

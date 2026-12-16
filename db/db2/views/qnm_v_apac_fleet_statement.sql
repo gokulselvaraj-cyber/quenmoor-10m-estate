@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_STATEMENT: read-only projection of apac fleet statement for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.FLEET_REF,
+         t.STATUS_CODE,
+         t.CURRENCY_CODE,
+         t.SURVEYOR_REF,
+         t.VESSEL_NAME,
+         t.EFFECTIVE_DATE,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_STATEMENT t
+   WHERE t.STATEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_STATEMENT TO QNMREAD;

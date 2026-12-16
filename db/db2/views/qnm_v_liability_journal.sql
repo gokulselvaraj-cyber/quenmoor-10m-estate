@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_JOURNAL: read-only projection of liability journal for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.LIABILITY_REF,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         t.NET_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.CANCELLED_FLAG,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_JOURNAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_JOURNAL TO QNMREAD;

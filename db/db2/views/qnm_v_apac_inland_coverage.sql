@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_COVERAGE: read-only projection of apac inland coverage for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.INLAND_REF,
+         t.PORT_OF_DISCHARGE,
+         t.RATE_PCT,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.APPROVED_FLAG,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_COVERAGE TO QNMREAD;

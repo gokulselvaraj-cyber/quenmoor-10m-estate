@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_DOCUMENT: read-only projection of transit document for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.TRANSIT_REF,
+         t.APPROVED_FLAG,
+         t.PERIL_CODE,
+         t.CANCELLED_FLAG,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_DOCUMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_DOCUMENT TO QNMREAD;

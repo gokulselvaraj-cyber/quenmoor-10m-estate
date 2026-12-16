@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_CONTAINER: read-only projection of fleet container for the portal and reporting
+CREATE VIEW QNM.V_FLEET_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.FLEET_REF,
+         t.CONTAINER_COUNT,
+         t.VESSEL_NAME,
+         t.CURRENCY_CODE,
+         t.PORT_OF_LOADING,
+         t.CARGO_CLASS,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_CONTAINER TO QNMREAD;

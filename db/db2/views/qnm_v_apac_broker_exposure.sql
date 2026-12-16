@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_EXPOSURE: read-only projection of apac broker exposure for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.BROKER_REF,
+         t.PRIORITY,
+         t.PORT_OF_DISCHARGE,
+         t.RATE_PCT,
+         t.SURVEYOR_REF,
+         t.CONTAINER_COUNT,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_EXPOSURE TO QNMREAD;

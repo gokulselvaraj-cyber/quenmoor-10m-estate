@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_COMMISSION: read-only projection of marine commission for the portal and reporting
+CREATE VIEW QNM.V_MARINE_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.MARINE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.STATUS_CODE,
+         t.NET_AMOUNT,
+         t.REMARKS,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_COMMISSION t
+   WHERE t.COMMISSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_COMMISSION TO QNMREAD;

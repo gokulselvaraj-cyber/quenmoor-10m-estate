@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_VOYAGE: read-only projection of emea fleet voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.FLEET_REF,
+         t.UPDATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.NET_AMOUNT,
+         t.PERIL_CODE,
+         t.CREATED_TS,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_VOYAGE TO QNMREAD;

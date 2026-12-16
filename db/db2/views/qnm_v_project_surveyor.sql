@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_SURVEYOR: read-only projection of project surveyor for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.PROJECT_REF,
+         t.RESERVE_AMOUNT,
+         t.EXPIRY_DATE,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         t.CREATED_BY,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_SURVEYOR TO QNMREAD;

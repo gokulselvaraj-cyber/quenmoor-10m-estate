@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_REFERRAL: read-only projection of cargo referral for the portal and reporting
+CREATE VIEW QNM.V_CARGO_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.CARGO_REF,
+         t.PRIORITY,
+         t.REMARKS,
+         t.UPDATED_TS,
+         t.INSURED_NAME,
+         t.APPROVED_FLAG,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_REFERRAL TO QNMREAD;

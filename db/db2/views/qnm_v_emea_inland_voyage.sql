@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_VOYAGE: read-only projection of emea inland voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.INLAND_REF,
+         t.RESERVE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.TAX_AMOUNT,
+         t.PRIORITY,
+         t.SETTLEMENT_DATE,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_VOYAGE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_CURRENCY: read-only projection of project currency for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.PROJECT_REF,
+         t.CARGO_CLASS,
+         t.PORT_OF_DISCHARGE,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         t.VESSEL_NAME,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_CURRENCY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_LEDGER: read-only projection of apac broker ledger for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.CONTAINER_COUNT,
+         t.SURVEYOR_REF,
+         t.PORT_OF_DISCHARGE,
+         t.VOYAGE_REF,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_LEDGER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_LEDGER TO QNMREAD;

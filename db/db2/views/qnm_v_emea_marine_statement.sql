@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_STATEMENT: read-only projection of emea marine statement for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.MARINE_REF,
+         t.SURVEYOR_REF,
+         t.RATE_PCT,
+         t.CURRENCY_CODE,
+         t.QUANTITY,
+         t.CREATED_BY,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_STATEMENT t
+   WHERE t.STATEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_STATEMENT TO QNMREAD;

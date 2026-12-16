@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_SHIPMENT: read-only projection of apac fleet shipment for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.FLEET_REF,
+         t.LIEN_FLAG,
+         t.COUNTRY_CODE,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_SHIPMENT TO QNMREAD;

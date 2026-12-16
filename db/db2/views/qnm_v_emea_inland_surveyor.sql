@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_SURVEYOR: read-only projection of emea inland surveyor for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.INLAND_REF,
+         t.CREATED_TS,
+         t.PERIL_CODE,
+         t.REMARKS,
+         t.PORT_OF_DISCHARGE,
+         t.LIEN_FLAG,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_SURVEYOR TO QNMREAD;

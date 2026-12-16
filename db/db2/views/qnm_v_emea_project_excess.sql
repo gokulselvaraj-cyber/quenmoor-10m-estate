@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_EXCESS: read-only projection of emea project excess for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.PROJECT_REF,
+         t.VESSEL_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LIEN_FLAG,
+         t.CANCELLED_FLAG,
+         t.NET_AMOUNT,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_EXCESS t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_EXCESS TO QNMREAD;

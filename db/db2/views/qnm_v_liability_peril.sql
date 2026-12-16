@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_PERIL: read-only projection of liability peril for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_PERIL AS
+  SELECT t.PERIL_NO,
+         t.LIABILITY_REF,
+         t.TREATY_REF,
+         t.CONTACT_EMAIL,
+         t.REMARKS,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_PERIL TO QNMREAD;

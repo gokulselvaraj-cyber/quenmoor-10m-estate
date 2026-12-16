@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_BINDER: read-only projection of liability binder for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_BINDER AS
+  SELECT t.BINDER_NO,
+         t.LIABILITY_REF,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         t.CARGO_CLASS,
+         t.PRIORITY,
+         t.GROSS_WEIGHT_KG,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_BINDER TO QNMREAD;

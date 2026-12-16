@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_RETROCESSION: read-only projection of project retrocession for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_RETROCESSION AS
+  SELECT t.RETROCESSION_NO,
+         t.PROJECT_REF,
+         t.PERIL_CODE,
+         t.RATE_PCT,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.PORT_OF_LOADING,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_RETROCESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_RETROCESSION TO QNMREAD;

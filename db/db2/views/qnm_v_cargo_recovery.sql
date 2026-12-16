@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_RECOVERY: read-only projection of cargo recovery for the portal and reporting
+CREATE VIEW QNM.V_CARGO_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.CARGO_REF,
+         t.TAX_AMOUNT,
+         t.EXPIRY_DATE,
+         t.STATUS_CODE,
+         t.SUM_INSURED,
+         t.EFFECTIVE_DATE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_RECOVERY TO QNMREAD;

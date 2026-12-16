@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_COVERAGE: read-only projection of offshore coverage for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.OFFSHORE_REF,
+         t.UPDATED_TS,
+         t.CONTAINER_COUNT,
+         t.LIEN_FLAG,
+         t.GROSS_AMOUNT,
+         t.STATUS_CODE,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_COVERAGE TO QNMREAD;

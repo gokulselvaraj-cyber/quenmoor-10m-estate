@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_CARRIER: read-only projection of project carrier for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.PROJECT_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LIEN_FLAG,
+         t.VOYAGE_REF,
+         t.CURRENCY_CODE,
+         t.PRIORITY,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_CARRIER TO QNMREAD;

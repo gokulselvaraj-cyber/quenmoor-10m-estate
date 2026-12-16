@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_ALLOCATION: read-only projection of emea fleet allocation for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.FLEET_REF,
+         t.CREATED_BY,
+         t.CARGO_CLASS,
+         t.VOYAGE_REF,
+         t.UPDATED_TS,
+         t.PRIORITY,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_ALLOCATION t
+   WHERE t.ALLOCATION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_ALLOCATION TO QNMREAD;

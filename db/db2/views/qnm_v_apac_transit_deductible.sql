@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_DEDUCTIBLE: read-only projection of apac transit deductible for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.TRANSIT_REF,
+         t.RESERVE_AMOUNT,
+         t.QUANTITY,
+         t.CANCELLED_FLAG,
+         t.VESSEL_NAME,
+         t.LIEN_FLAG,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_DEDUCTIBLE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_DEDUCTIBLE TO QNMREAD;

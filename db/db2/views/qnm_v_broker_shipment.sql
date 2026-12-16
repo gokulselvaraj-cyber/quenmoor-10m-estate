@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_SHIPMENT: read-only projection of broker shipment for the portal and reporting
+CREATE VIEW QNM.V_BROKER_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         t.PRIORITY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_SHIPMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_SHIPMENT TO QNMREAD;

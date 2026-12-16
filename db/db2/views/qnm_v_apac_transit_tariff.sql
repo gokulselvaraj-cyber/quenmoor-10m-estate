@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_TARIFF: read-only projection of apac transit tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.TRANSIT_REF,
+         t.CREATED_BY,
+         t.TAX_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_TARIFF t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_TARIFF TO QNMREAD;

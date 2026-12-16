@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_JOURNAL: read-only projection of apac inland journal for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.INLAND_REF,
+         t.TREATY_REF,
+         t.VOYAGE_REF,
+         t.CONTAINER_COUNT,
+         t.COUNTRY_CODE,
+         t.SETTLEMENT_DATE,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_JOURNAL TO QNMREAD;

@@ -1,0 +1,87 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- cargo-exclusion-edit: cargo exclusion so finance can reconcile --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Cargo Exclusion" />
+</jsp:include>
+<div class="qnm-page qnm-cargo-exclusion">
+  <h1>Cargo Exclusion</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Exclusion no</th>
+      <th>Cargo ref</th>
+      <th>Net amount</th>
+      <th>Created ts</th>
+      <th>Peril code</th>
+      <th>Container count</th>
+      <th>Approved flag</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${cargoExclusionList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.exclusionNo}" /></td>
+          <td><c:out value="${row.cargoRef}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.netAmount}" type="currency" currencySymbol="" /></td>
+          <td><fmt:formatDate value="${row.createdTs}" pattern="dd MMM yyyy" /></td>
+          <td><c:out value="${row.perilCode}" /></td>
+          <td><c:out value="${row.containerCount}" /></td>
+          <td><c:out value="${row.approvedFlag}" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <c:if test="${cargoExclusion.cargoRef gt 5000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="cargo-exclusion.cargo-ref.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${cargoExclusion.brokerRef == 'N'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${cargoExclusion.brokerRef}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${cargoExclusion.containerCount gt 5000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="cargo-exclusion.container-count.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${cargoExclusion.cargoRef == 'C'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${cargoExclusion.cargoRef}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${cargoExclusion.taxAmount gt 100}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="cargo-exclusion.tax-amount.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="reserveAmount">Reserve amount</label>
+    <input type="text" id="reserveAmount" name="reserveAmount" value="${fn:escapeXml(cargoExclusion.reserveAmount)}" />
+    <span class="hint"><fmt:message key="hint.reserve-amount" /></span>
+  </div>
+  <c:if test="${cargoExclusion.perilCode gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="cargo-exclusion.peril-code.notice" />
+    </div>
+  </c:if>
+  <c:if test="${cargoExclusion.exclusionNo gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="cargo-exclusion.exclusion-no.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="createdTs">Created ts</label>
+    <input type="text" id="createdTs" name="createdTs" value="${fn:escapeXml(cargoExclusion.createdTs)}" />
+    <span class="hint"><fmt:message key="hint.created-ts" /></span>
+  </div>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

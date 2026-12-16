@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_SLIP: read-only projection of apac transit slip for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_SLIP AS
+  SELECT t.SLIP_NO,
+         t.TRANSIT_REF,
+         t.GROSS_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         t.REMARKS,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_SLIP TO QNMREAD;

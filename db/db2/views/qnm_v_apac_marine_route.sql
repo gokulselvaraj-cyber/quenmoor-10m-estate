@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_ROUTE: read-only projection of apac marine route for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.MARINE_REF,
+         t.VOYAGE_REF,
+         t.LINE_COUNT,
+         t.CONTAINER_COUNT,
+         t.PORT_OF_DISCHARGE,
+         t.EXPIRY_DATE,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_ROUTE TO QNMREAD;

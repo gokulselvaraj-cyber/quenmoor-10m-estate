@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_LEDGER: read-only projection of emea marine ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.MARINE_REF,
+         t.CREATED_BY,
+         t.CARGO_CLASS,
+         t.PORT_OF_DISCHARGE,
+         t.NET_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_LEDGER TO QNMREAD;

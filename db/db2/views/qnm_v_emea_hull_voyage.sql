@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_VOYAGE: read-only projection of emea hull voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.HULL_REF,
+         t.VOYAGE_REF,
+         t.CONTAINER_COUNT,
+         t.RATE_PCT,
+         t.RESERVE_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_VOYAGE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_RESERVE: read-only projection of emea hull reserve for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.HULL_REF,
+         t.GROSS_AMOUNT,
+         t.VESSEL_NAME,
+         t.CANCELLED_FLAG,
+         t.VOYAGE_REF,
+         t.PORT_OF_LOADING,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_RESERVE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_RESERVE TO QNMREAD;

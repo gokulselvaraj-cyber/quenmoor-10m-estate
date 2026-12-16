@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_RENEWAL: read-only projection of apac offshore renewal for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.OFFSHORE_REF,
+         t.INSURED_NAME,
+         t.CARGO_CLASS,
+         t.CREATED_BY,
+         t.RATE_PCT,
+         t.EFFECTIVE_DATE,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_RENEWAL TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_QUOTE: read-only projection of apac cargo quote for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.CARGO_REF,
+         t.CONTACT_EMAIL,
+         t.APPROVED_FLAG,
+         t.INSURED_NAME,
+         t.PRIORITY,
+         t.SURVEYOR_REF,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_QUOTE TO QNMREAD;

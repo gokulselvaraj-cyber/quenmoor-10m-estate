@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_MANIFEST: read-only projection of apac marine manifest for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.MARINE_REF,
+         t.LINE_COUNT,
+         t.RESERVE_AMOUNT,
+         t.REMARKS,
+         t.GROSS_WEIGHT_KG,
+         t.VESSEL_NAME,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_MANIFEST TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_RENEWAL: read-only projection of transit renewal for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.TRANSIT_REF,
+         t.SURVEYOR_REF,
+         t.APPROVED_FLAG,
+         t.STATUS_CODE,
+         t.UPDATED_TS,
+         t.TAX_AMOUNT,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_RENEWAL TO QNMREAD;

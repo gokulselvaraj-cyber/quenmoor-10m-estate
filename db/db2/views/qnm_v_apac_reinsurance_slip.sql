@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_REINSURANCE_SLIP: read-only projection of apac reinsurance slip for the portal and reporting
+CREATE VIEW QNM.V_APAC_REINSURANCE_SLIP AS
+  SELECT t.SLIP_NO,
+         t.REINSURANCE_REF,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         t.STATUS_CODE,
+         t.EFFECTIVE_DATE,
+         t.APPROVED_FLAG,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_REINSURANCE_SLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_REINSURANCE_SLIP TO QNMREAD;

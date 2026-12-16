@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_VOYAGE: read-only projection of apac transit voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.TRANSIT_REF,
+         t.QUANTITY,
+         t.LIEN_FLAG,
+         t.UPDATED_TS,
+         t.REMARKS,
+         t.GROSS_AMOUNT,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_VOYAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_VOYAGE TO QNMREAD;

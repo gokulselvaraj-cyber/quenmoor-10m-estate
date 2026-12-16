@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_BORDEREAU: read-only projection of apac inland bordereau for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.INLAND_REF,
+         t.APPROVED_FLAG,
+         t.CARGO_CLASS,
+         t.SUM_INSURED,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_BORDEREAU TO QNMREAD;

@@ -1,0 +1,324 @@
+VERSION 5.00
+Object = "{831FDD16-0C5C-11D2-A9FC-0000F8754DA1}#2.0#0"; "MSCOMCTL.OCX"
+Begin VB.Form frmEmeaHullTariffBrowse 
+   Caption         =   "Emea Hull Tariff"
+   ClientHeight    =   4080
+   ClientLeft      =   60
+   ClientTop       =   345
+   ClientWidth     =   7500
+   LinkTopic       =   "frmEmeaHullTariffBrowse"
+   MaxButton       =   0   'False
+   ScaleHeight     =   4080
+   StartUpPosition =   2  'CenterScreen
+   Begin VB.Label lblTariffNo 
+      Caption         =   "Tariff no:"
+      Height          =   255
+      Left            =   240
+      Top             =   240
+      Width           =   1815
+   End
+   Begin VB.TextBox txtTariffNo 
+      Height          =   285
+      Left            =   2160
+      TabIndex        =   0
+      Top             =   240
+      Width           =   3600
+   End
+   Begin VB.Label lblHullRef 
+      Caption         =   "Hull ref:"
+      Height          =   255
+      Left            =   240
+      Top             =   720
+      Width           =   1815
+   End
+   Begin VB.TextBox txtHullRef 
+      Height          =   285
+      Left            =   2160
+      TabIndex        =   1
+      Top             =   720
+      Width           =   3600
+   End
+   Begin VB.Label lblRatePct 
+      Caption         =   "Rate pct:"
+      Height          =   255
+      Left            =   240
+      Top             =   1200
+      Width           =   1815
+   End
+   Begin VB.TextBox txtRatePct 
+      Height          =   285
+      Left            =   2160
+      TabIndex        =   2
+      Top             =   1200
+      Width           =   1800
+   End
+   Begin VB.Label lblLineCount 
+      Caption         =   "Line count:"
+      Height          =   255
+      Left            =   240
+      Top             =   1680
+      Width           =   1815
+   End
+   Begin VB.TextBox txtLineCount 
+      Height          =   285
+      Left            =   2160
+      TabIndex        =   3
+      Top             =   1680
+      Width           =   2400
+   End
+   Begin VB.Label lblVesselName 
+      Caption         =   "Vessel name:"
+      Height          =   255
+      Left            =   240
+      Top             =   2160
+      Width           =   1815
+   End
+   Begin VB.TextBox txtVesselName 
+      Height          =   285
+      Left            =   2160
+      TabIndex        =   4
+      Top             =   2160
+      Width           =   3600
+   End
+   Begin VB.Label lblBrokerRef 
+      Caption         =   "Broker ref:"
+      Height          =   255
+      Left            =   240
+      Top             =   2640
+      Width           =   1815
+   End
+   Begin VB.TextBox txtBrokerRef 
+      Height          =   285
+      Left            =   2160
+      TabIndex        =   5
+      Top             =   2640
+      Width           =   3600
+   End
+   Begin VB.CommandButton cmdSave 
+      Caption         =   "&Save"
+      Height          =   375
+      Left            =   4200
+      TabIndex        =   6
+      Top             =   3120
+      Width           =   1215
+   End
+   Begin VB.CommandButton cmdCancel 
+      Caption         =   "&Cancel"
+      Height          =   375
+      Left            =   5500
+      TabIndex        =   7
+      Top             =   3120
+      Width           =   1215
+   End
+End
+Attribute VB_Name = "frmEmeaHullTariffBrowse"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = False
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Explicit
+
+Private m_PolicyNo As String
+Private m_SumAmount As Currency
+Private m_EffectiveOn As Date
+Private m_TariffNo As String
+Private m_HullRef As String
+Private m_RatePct As String
+Private m_LineCount As String
+Private m_VesselName As String
+Private m_BrokerRef As String
+Private m_SumInsured As String
+Private m_GrossWeightKg As String
+Private m_Dirty As Boolean
+
+'------------------------------------------------------------
+' Routine allocates emea hull tariff once the treaty year rolls over
+' Changed: 2016-12-05 AJS
+'------------------------------------------------------------
+Private Sub Form_Load()
+    On Error GoTo ErrHandler
+    Me.Caption = "Emea Hull Tariff - " & modSession.CurrentUser
+    m_Dirty = False
+    Exit Sub
+ErrHandler:
+    LogError "Form_Load", Err.Number, Err.Description
+End Sub
+
+Private Sub cmdSave_Click()
+    If Not ValidateAll() Then Exit Sub
+    If SaveRecord() Then
+        m_Dirty = False
+        Unload Me
+    End If
+End Sub
+
+Private Sub cmdCancel_Click()
+    If m_Dirty Then
+        If MsgBox("Discard changes?", vbYesNo + vbQuestion, App.Title) = vbNo Then Exit Sub
+    End If
+    Unload Me
+End Sub
+
+Private Function ValidateAll() As Boolean
+    ValidateAll = False
+    If Not ValidateTariffNo() Then Exit Function
+    If Not ValidateHullRef() Then Exit Function
+    If Not ValidateRatePct() Then Exit Function
+    If Not ValidateLineCount() Then Exit Function
+    If Not ValidateVesselName() Then Exit Function
+    If Not ValidateBrokerRef() Then Exit Function
+    ValidateAll = True
+End Function
+
+Private Function SaveRecord() As Boolean
+    Dim cn As ADODB.Connection
+    On Error GoTo ErrHandler
+    Set cn = modDatabase.OpenConnection()
+    cn.BeginTrans
+    cn.Execute "UPDATE EMEA_HULL_TARIFF SET HULL_REF = '" & Replace(txtHullRef.Text, "'", "''") & "' WHERE TARIFF_NO = '" & m_TariffNo & "'"
+    cn.CommitTrans
+    SaveRecord = True
+    Exit Function
+ErrHandler:
+    cn.RollbackTrans
+    LogError "SaveRecord", Err.Number, Err.Description
+End Function
+
+Private Sub txtTariffNo_Change()
+    m_Dirty = True
+End Sub
+
+Private Sub txtHullRef_Change()
+    m_Dirty = True
+End Sub
+
+Private Sub txtRatePct_Change()
+    m_Dirty = True
+End Sub
+
+Private Sub txtLineCount_Change()
+    m_Dirty = True
+End Sub
+
+Private Sub txtVesselName_Change()
+    m_Dirty = True
+End Sub
+
+Private Sub txtBrokerRef_Change()
+    m_Dirty = True
+End Sub
+
+Private Function ValidateTariffNo() As Boolean
+    On Error GoTo ErrHandler
+    ValidateTariffNo = False
+    If Len(Trim$(txtTariffNo.Text)) = 0 Then
+        MsgBox "Tariff no is required.", vbExclamation, App.Title
+        txtTariffNo.SetFocus
+        Exit Function
+    End If
+    If Len(txtTariffNo.Text) > 12 Then
+        MsgBox "Tariff no may not exceed 12 characters.", vbExclamation
+        Exit Function
+    End If
+    ValidateTariffNo = True
+    Exit Function
+ErrHandler:
+    LogError "ValidateTariffNo", Err.Number, Err.Description
+    ValidateTariffNo = False
+End Function
+
+Private Function ValidateHullRef() As Boolean
+    On Error GoTo ErrHandler
+    ValidateHullRef = False
+    If Len(Trim$(txtHullRef.Text)) = 0 Then
+        MsgBox "Hull ref is required.", vbExclamation, App.Title
+        txtHullRef.SetFocus
+        Exit Function
+    End If
+    If Len(txtHullRef.Text) > 16 Then
+        MsgBox "Hull ref may not exceed 16 characters.", vbExclamation
+        Exit Function
+    End If
+    ValidateHullRef = True
+    Exit Function
+ErrHandler:
+    LogError "ValidateHullRef", Err.Number, Err.Description
+    ValidateHullRef = False
+End Function
+
+Private Function ValidateRatePct() As Boolean
+    On Error GoTo ErrHandler
+    ValidateRatePct = False
+    If Not IsNumeric(txtRatePct.Text) Then
+        MsgBox "Rate pct must be a number.", vbExclamation
+        txtRatePct.SetFocus
+        Exit Function
+    End If
+    If CCur(txtRatePct.Text) < 0 Or CCur(txtRatePct.Text) > 99999 Then
+        MsgBox "Rate pct is out of range.", vbExclamation
+        Exit Function
+    End If
+    ValidateRatePct = True
+    Exit Function
+ErrHandler:
+    LogError "ValidateRatePct", Err.Number, Err.Description
+    ValidateRatePct = False
+End Function
+
+Private Function ValidateLineCount() As Boolean
+    On Error GoTo ErrHandler
+    ValidateLineCount = False
+    If Not IsNumeric(txtLineCount.Text) Then
+        MsgBox "Line count must be a number.", vbExclamation
+        txtLineCount.SetFocus
+        Exit Function
+    End If
+    If CCur(txtLineCount.Text) < 0 Or CCur(txtLineCount.Text) > 50000000 Then
+        MsgBox "Line count is out of range.", vbExclamation
+        Exit Function
+    End If
+    ValidateLineCount = True
+    Exit Function
+ErrHandler:
+    LogError "ValidateLineCount", Err.Number, Err.Description
+    ValidateLineCount = False
+End Function
+
+Private Function ValidateVesselName() As Boolean
+    On Error GoTo ErrHandler
+    ValidateVesselName = False
+    If Len(Trim$(txtVesselName.Text)) = 0 Then
+        MsgBox "Vessel name is required.", vbExclamation, App.Title
+        txtVesselName.SetFocus
+        Exit Function
+    End If
+    If Len(txtVesselName.Text) > 40 Then
+        MsgBox "Vessel name may not exceed 40 characters.", vbExclamation
+        Exit Function
+    End If
+    ValidateVesselName = True
+    Exit Function
+ErrHandler:
+    LogError "ValidateVesselName", Err.Number, Err.Description
+    ValidateVesselName = False
+End Function
+
+Private Function ValidateBrokerRef() As Boolean
+    On Error GoTo ErrHandler
+    ValidateBrokerRef = False
+    If Len(Trim$(txtBrokerRef.Text)) = 0 Then
+        MsgBox "Broker ref is required.", vbExclamation, App.Title
+        txtBrokerRef.SetFocus
+        Exit Function
+    End If
+    If Len(txtBrokerRef.Text) > 14 Then
+        MsgBox "Broker ref may not exceed 14 characters.", vbExclamation
+        Exit Function
+    End If
+    ValidateBrokerRef = True
+    Exit Function
+ErrHandler:
+    LogError "ValidateBrokerRef", Err.Number, Err.Description
+    ValidateBrokerRef = False
+End Function
+

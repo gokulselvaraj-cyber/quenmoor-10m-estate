@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_PREMIUM: read-only projection of offshore premium for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.OFFSHORE_REF,
+         t.STATUS_CODE,
+         t.CONTACT_EMAIL,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.TREATY_REF,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_PREMIUM TO QNMREAD;

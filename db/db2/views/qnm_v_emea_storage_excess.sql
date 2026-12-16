@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_EXCESS: read-only projection of emea storage excess for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.STORAGE_REF,
+         t.UPDATED_TS,
+         t.CURRENCY_CODE,
+         t.SUM_INSURED,
+         t.CARGO_CLASS,
+         t.QUANTITY,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_EXCESS TO QNMREAD;

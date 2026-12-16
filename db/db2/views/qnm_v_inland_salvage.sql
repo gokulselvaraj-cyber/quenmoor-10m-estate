@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_SALVAGE: read-only projection of inland salvage for the portal and reporting
+CREATE VIEW QNM.V_INLAND_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.INLAND_REF,
+         t.STATUS_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.INSURED_NAME,
+         t.APPROVED_FLAG,
+         t.GROSS_AMOUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_SALVAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_SALVAGE TO QNMREAD;

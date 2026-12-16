@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_PERIL: read-only projection of apac marine peril for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_PERIL AS
+  SELECT t.PERIL_NO,
+         t.MARINE_REF,
+         t.SUM_INSURED,
+         t.REMARKS,
+         t.GROSS_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_PERIL TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_COVERAGE: read-only projection of apac fleet coverage for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.FLEET_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CONTACT_EMAIL,
+         t.STATUS_CODE,
+         t.TAX_AMOUNT,
+         t.BROKER_REF,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_COVERAGE TO QNMREAD;

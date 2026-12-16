@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_DOCUMENT: read-only projection of offshore document for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.OFFSHORE_REF,
+         t.LINE_COUNT,
+         t.RESERVE_AMOUNT,
+         t.TAX_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.CREATED_BY,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_DOCUMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_DOCUMENT TO QNMREAD;

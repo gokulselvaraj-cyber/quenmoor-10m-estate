@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_INSURED: read-only projection of emea storage insured for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_INSURED AS
+  SELECT t.INSURED_NO,
+         t.STORAGE_REF,
+         t.CREATED_TS,
+         t.VOYAGE_REF,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         t.QUANTITY,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_INSURED TO QNMREAD;

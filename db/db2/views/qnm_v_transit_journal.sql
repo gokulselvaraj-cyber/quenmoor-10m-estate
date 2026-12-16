@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_JOURNAL: read-only projection of transit journal for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.TRANSIT_REF,
+         t.SETTLEMENT_DATE,
+         t.INSURED_NAME,
+         t.REMARKS,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_JOURNAL TO QNMREAD;

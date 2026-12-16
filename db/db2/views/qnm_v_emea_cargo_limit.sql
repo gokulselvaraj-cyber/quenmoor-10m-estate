@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_LIMIT: read-only projection of emea cargo limit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.CARGO_REF,
+         t.CONTAINER_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.SUM_INSURED,
+         t.QUANTITY,
+         t.EXPIRY_DATE,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_LIMIT TO QNMREAD;

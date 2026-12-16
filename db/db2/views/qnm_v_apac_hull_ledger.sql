@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_LEDGER: read-only projection of apac hull ledger for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.HULL_REF,
+         t.SUM_INSURED,
+         t.LINE_COUNT,
+         t.SURVEYOR_REF,
+         t.CONTACT_EMAIL,
+         t.INSURED_NAME,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_LEDGER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_AUDIT: read-only projection of offshore audit for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.OFFSHORE_REF,
+         t.PORT_OF_LOADING,
+         t.VOYAGE_REF,
+         t.PRIORITY,
+         t.QUANTITY,
+         t.PERIL_CODE,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_AUDIT t
+   WHERE t.AUDIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_AUDIT TO QNMREAD;

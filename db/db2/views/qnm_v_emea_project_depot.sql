@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_DEPOT: read-only projection of emea project depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.PROJECT_REF,
+         t.SETTLEMENT_DATE,
+         t.STATUS_CODE,
+         t.TAX_AMOUNT,
+         t.CREATED_TS,
+         t.REMARKS,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_DEPOT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_DEPOT TO QNMREAD;

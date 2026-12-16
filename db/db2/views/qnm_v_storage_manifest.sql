@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_MANIFEST: read-only projection of storage manifest for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.STORAGE_REF,
+         t.CARGO_CLASS,
+         t.SURVEYOR_REF,
+         t.REMARKS,
+         t.NET_AMOUNT,
+         t.COUNTRY_CODE,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_MANIFEST TO QNMREAD;

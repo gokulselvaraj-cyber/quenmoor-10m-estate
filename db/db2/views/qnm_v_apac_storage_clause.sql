@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_CLAUSE: read-only projection of apac storage clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.STORAGE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.LINE_COUNT,
+         t.INSURED_NAME,
+         t.VOYAGE_REF,
+         t.STATUS_CODE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_CLAUSE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_ROUTE: read-only projection of apac broker route for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.BROKER_REF,
+         t.SETTLEMENT_DATE,
+         t.TAX_AMOUNT,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         t.REMARKS,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_ROUTE TO QNMREAD;

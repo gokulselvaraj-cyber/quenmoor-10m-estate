@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_TARIFF: read-only projection of emea transit tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.TRANSIT_REF,
+         t.GROSS_AMOUNT,
+         t.RATE_PCT,
+         t.EFFECTIVE_DATE,
+         t.TAX_AMOUNT,
+         t.EXPIRY_DATE,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_TARIFF TO QNMREAD;

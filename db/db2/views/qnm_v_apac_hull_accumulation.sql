@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_ACCUMULATION: read-only projection of apac hull accumulation for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_ACCUMULATION AS
+  SELECT t.ACCUMULATION_NO,
+         t.HULL_REF,
+         t.TREATY_REF,
+         t.LIEN_FLAG,
+         t.UPDATED_TS,
+         t.VOYAGE_REF,
+         t.REMARKS,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_ACCUMULATION t
+   WHERE t.ACCUMULATION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_ACCUMULATION TO QNMREAD;

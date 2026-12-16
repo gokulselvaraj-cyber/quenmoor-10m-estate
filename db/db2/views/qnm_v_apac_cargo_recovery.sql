@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_RECOVERY: read-only projection of apac cargo recovery for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.CARGO_REF,
+         t.VOYAGE_REF,
+         t.TAX_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.CARGO_CLASS,
+         t.PERIL_CODE,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_RECOVERY TO QNMREAD;

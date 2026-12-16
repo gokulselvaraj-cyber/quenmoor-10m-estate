@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_EXPOSURE: read-only projection of apac transit exposure for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.TRANSIT_REF,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         t.REMARKS,
+         t.CREATED_TS,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_EXPOSURE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_EXPOSURE TO QNMREAD;

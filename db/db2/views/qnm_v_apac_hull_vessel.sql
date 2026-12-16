@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_VESSEL: read-only projection of apac hull vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.HULL_REF,
+         t.INSURED_NAME,
+         t.STATUS_CODE,
+         t.VOYAGE_REF,
+         t.COUNTRY_CODE,
+         t.SETTLEMENT_DATE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_VESSEL TO QNMREAD;

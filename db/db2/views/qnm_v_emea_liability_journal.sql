@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_JOURNAL: read-only projection of emea liability journal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.LIABILITY_REF,
+         t.CREATED_TS,
+         t.VOYAGE_REF,
+         t.EXPIRY_DATE,
+         t.BROKER_REF,
+         t.REMARKS,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_JOURNAL TO QNMREAD;

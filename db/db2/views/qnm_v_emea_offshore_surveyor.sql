@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_SURVEYOR: read-only projection of emea offshore surveyor for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.OFFSHORE_REF,
+         t.VESSEL_NAME,
+         t.UPDATED_TS,
+         t.CANCELLED_FLAG,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_SURVEYOR t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_SURVEYOR TO QNMREAD;

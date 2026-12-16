@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_TREATY: read-only projection of reinsurance treaty for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_TREATY AS
+  SELECT t.TREATY_NO,
+         t.REINSURANCE_REF,
+         t.CARGO_CLASS,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.LINE_COUNT,
+         t.REMARKS,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_TREATY TO QNMREAD;

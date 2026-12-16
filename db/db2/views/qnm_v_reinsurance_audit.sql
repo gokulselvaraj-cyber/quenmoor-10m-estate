@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_AUDIT: read-only projection of reinsurance audit for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.REINSURANCE_REF,
+         t.CANCELLED_FLAG,
+         t.GROSS_WEIGHT_KG,
+         t.BROKER_REF,
+         t.PORT_OF_DISCHARGE,
+         t.CONTACT_EMAIL,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_AUDIT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_AUDIT TO QNMREAD;

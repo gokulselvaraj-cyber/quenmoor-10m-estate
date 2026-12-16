@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_INCIDENT: read-only projection of fleet incident for the portal and reporting
+CREATE VIEW QNM.V_FLEET_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.FLEET_REF,
+         t.INSURED_NAME,
+         t.CREATED_BY,
+         t.EXPIRY_DATE,
+         t.UPDATED_TS,
+         t.LINE_COUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_INCIDENT TO QNMREAD;

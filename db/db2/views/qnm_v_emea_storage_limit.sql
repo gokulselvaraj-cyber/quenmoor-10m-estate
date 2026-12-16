@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_LIMIT: read-only projection of emea storage limit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.STORAGE_REF,
+         t.EXPIRY_DATE,
+         t.CURRENCY_CODE,
+         t.LINE_COUNT,
+         t.REMARKS,
+         t.CONTACT_EMAIL,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_LIMIT TO QNMREAD;

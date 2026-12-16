@@ -1,0 +1,20 @@
+      * ==================================================================
+      * COPYBOOK : RECO07TN - GULF1OFFSHORE RECONCILIATION RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  RECO07TN.
+           05  RECO-REC-TYPE        PIC X(2).
+           05  RECO-RECONCILIATION-NO     PIC X(12).
+           05  RECO-OFFSHORE-REF          PIC X(12).
+           05  RECO-COUNTRY-CODE          PIC X(2).
+           05  RECO-GROSS-WEIGHT-KG       PIC S9(11)V99 COMP-3.
+           05  RECO-VESSEL-NAME           PIC X(40).
+           05  RECO-DEDUCTIBLE-AMOUNT     PIC S9(11)V99 COMP-3.
+           05  RECO-SETTLEMENT-DATE       PIC 9(8).
+           05  RECO-SETTLEMENT-DATE-R REDEFINES RECO-SETTLEMENT-DATE.
+               10  RECO-YYYY  PIC 9(4).
+               10  RECO-MM    PIC 99.
+               10  RECO-DD    PIC 99.
+           05  RECO-TAX-AMOUNT            PIC S9(11)V99 COMP-3.
+           05  RECO-PRIORITY              PIC S9(9) COMP.
+           05  RECO-FILLER          PIC X(27).

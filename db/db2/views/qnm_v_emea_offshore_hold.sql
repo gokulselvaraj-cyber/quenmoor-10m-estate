@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_HOLD: read-only projection of emea offshore hold for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.OFFSHORE_REF,
+         t.PERIL_CODE,
+         t.INSURED_NAME,
+         t.RATE_PCT,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_HOLD TO QNMREAD;

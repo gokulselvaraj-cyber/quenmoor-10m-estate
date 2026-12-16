@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_INVOICE: read-only projection of inland invoice for the portal and reporting
+CREATE VIEW QNM.V_INLAND_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.INLAND_REF,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.QUANTITY,
+         t.PORT_OF_DISCHARGE,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_INVOICE TO QNMREAD;

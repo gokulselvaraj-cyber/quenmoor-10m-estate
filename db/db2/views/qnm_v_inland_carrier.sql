@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_CARRIER: read-only projection of inland carrier for the portal and reporting
+CREATE VIEW QNM.V_INLAND_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.INLAND_REF,
+         t.GROSS_WEIGHT_KG,
+         t.PRIORITY,
+         t.VOYAGE_REF,
+         t.CONTACT_EMAIL,
+         t.CONTAINER_COUNT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_CARRIER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_CARRIER TO QNMREAD;

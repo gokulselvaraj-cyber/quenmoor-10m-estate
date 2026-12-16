@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_VESSEL: read-only projection of transit vessel for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.TRANSIT_REF,
+         t.EFFECTIVE_DATE,
+         t.COUNTRY_CODE,
+         t.PERIL_CODE,
+         t.RESERVE_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_VESSEL TO QNMREAD;

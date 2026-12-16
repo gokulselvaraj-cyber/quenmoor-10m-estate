@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_BINDER: read-only projection of emea storage binder for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_BINDER AS
+  SELECT t.BINDER_NO,
+         t.STORAGE_REF,
+         t.VOYAGE_REF,
+         t.SUM_INSURED,
+         t.TREATY_REF,
+         t.APPROVED_FLAG,
+         t.CONTACT_EMAIL,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_BINDER TO QNMREAD;

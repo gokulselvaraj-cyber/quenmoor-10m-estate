@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_INSPECTION: read-only projection of fleet inspection for the portal and reporting
+CREATE VIEW QNM.V_FLEET_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.FLEET_REF,
+         t.CONTAINER_COUNT,
+         t.RATE_PCT,
+         t.VOYAGE_REF,
+         t.NET_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_INSPECTION t
+   WHERE t.INSPECTION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_INSPECTION TO QNMREAD;

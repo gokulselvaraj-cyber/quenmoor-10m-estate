@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_COVERAGE: read-only projection of emea broker coverage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.BROKER_REF,
+         t.TAX_AMOUNT,
+         t.CREATED_TS,
+         t.RESERVE_AMOUNT,
+         t.NET_AMOUNT,
+         t.RATE_PCT,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_COVERAGE TO QNMREAD;

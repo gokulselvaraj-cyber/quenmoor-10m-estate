@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_STATEMENT: read-only projection of hull statement for the portal and reporting
+CREATE VIEW QNM.V_HULL_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.HULL_REF,
+         t.RATE_PCT,
+         t.CREATED_BY,
+         t.PORT_OF_DISCHARGE,
+         t.TREATY_REF,
+         t.TAX_AMOUNT,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_STATEMENT t
+   WHERE t.STATEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_STATEMENT TO QNMREAD;

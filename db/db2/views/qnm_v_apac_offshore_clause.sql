@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_CLAUSE: read-only projection of apac offshore clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.OFFSHORE_REF,
+         t.CREATED_TS,
+         t.VESSEL_NAME,
+         t.CONTAINER_COUNT,
+         t.PERIL_CODE,
+         t.BROKER_REF,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_CLAUSE TO QNMREAD;

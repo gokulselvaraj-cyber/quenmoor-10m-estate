@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_DEPOT: read-only projection of liability depot for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.LIABILITY_REF,
+         t.CONTACT_EMAIL,
+         t.CURRENCY_CODE,
+         t.PORT_OF_LOADING,
+         t.PERIL_CODE,
+         t.EXPIRY_DATE,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_DEPOT TO QNMREAD;

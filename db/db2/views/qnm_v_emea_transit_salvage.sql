@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_SALVAGE: read-only projection of emea transit salvage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.TRANSIT_REF,
+         t.INSURED_NAME,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         t.BROKER_REF,
+         t.CREATED_BY,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_SALVAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_SALVAGE TO QNMREAD;

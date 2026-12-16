@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_SHIPMENT: read-only projection of project shipment for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.PROJECT_REF,
+         t.EFFECTIVE_DATE,
+         t.SUM_INSURED,
+         t.LINE_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.NET_AMOUNT,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_SHIPMENT TO QNMREAD;

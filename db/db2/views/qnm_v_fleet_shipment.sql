@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_SHIPMENT: read-only projection of fleet shipment for the portal and reporting
+CREATE VIEW QNM.V_FLEET_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.FLEET_REF,
+         t.SURVEYOR_REF,
+         t.LIEN_FLAG,
+         t.STATUS_CODE,
+         t.TAX_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_SHIPMENT TO QNMREAD;

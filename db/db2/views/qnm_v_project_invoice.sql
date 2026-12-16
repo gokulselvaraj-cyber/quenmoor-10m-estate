@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_INVOICE: read-only projection of project invoice for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.PROJECT_REF,
+         t.SURVEYOR_REF,
+         t.NET_AMOUNT,
+         t.TAX_AMOUNT,
+         t.VOYAGE_REF,
+         t.QUANTITY,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_INVOICE TO QNMREAD;

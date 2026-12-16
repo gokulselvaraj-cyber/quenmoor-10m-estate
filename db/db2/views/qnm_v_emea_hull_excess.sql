@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_EXCESS: read-only projection of emea hull excess for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.HULL_REF,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.INSURED_NAME,
+         t.VESSEL_NAME,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_EXCESS t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_EXCESS TO QNMREAD;

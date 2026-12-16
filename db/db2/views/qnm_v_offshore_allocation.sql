@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_ALLOCATION: read-only projection of offshore allocation for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.OFFSHORE_REF,
+         t.REMARKS,
+         t.LIEN_FLAG,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.RATE_PCT,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_ALLOCATION t
+   WHERE t.ALLOCATION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_ALLOCATION TO QNMREAD;

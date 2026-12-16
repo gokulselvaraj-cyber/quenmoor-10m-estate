@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_TREATY: read-only projection of emea hull treaty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_TREATY AS
+  SELECT t.TREATY_NO,
+         t.HULL_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LINE_COUNT,
+         t.CONTACT_EMAIL,
+         t.PRIORITY,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_TREATY TO QNMREAD;

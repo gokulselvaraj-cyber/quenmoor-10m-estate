@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_CARRIER: read-only projection of apac hull carrier for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.HULL_REF,
+         t.COUNTRY_CODE,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         t.CARGO_CLASS,
+         t.PERIL_CODE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_CARRIER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_ADJUSTER: read-only projection of inland adjuster for the portal and reporting
+CREATE VIEW QNM.V_INLAND_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.INLAND_REF,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         t.INSURED_NAME,
+         t.CREATED_TS,
+         t.LINE_COUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_ADJUSTER TO QNMREAD;

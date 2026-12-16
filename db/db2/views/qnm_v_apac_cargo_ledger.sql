@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_LEDGER: read-only projection of apac cargo ledger for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.CARGO_REF,
+         t.SURVEYOR_REF,
+         t.EFFECTIVE_DATE,
+         t.BROKER_REF,
+         t.PORT_OF_DISCHARGE,
+         t.TREATY_REF,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_LEDGER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_CLAIM: read-only projection of emea storage claim for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.STORAGE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.REMARKS,
+         t.QUANTITY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.COUNTRY_CODE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_CLAIM t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_CLAIM TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_LEDGER: read-only projection of apac transit ledger for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.TRANSIT_REF,
+         t.UPDATED_TS,
+         t.PRIORITY,
+         t.BROKER_REF,
+         t.RATE_PCT,
+         t.PORT_OF_LOADING,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_LEDGER TO QNMREAD;

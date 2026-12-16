@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_VESSEL: read-only projection of apac marine vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.MARINE_REF,
+         t.NET_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CANCELLED_FLAG,
+         t.COUNTRY_CODE,
+         t.RESERVE_AMOUNT,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_VESSEL TO QNMREAD;

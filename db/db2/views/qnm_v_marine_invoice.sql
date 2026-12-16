@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_INVOICE: read-only projection of marine invoice for the portal and reporting
+CREATE VIEW QNM.V_MARINE_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.MARINE_REF,
+         t.CREATED_BY,
+         t.CONTAINER_COUNT,
+         t.CONTACT_EMAIL,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_INVOICE TO QNMREAD;

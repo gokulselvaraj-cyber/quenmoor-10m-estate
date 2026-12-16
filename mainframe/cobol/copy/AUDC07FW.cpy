@@ -1,0 +1,21 @@
+      * ==================================================================
+      * COPYBOOK : AUDC07FW - IBERIA1CARGO AUDIT RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  AUDC07FW.
+           05  AUDC-REC-TYPE        PIC X(2).
+           05  AUDC-AUDIT-NO              PIC X(12).
+           05  AUDC-CARGO-REF             PIC X(12).
+           05  AUDC-PORT-OF-DISCHARGE     PIC X(5).
+           05  AUDC-EXPIRY-DATE           PIC 9(8).
+           05  AUDC-EXPIRY-DATE-R REDEFINES AUDC-EXPIRY-DATE.
+               10  AUDC-YYYY  PIC 9(4).
+               10  AUDC-MM    PIC 99.
+               10  AUDC-DD    PIC 99.
+           05  AUDC-UPDATED-TS            PIC X(26).
+           05  AUDC-PRIORITY              PIC S9(9) COMP.
+           05  AUDC-TREATY-REF            PIC X(12).
+           05  AUDC-CURRENCY-CODE         PIC X(3).
+           05  AUDC-VOYAGE-REF            PIC X(16).
+           05  AUDC-CREATED-BY            PIC X(12).
+           05  AUDC-FILLER          PIC X(36).

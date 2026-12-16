@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_TREATY: read-only projection of emea marine treaty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_TREATY AS
+  SELECT t.TREATY_NO,
+         t.MARINE_REF,
+         t.TREATY_REF,
+         t.CREATED_TS,
+         t.BROKER_REF,
+         t.COUNTRY_CODE,
+         t.CURRENCY_CODE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_TREATY TO QNMREAD;

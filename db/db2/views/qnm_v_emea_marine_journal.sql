@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_JOURNAL: read-only projection of emea marine journal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.MARINE_REF,
+         t.CANCELLED_FLAG,
+         t.GROSS_WEIGHT_KG,
+         t.CONTACT_EMAIL,
+         t.LINE_COUNT,
+         t.VESSEL_NAME,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_JOURNAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_JOURNAL TO QNMREAD;

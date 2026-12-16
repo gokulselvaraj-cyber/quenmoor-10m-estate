@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_VESSEL: read-only projection of inland vessel for the portal and reporting
+CREATE VIEW QNM.V_INLAND_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.INLAND_REF,
+         t.RESERVE_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.SUM_INSURED,
+         t.PORT_OF_DISCHARGE,
+         t.APPROVED_FLAG,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_VESSEL TO QNMREAD;

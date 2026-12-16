@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_INSTALMENT: read-only projection of fleet instalment for the portal and reporting
+CREATE VIEW QNM.V_FLEET_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.FLEET_REF,
+         t.CANCELLED_FLAG,
+         t.RESERVE_AMOUNT,
+         t.UPDATED_TS,
+         t.VESSEL_NAME,
+         t.CONTAINER_COUNT,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_FLEET_INSTALMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_INSURED: read-only projection of emea offshore insured for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_INSURED AS
+  SELECT t.INSURED_NO,
+         t.OFFSHORE_REF,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.COUNTRY_CODE,
+         t.SURVEYOR_REF,
+         t.UPDATED_TS,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_INSURED t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_INSURED TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_ROUTE: read-only projection of apac transit route for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.TRANSIT_REF,
+         t.VOYAGE_REF,
+         t.EXPIRY_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.PORT_OF_LOADING,
+         t.CREATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_ROUTE TO QNMREAD;

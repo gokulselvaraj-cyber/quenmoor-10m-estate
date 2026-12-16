@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_INSURED: read-only projection of storage insured for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_INSURED AS
+  SELECT t.INSURED_NO,
+         t.STORAGE_REF,
+         t.REMARKS,
+         t.CONTAINER_COUNT,
+         t.UPDATED_TS,
+         t.QUANTITY,
+         t.COUNTRY_CODE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_INSURED TO QNMREAD;

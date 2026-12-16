@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_ENDORSEMENT: read-only projection of fleet endorsement for the portal and reporting
+CREATE VIEW QNM.V_FLEET_ENDORSEMENT AS
+  SELECT t.ENDORSEMENT_NO,
+         t.FLEET_REF,
+         t.SURVEYOR_REF,
+         t.CARGO_CLASS,
+         t.PRIORITY,
+         t.TAX_AMOUNT,
+         t.COUNTRY_CODE,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_ENDORSEMENT t
+   WHERE t.ENDORSEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_ENDORSEMENT TO QNMREAD;

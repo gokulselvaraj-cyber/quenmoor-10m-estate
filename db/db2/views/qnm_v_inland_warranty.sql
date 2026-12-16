@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_WARRANTY: read-only projection of inland warranty for the portal and reporting
+CREATE VIEW QNM.V_INLAND_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.INLAND_REF,
+         t.GROSS_WEIGHT_KG,
+         t.PERIL_CODE,
+         t.LINE_COUNT,
+         t.TAX_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_WARRANTY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_WARRANTY TO QNMREAD;

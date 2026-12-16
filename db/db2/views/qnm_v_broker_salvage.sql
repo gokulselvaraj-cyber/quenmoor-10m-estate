@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_SALVAGE: read-only projection of broker salvage for the portal and reporting
+CREATE VIEW QNM.V_BROKER_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.EFFECTIVE_DATE,
+         t.LINE_COUNT,
+         t.COUNTRY_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_SALVAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_SALVAGE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_QUOTE: read-only projection of liability quote for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.LIABILITY_REF,
+         t.GROSS_AMOUNT,
+         t.REMARKS,
+         t.VOYAGE_REF,
+         t.TREATY_REF,
+         t.TAX_AMOUNT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_QUOTE TO QNMREAD;

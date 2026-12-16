@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_COMMISSION: read-only projection of hull commission for the portal and reporting
+CREATE VIEW QNM.V_HULL_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.HULL_REF,
+         t.LIEN_FLAG,
+         t.CONTAINER_COUNT,
+         t.LINE_COUNT,
+         t.SUM_INSURED,
+         t.STATUS_CODE,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_COMMISSION t
+   WHERE t.COMMISSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_COMMISSION TO QNMREAD;

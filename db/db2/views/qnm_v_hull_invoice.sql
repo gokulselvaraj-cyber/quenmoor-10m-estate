@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_INVOICE: read-only projection of hull invoice for the portal and reporting
+CREATE VIEW QNM.V_HULL_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.HULL_REF,
+         t.APPROVED_FLAG,
+         t.NET_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.EXPIRY_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_INVOICE TO QNMREAD;

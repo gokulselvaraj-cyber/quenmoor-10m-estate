@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_CONDITION: read-only projection of liability condition for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.LIABILITY_REF,
+         t.BROKER_REF,
+         t.APPROVED_FLAG,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.RATE_PCT,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_CONDITION TO QNMREAD;

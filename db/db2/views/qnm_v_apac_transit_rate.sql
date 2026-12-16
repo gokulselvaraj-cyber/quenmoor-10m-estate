@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_RATE: read-only projection of apac transit rate for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_RATE AS
+  SELECT t.RATE_NO,
+         t.TRANSIT_REF,
+         t.EFFECTIVE_DATE,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_DISCHARGE,
+         t.COUNTRY_CODE,
+         t.PERIL_CODE,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_RATE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_RATE TO QNMREAD;

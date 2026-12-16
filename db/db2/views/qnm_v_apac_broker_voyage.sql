@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_VOYAGE: read-only projection of apac broker voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CONTACT_EMAIL,
+         t.EFFECTIVE_DATE,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_VOYAGE TO QNMREAD;

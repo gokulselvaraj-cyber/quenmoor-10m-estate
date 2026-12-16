@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_LINESLIP: read-only projection of offshore lineslip for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.OFFSHORE_REF,
+         t.PERIL_CODE,
+         t.TREATY_REF,
+         t.BROKER_REF,
+         t.PORT_OF_DISCHARGE,
+         t.NET_AMOUNT,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_LINESLIP TO QNMREAD;

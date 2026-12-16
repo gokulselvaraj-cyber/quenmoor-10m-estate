@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_VOYAGE: read-only projection of apac inland voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.INLAND_REF,
+         t.COUNTRY_CODE,
+         t.TREATY_REF,
+         t.TAX_AMOUNT,
+         t.PERIL_CODE,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_VOYAGE TO QNMREAD;

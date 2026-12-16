@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_LIMIT: read-only projection of apac inland limit for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.INLAND_REF,
+         t.CURRENCY_CODE,
+         t.SURVEYOR_REF,
+         t.COUNTRY_CODE,
+         t.BROKER_REF,
+         t.VESSEL_NAME,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_LIMIT TO QNMREAD;

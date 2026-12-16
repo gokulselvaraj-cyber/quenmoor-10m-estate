@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_VESSEL: read-only projection of reinsurance vessel for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.REINSURANCE_REF,
+         t.UPDATED_TS,
+         t.GROSS_AMOUNT,
+         t.COUNTRY_CODE,
+         t.BROKER_REF,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_VESSEL TO QNMREAD;

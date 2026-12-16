@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_VESSEL: read-only projection of liability vessel for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.LIABILITY_REF,
+         t.VESSEL_NAME,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         t.PORT_OF_DISCHARGE,
+         t.COUNTRY_CODE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_VESSEL TO QNMREAD;

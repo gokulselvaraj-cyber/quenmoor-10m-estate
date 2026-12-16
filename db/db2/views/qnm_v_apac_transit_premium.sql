@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_PREMIUM: read-only projection of apac transit premium for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.TRANSIT_REF,
+         t.CONTAINER_COUNT,
+         t.PERIL_CODE,
+         t.BROKER_REF,
+         t.CREATED_BY,
+         t.CARGO_CLASS,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_PREMIUM TO QNMREAD;

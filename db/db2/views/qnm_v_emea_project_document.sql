@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_DOCUMENT: read-only projection of emea project document for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.PROJECT_REF,
+         t.SURVEYOR_REF,
+         t.NET_AMOUNT,
+         t.EXPIRY_DATE,
+         t.CANCELLED_FLAG,
+         t.BROKER_REF,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_DOCUMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_DOCUMENT TO QNMREAD;

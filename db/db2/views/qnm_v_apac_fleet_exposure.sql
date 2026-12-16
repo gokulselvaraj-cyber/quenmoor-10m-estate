@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_EXPOSURE: read-only projection of apac fleet exposure for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.FLEET_REF,
+         t.BROKER_REF,
+         t.LIEN_FLAG,
+         t.TREATY_REF,
+         t.PORT_OF_DISCHARGE,
+         t.EFFECTIVE_DATE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_EXPOSURE TO QNMREAD;

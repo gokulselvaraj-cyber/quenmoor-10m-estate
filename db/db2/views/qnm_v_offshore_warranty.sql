@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_WARRANTY: read-only projection of offshore warranty for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.OFFSHORE_REF,
+         t.PORT_OF_LOADING,
+         t.LIEN_FLAG,
+         t.REMARKS,
+         t.VOYAGE_REF,
+         t.CONTACT_EMAIL,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_WARRANTY TO QNMREAD;

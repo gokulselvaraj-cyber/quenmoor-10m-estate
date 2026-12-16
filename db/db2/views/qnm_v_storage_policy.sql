@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_POLICY: read-only projection of storage policy for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_POLICY AS
+  SELECT t.POLICY_NO,
+         t.STORAGE_REF,
+         t.SETTLEMENT_DATE,
+         t.VESSEL_NAME,
+         t.STATUS_CODE,
+         t.APPROVED_FLAG,
+         t.CONTACT_EMAIL,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_POLICY TO QNMREAD;

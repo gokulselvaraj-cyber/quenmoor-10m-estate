@@ -1,0 +1,94 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+#include "qnm/amer_fleet_carrier_rater.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <stdexcept>
+
+namespace qnm::pricing {
+
+AmerFleetCarrierRater::AmerFleetCarrierRater(const std::map<std::string, double>& tariff) : tariff_(tariff) {
+    if (tariff_.empty()) {
+        throw std::invalid_argument("empty tariff table for amer fleet carrier");
+    }
+}
+
+double AmerFleetCarrierRater::lookup(const std::string& key, double fallback) const {
+    const auto it = tariff_.find(key);
+    return it == tariff_.end() ? fallback : it->second;
+}
+
+double AmerFleetCarrierRater::baseRate(const AmerFleetCarrierInput& in) const {
+    const double rate = lookup("AMER_FLEET_CARRIER.base", 0.0125);
+    return std::max(0.0, static_cast<double>(in.gross_amount)) * rate;
+}
+
+std::vector<std::string> AmerFleetCarrierRater::validate(const AmerFleetCarrierInput& in) const {
+    std::vector<std::string> problems;
+    if (in.carrier_no.empty()) problems.emplace_back("carrier no is required");
+    if (in.fleet_ref.empty()) problems.emplace_back("fleet ref is required");
+    if (in.peril_code.empty()) problems.emplace_back("peril code is required");
+    if (in.gross_amount < 0) problems.emplace_back("gross amount is negative");
+    if (in.remarks.empty()) problems.emplace_back("remarks is required");
+    if (in.port_of_discharge.empty()) problems.emplace_back("port of discharge is required");
+    if (in.line_count < 0) problems.emplace_back("line count is negative");
+    return problems;
+}
+
+double AmerFleetCarrierRater::rateLevyByClass(const AmerFleetCarrierInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_FLEET_CARRIER.LEVYBYCLASS", 1.00);
+    if (in.gross_amount > 50000) {
+        amount *= factor * 1.10;
+    } else if (in.gross_amount <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerFleetCarrierRater::rateReserveForPeril(const AmerFleetCarrierInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_FLEET_CARRIER.RESERVEFORPERIL", 1.00);
+    if (in.gross_amount > 1000) {
+        amount *= factor * 0.97;
+    } else if (in.gross_amount <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerFleetCarrierRater::rateDiscountByRoute(const AmerFleetCarrierInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_FLEET_CARRIER.DISCOUNTBYROUTE", 1.10);
+    if (in.gross_weight_kg > 50000) {
+        amount *= factor * 0.97;
+    } else if (in.gross_weight_kg <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerFleetCarrierRater::rateLevyForTerm(const AmerFleetCarrierInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_FLEET_CARRIER.LEVYFORTERM", 1.25);
+    if (in.line_count > 50000) {
+        amount *= factor * 1.05;
+    } else if (in.line_count <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+}  // namespace qnm::pricing

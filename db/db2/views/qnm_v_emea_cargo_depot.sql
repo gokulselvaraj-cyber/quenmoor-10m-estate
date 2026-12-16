@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_DEPOT: read-only projection of emea cargo depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.CARGO_REF,
+         t.LINE_COUNT,
+         t.UPDATED_TS,
+         t.PORT_OF_DISCHARGE,
+         t.PRIORITY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_DEPOT TO QNMREAD;

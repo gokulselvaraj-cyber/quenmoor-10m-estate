@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_REFERRAL: read-only projection of storage referral for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.STORAGE_REF,
+         t.SURVEYOR_REF,
+         t.INSURED_NAME,
+         t.CREATED_BY,
+         t.CANCELLED_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_REFERRAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_STORAGE_REFERRAL TO QNMREAD;

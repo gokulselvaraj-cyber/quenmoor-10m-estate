@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_AUDIT: read-only projection of project audit for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.PROJECT_REF,
+         t.UPDATED_TS,
+         t.GROSS_AMOUNT,
+         t.EXPIRY_DATE,
+         t.CREATED_TS,
+         t.APPROVED_FLAG,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_AUDIT t
+   WHERE t.AUDIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_AUDIT TO QNMREAD;

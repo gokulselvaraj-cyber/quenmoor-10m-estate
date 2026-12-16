@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_BORDEREAU: read-only projection of hull bordereau for the portal and reporting
+CREATE VIEW QNM.V_HULL_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.HULL_REF,
+         t.QUANTITY,
+         t.COUNTRY_CODE,
+         t.CANCELLED_FLAG,
+         t.CONTACT_EMAIL,
+         t.STATUS_CODE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_HULL_BORDEREAU TO QNMREAD;

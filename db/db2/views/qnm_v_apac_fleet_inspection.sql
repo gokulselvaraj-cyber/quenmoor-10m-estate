@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_INSPECTION: read-only projection of apac fleet inspection for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.FLEET_REF,
+         t.PORT_OF_LOADING,
+         t.RATE_PCT,
+         t.COUNTRY_CODE,
+         t.SURVEYOR_REF,
+         t.VOYAGE_REF,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_INSPECTION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_INSPECTION TO QNMREAD;

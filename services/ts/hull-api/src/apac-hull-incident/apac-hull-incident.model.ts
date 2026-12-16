@@ -1,0 +1,74 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+// apac-hull-incident - when the vessel changes flag
+
+export interface ApacHullIncident {
+  incidentNo: string;
+  hullRef: string;
+  contactEmail: string;
+  createdTs?: string;
+  vesselName: string;
+  portOfLoading: string;
+  statusCode: string;
+  deductibleAmount: number;
+  ratePct: number;
+  priority: number;
+  grossWeightKg: number;
+  surveyorRef: string;
+}
+
+export const APAC_HULL_INCIDENT_FIELDS = ['incidentNo', 'hullRef', 'contactEmail', 'createdTs', 'vesselName', 'portOfLoading', 'statusCode', 'deductibleAmount', 'ratePct', 'priority', 'grossWeightKg', 'surveyorRef'] as const;
+
+/** Apac hull incident enriches when the vessel changes flag. */
+export function isApacHullIncidentWithinAppetite(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Apac hull incident screens after the broker amends the slip. */
+export function isApacHullIncidentWithinTolerance(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Apac hull incident enriches when the surveyor report arrives. */
+export function isApacHullIncidentWithinLimit(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Apac hull incident extracts when the vessel changes flag. */
+export function isApacHullIncidentWithinLimit2(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Apac hull incident re-rates before it reaches the ledger. */
+export function isApacHullIncidentWithinTolerance2(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Apac hull incident reports on when the vessel changes flag. */
+export function isApacHullIncidentWithinAppetite2(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+

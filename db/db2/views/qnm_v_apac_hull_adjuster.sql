@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_ADJUSTER: read-only projection of apac hull adjuster for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.HULL_REF,
+         t.RESERVE_AMOUNT,
+         t.STATUS_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PERIL_CODE,
+         t.UPDATED_TS,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_ADJUSTER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_PAYMENT: read-only projection of emea broker payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.BROKER_REF,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PRIORITY,
+         t.TREATY_REF,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_PAYMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_PAYMENT TO QNMREAD;

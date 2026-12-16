@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_CLAUSE: read-only projection of inland clause for the portal and reporting
+CREATE VIEW QNM.V_INLAND_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.INLAND_REF,
+         t.EXPIRY_DATE,
+         t.APPROVED_FLAG,
+         t.CANCELLED_FLAG,
+         t.TAX_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_CLAUSE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_CLAUSE TO QNMREAD;

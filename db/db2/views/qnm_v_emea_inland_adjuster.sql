@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_ADJUSTER: read-only projection of emea inland adjuster for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.INLAND_REF,
+         t.UPDATED_TS,
+         t.VOYAGE_REF,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         t.LINE_COUNT,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_ADJUSTER TO QNMREAD;

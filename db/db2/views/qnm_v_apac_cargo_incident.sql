@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_INCIDENT: read-only projection of apac cargo incident for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.CARGO_REF,
+         t.UPDATED_TS,
+         t.CREATED_TS,
+         t.TREATY_REF,
+         t.CURRENCY_CODE,
+         t.PORT_OF_LOADING,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_INCIDENT TO QNMREAD;

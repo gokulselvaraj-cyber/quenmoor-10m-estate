@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_RECOVERY: read-only projection of emea storage recovery for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.STORAGE_REF,
+         t.PERIL_CODE,
+         t.APPROVED_FLAG,
+         t.SURVEYOR_REF,
+         t.SUM_INSURED,
+         t.CANCELLED_FLAG,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_RECOVERY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_RECOVERY TO QNMREAD;

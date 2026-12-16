@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_RESERVE: read-only projection of apac hull reserve for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.HULL_REF,
+         t.UPDATED_TS,
+         t.GROSS_WEIGHT_KG,
+         t.GROSS_AMOUNT,
+         t.SUM_INSURED,
+         t.RESERVE_AMOUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_RESERVE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_RESERVE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_CURRENCY: read-only projection of emea liability currency for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.LIABILITY_REF,
+         t.BROKER_REF,
+         t.LIEN_FLAG,
+         t.LINE_COUNT,
+         t.CURRENCY_CODE,
+         t.CANCELLED_FLAG,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_CURRENCY TO QNMREAD;

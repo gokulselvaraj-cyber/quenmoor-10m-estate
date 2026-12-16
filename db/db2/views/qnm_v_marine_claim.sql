@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_CLAIM: read-only projection of marine claim for the portal and reporting
+CREATE VIEW QNM.V_MARINE_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.MARINE_REF,
+         t.REMARKS,
+         t.CONTAINER_COUNT,
+         t.CURRENCY_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.PRIORITY,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_CLAIM TO QNMREAD;

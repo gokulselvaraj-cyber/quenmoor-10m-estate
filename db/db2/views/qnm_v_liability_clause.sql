@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_CLAUSE: read-only projection of liability clause for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.LIABILITY_REF,
+         t.SUM_INSURED,
+         t.TREATY_REF,
+         t.RESERVE_AMOUNT,
+         t.CURRENCY_CODE,
+         t.INSURED_NAME,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_CLAUSE TO QNMREAD;

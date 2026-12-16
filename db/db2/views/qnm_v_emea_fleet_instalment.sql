@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_INSTALMENT: read-only projection of emea fleet instalment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.FLEET_REF,
+         t.RATE_PCT,
+         t.COUNTRY_CODE,
+         t.REMARKS,
+         t.EFFECTIVE_DATE,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_INSTALMENT t
+   WHERE t.INSTALMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_INSTALMENT TO QNMREAD;

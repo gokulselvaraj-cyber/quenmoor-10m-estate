@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_ENDORSEMENT: read-only projection of apac transit endorsement for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_ENDORSEMENT AS
+  SELECT t.ENDORSEMENT_NO,
+         t.TRANSIT_REF,
+         t.SURVEYOR_REF,
+         t.LINE_COUNT,
+         t.REMARKS,
+         t.LIEN_FLAG,
+         t.STATUS_CODE,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_ENDORSEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_ENDORSEMENT TO QNMREAD;

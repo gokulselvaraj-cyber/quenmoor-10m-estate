@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_CARRIER: read-only projection of apac transit carrier for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.TRANSIT_REF,
+         t.CANCELLED_FLAG,
+         t.TAX_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.RATE_PCT,
+         t.GROSS_WEIGHT_KG,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_CARRIER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_CARRIER TO QNMREAD;

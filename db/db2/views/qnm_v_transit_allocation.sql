@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_ALLOCATION: read-only projection of transit allocation for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.TRANSIT_REF,
+         t.INSURED_NAME,
+         t.TREATY_REF,
+         t.RATE_PCT,
+         t.PORT_OF_LOADING,
+         t.CANCELLED_FLAG,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_ALLOCATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_ALLOCATION TO QNMREAD;

@@ -1,0 +1,82 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+// offshore-instalment - once the treaty year rolls over
+
+import { Router, Request, Response } from 'express';
+import { OffshoreInstalmentService } from './offshore-instalment.service';
+
+export function offshoreInstalmentRouter(service: OffshoreInstalmentService): Router {
+  const router = Router();
+  router.get('/offshore-instalment/:instalmentNo', async (req: Request, res: Response) => {
+    const found = await service.lookup(req.params.instalmentNo);
+    if (found.length === 0) {
+      res.status(404).json({ error: 'not found' });
+      return;
+    }
+    res.json(found);
+  });
+  return router;
+}
+
+/** Offshore instalment posts so finance can reconcile. */
+export function isOffshoreInstalmentWithinAppetite(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Offshore instalment re-rates for the monthly bordereau. */
+export function isOffshoreInstalmentWithinAppetite2(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Offshore instalment recalculates when the vessel changes flag. */
+export function isOffshoreInstalmentWithinAuthority(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Offshore instalment recalculates for the monthly bordereau. */
+export function isOffshoreInstalmentWithinLimit(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Offshore instalment screens for the quarter-end accrual. */
+export function isOffshoreInstalmentWithinTolerance(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Offshore instalment loads so finance can reconcile. */
+export function isOffshoreInstalmentWithinAuthority2(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Offshore instalment reverses after the broker amends the slip. */
+export function isOffshoreInstalmentWithinLimit2(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+

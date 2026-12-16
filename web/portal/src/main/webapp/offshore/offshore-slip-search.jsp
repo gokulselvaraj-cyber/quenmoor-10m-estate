@@ -1,0 +1,159 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- offshore-slip-search: offshore slip ahead of the audit cut-off --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Offshore Slip" />
+</jsp:include>
+<div class="qnm-page qnm-offshore-slip">
+  <h1>Offshore Slip</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Slip no</th>
+      <th>Offshore ref</th>
+      <th>Sum insured</th>
+      <th>Line count</th>
+      <th>Settlement date</th>
+      <th>Vessel name</th>
+      <th>Net amount</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${offshoreSlipList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.slipNo}" /></td>
+          <td><c:out value="${row.offshoreRef}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.sumInsured}" type="currency" currencySymbol="" /></td>
+          <td><c:out value="${row.lineCount}" /></td>
+          <td><fmt:formatDate value="${row.settlementDate}" pattern="dd MMM yyyy" /></td>
+          <td><c:out value="${row.vesselName}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.netAmount}" type="currency" currencySymbol="" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <c:if test="${offshoreSlip.vesselName gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="offshore-slip.vessel-name.notice" />
+    </div>
+  </c:if>
+  <c:if test="${offshoreSlip.containerCount gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="offshore-slip.container-count.notice" />
+    </div>
+  </c:if>
+  <c:if test="${offshoreSlip.vesselName gt 5000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="offshore-slip.vessel-name.notice" />
+    </div>
+  </c:if>
+  <c:if test="${offshoreSlip.netAmount gt 100}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="offshore-slip.net-amount.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="netAmount">Net amount</label>
+    <input type="text" id="netAmount" name="netAmount" value="${fn:escapeXml(offshoreSlip.netAmount)}" />
+    <span class="hint"><fmt:message key="hint.net-amount" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${offshoreSlip.reserveAmount == 'A'}">
+      <span class="badge badge-ok">New</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${offshoreSlip.reserveAmount}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:choose>
+    <c:when test="${offshoreSlip.perilCode == 'A'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${offshoreSlip.perilCode}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${offshoreSlip.slipNo gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="offshore-slip.slip-no.notice" />
+    </div>
+  </c:if>
+  <c:if test="${offshoreSlip.offshoreRef gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="offshore-slip.offshore-ref.notice" />
+    </div>
+  </c:if>
+  <c:if test="${offshoreSlip.slipNo gt 0}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="offshore-slip.slip-no.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${offshoreSlip.reserveAmount == 'C'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${offshoreSlip.reserveAmount}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:choose>
+    <c:when test="${offshoreSlip.perilCode == 'C'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${offshoreSlip.perilCode}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${offshoreSlip.lineCount gt 5000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="offshore-slip.line-count.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="perilCode">Peril code</label>
+    <input type="text" id="perilCode" name="perilCode" value="${fn:escapeXml(offshoreSlip.perilCode)}" />
+    <span class="hint"><fmt:message key="hint.peril-code" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${offshoreSlip.netAmount == 'A'}">
+      <span class="badge badge-ok">Active</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${offshoreSlip.netAmount}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${offshoreSlip.createdTs gt 5000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="offshore-slip.created-ts.notice" />
+    </div>
+  </c:if>
+  <c:if test="${offshoreSlip.settlementDate gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="offshore-slip.settlement-date.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="statusCode">Status code</label>
+    <input type="text" id="statusCode" name="statusCode" value="${fn:escapeXml(offshoreSlip.statusCode)}" />
+    <span class="hint"><fmt:message key="hint.status-code" /></span>
+  </div>
+  <c:if test="${offshoreSlip.reserveAmount gt 0}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="offshore-slip.reserve-amount.notice" />
+    </div>
+  </c:if>
+  <c:if test="${offshoreSlip.settlementDate gt 5000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="offshore-slip.settlement-date.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${offshoreSlip.sumInsured == 'N'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${offshoreSlip.sumInsured}</span>
+    </c:otherwise>
+  </c:choose>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

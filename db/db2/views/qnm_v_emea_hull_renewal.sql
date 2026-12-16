@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_RENEWAL: read-only projection of emea hull renewal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.HULL_REF,
+         t.GROSS_WEIGHT_KG,
+         t.EFFECTIVE_DATE,
+         t.PORT_OF_DISCHARGE,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_RENEWAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_RENEWAL TO QNMREAD;

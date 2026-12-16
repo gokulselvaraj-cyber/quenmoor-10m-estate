@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_DEDUCTIBLE: read-only projection of emea broker deductible for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.BROKER_REF,
+         t.QUANTITY,
+         t.PORT_OF_LOADING,
+         t.CANCELLED_FLAG,
+         t.LIEN_FLAG,
+         t.VOYAGE_REF,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_DEDUCTIBLE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_DEDUCTIBLE TO QNMREAD;

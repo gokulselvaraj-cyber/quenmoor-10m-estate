@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_LIMIT: read-only projection of apac offshore limit for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.OFFSHORE_REF,
+         t.SETTLEMENT_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.INSURED_NAME,
+         t.VOYAGE_REF,
+         t.EFFECTIVE_DATE,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_LIMIT TO QNMREAD;

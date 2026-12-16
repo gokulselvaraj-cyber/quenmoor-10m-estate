@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_LIMIT: read-only projection of emea project limit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.PROJECT_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.INSURED_NAME,
+         t.CREATED_BY,
+         t.BROKER_REF,
+         t.TREATY_REF,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_LIMIT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_LIMIT TO QNMREAD;

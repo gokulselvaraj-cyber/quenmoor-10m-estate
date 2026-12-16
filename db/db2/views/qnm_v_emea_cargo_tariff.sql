@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_TARIFF: read-only projection of emea cargo tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.CARGO_REF,
+         t.CARGO_CLASS,
+         t.COUNTRY_CODE,
+         t.STATUS_CODE,
+         t.LIEN_FLAG,
+         t.APPROVED_FLAG,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_TARIFF TO QNMREAD;

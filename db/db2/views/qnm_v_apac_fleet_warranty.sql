@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_WARRANTY: read-only projection of apac fleet warranty for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.FLEET_REF,
+         t.INSURED_NAME,
+         t.CURRENCY_CODE,
+         t.PRIORITY,
+         t.PERIL_CODE,
+         t.CREATED_BY,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_WARRANTY TO QNMREAD;

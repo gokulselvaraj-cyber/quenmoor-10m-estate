@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_BINDER: read-only projection of emea hull binder for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_BINDER AS
+  SELECT t.BINDER_NO,
+         t.HULL_REF,
+         t.CONTACT_EMAIL,
+         t.APPROVED_FLAG,
+         t.PORT_OF_DISCHARGE,
+         t.QUANTITY,
+         t.CREATED_TS,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_BINDER TO QNMREAD;

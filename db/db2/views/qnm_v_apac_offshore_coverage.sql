@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_COVERAGE: read-only projection of apac offshore coverage for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.OFFSHORE_REF,
+         t.REMARKS,
+         t.PERIL_CODE,
+         t.VESSEL_NAME,
+         t.NET_AMOUNT,
+         t.APPROVED_FLAG,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_COVERAGE TO QNMREAD;

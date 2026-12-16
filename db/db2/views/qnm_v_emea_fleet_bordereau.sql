@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_BORDEREAU: read-only projection of emea fleet bordereau for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.FLEET_REF,
+         t.LINE_COUNT,
+         t.GROSS_AMOUNT,
+         t.SUM_INSURED,
+         t.VESSEL_NAME,
+         t.CARGO_CLASS,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_BORDEREAU TO QNMREAD;

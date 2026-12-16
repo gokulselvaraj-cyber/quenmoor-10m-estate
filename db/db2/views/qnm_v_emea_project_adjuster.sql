@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_ADJUSTER: read-only projection of emea project adjuster for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.PROJECT_REF,
+         t.GROSS_WEIGHT_KG,
+         t.VOYAGE_REF,
+         t.UPDATED_TS,
+         t.CONTACT_EMAIL,
+         t.APPROVED_FLAG,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_ADJUSTER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_ADJUSTER TO QNMREAD;

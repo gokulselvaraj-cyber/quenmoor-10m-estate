@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_VESSEL: read-only projection of offshore vessel for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.OFFSHORE_REF,
+         t.CREATED_BY,
+         t.APPROVED_FLAG,
+         t.SETTLEMENT_DATE,
+         t.PERIL_CODE,
+         t.UPDATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_VESSEL TO QNMREAD;

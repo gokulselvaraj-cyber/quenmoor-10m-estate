@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_BINDER: read-only projection of offshore binder for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_BINDER AS
+  SELECT t.BINDER_NO,
+         t.OFFSHORE_REF,
+         t.LINE_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.INSURED_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_BY,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_BINDER TO QNMREAD;

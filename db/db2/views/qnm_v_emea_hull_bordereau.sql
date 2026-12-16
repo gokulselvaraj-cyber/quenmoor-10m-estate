@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_BORDEREAU: read-only projection of emea hull bordereau for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.HULL_REF,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.SUM_INSURED,
+         t.VESSEL_NAME,
+         t.QUANTITY,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_BORDEREAU TO QNMREAD;

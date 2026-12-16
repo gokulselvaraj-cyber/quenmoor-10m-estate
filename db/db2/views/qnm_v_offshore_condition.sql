@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_CONDITION: read-only projection of offshore condition for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.OFFSHORE_REF,
+         t.SURVEYOR_REF,
+         t.CREATED_BY,
+         t.PORT_OF_DISCHARGE,
+         t.RESERVE_AMOUNT,
+         t.PRIORITY,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_CONDITION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_CONDITION TO QNMREAD;

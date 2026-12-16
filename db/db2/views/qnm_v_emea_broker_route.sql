@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_ROUTE: read-only projection of emea broker route for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.BROKER_REF,
+         t.CONTAINER_COUNT,
+         t.CONTACT_EMAIL,
+         t.STATUS_CODE,
+         t.EFFECTIVE_DATE,
+         t.QUANTITY,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_ROUTE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_TREATY: read-only projection of emea project treaty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_TREATY AS
+  SELECT t.TREATY_NO,
+         t.PROJECT_REF,
+         t.EFFECTIVE_DATE,
+         t.VOYAGE_REF,
+         t.SETTLEMENT_DATE,
+         t.NET_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_TREATY TO QNMREAD;

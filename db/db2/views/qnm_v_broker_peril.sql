@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_PERIL: read-only projection of broker peril for the portal and reporting
+CREATE VIEW QNM.V_BROKER_PERIL AS
+  SELECT t.PERIL_NO,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.PORT_OF_DISCHARGE,
+         t.APPROVED_FLAG,
+         t.CONTACT_EMAIL,
+         t.VOYAGE_REF,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_PERIL TO QNMREAD;

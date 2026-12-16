@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_INVOICE: read-only projection of apac inland invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.INLAND_REF,
+         t.GROSS_AMOUNT,
+         t.QUANTITY,
+         t.CARGO_CLASS,
+         t.TREATY_REF,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_INVOICE TO QNMREAD;

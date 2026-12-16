@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_DEPOT: read-only projection of emea liability depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.LIABILITY_REF,
+         t.BROKER_REF,
+         t.SURVEYOR_REF,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_DEPOT TO QNMREAD;

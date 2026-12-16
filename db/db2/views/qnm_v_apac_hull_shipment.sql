@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_SHIPMENT: read-only projection of apac hull shipment for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.HULL_REF,
+         t.COUNTRY_CODE,
+         t.NET_AMOUNT,
+         t.CREATED_BY,
+         t.LIEN_FLAG,
+         t.CURRENCY_CODE,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_SHIPMENT TO QNMREAD;

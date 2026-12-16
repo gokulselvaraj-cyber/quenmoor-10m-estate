@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_ROUTE: read-only projection of emea transit route for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.TRANSIT_REF,
+         t.SURVEYOR_REF,
+         t.VOYAGE_REF,
+         t.COUNTRY_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_ROUTE TO QNMREAD;

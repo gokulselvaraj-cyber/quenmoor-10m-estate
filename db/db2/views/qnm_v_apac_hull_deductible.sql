@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_DEDUCTIBLE: read-only projection of apac hull deductible for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.HULL_REF,
+         t.LIEN_FLAG,
+         t.CURRENCY_CODE,
+         t.STATUS_CODE,
+         t.RESERVE_AMOUNT,
+         t.VESSEL_NAME,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_DEDUCTIBLE t
+   WHERE t.DEDUCTIBLE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_DEDUCTIBLE TO QNMREAD;

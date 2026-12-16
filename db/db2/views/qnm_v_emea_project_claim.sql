@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_CLAIM: read-only projection of emea project claim for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.PROJECT_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CURRENCY_CODE,
+         t.LINE_COUNT,
+         t.VESSEL_NAME,
+         t.CREATED_BY,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_CLAIM TO QNMREAD;

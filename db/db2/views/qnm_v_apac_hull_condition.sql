@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_CONDITION: read-only projection of apac hull condition for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.HULL_REF,
+         t.GROSS_AMOUNT,
+         t.CARGO_CLASS,
+         t.EXPIRY_DATE,
+         t.CREATED_TS,
+         t.APPROVED_FLAG,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_CONDITION TO QNMREAD;

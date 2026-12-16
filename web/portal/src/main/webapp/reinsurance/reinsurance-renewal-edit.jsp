@@ -1,0 +1,142 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- reinsurance-renewal-edit: reinsurance renewal when the surveyor report arrives --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Reinsurance Renewal" />
+</jsp:include>
+<div class="qnm-page qnm-reinsurance-renewal">
+  <h1>Reinsurance Renewal</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Renewal no</th>
+      <th>Reinsurance ref</th>
+      <th>Container count</th>
+      <th>Expiry date</th>
+      <th>Approved flag</th>
+      <th>Voyage ref</th>
+      <th>Effective date</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${reinsuranceRenewalList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.renewalNo}" /></td>
+          <td><c:out value="${row.reinsuranceRef}" /></td>
+          <td><c:out value="${row.containerCount}" /></td>
+          <td><fmt:formatDate value="${row.expiryDate}" pattern="dd MMM yyyy" /></td>
+          <td><c:out value="${row.approvedFlag}" /></td>
+          <td><c:out value="${row.voyageRef}" /></td>
+          <td><fmt:formatDate value="${row.effectiveDate}" pattern="dd MMM yyyy" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <c:if test="${reinsuranceRenewal.renewalNo gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="reinsurance-renewal.renewal-no.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${reinsuranceRenewal.containerCount == 'R'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${reinsuranceRenewal.containerCount}</span>
+    </c:otherwise>
+  </c:choose>
+  <div class="qnm-field">
+    <label for="effectiveDate">Effective date</label>
+    <input type="text" id="effectiveDate" name="effectiveDate" value="${fn:escapeXml(reinsuranceRenewal.effectiveDate)}" />
+    <span class="hint"><fmt:message key="hint.effective-date" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${reinsuranceRenewal.renewalNo == 'A'}">
+      <span class="badge badge-ok">Active</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${reinsuranceRenewal.renewalNo}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${reinsuranceRenewal.expiryDate gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="reinsurance-renewal.expiry-date.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceRenewal.brokerRef gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-renewal.broker-ref.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceRenewal.vesselName gt 100}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="reinsurance-renewal.vessel-name.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="expiryDate">Expiry date</label>
+    <input type="text" id="expiryDate" name="expiryDate" value="${fn:escapeXml(reinsuranceRenewal.expiryDate)}" />
+    <span class="hint"><fmt:message key="hint.expiry-date" /></span>
+  </div>
+  <c:if test="${reinsuranceRenewal.brokerRef gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-renewal.broker-ref.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceRenewal.containerCount gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-renewal.container-count.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceRenewal.brokerRef gt 100}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="reinsurance-renewal.broker-ref.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceRenewal.brokerRef gt 100}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-renewal.broker-ref.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceRenewal.effectiveDate gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="reinsurance-renewal.effective-date.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="effectiveDate">Effective date</label>
+    <input type="text" id="effectiveDate" name="effectiveDate" value="${fn:escapeXml(reinsuranceRenewal.effectiveDate)}" />
+    <span class="hint"><fmt:message key="hint.effective-date" /></span>
+  </div>
+  <c:if test="${reinsuranceRenewal.brokerRef gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-renewal.broker-ref.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceRenewal.brokerRef gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="reinsurance-renewal.broker-ref.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="effectiveDate">Effective date</label>
+    <input type="text" id="effectiveDate" name="effectiveDate" value="${fn:escapeXml(reinsuranceRenewal.effectiveDate)}" />
+    <span class="hint"><fmt:message key="hint.effective-date" /></span>
+  </div>
+  <div class="qnm-field">
+    <label for="expiryDate">Expiry date</label>
+    <input type="text" id="expiryDate" name="expiryDate" value="${fn:escapeXml(reinsuranceRenewal.expiryDate)}" />
+    <span class="hint"><fmt:message key="hint.expiry-date" /></span>
+  </div>
+  <c:if test="${reinsuranceRenewal.currencyCode gt 0}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="reinsurance-renewal.currency-code.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceRenewal.brokerRef gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-renewal.broker-ref.notice" />
+    </div>
+  </c:if>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

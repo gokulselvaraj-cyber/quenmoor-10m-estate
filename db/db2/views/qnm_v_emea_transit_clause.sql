@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_CLAUSE: read-only projection of emea transit clause for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.TRANSIT_REF,
+         t.PERIL_CODE,
+         t.CURRENCY_CODE,
+         t.REMARKS,
+         t.PORT_OF_LOADING,
+         t.EFFECTIVE_DATE,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_CLAUSE TO QNMREAD;

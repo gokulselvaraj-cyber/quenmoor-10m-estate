@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_PREMIUM: read-only projection of emea storage premium for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.STORAGE_REF,
+         t.COUNTRY_CODE,
+         t.GROSS_AMOUNT,
+         t.INSURED_NAME,
+         t.RATE_PCT,
+         t.VOYAGE_REF,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_PREMIUM TO QNMREAD;

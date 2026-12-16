@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_RENEWAL: read-only projection of inland renewal for the portal and reporting
+CREATE VIEW QNM.V_INLAND_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.INLAND_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.REMARKS,
+         t.PERIL_CODE,
+         t.BROKER_REF,
+         t.SUM_INSURED,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_RENEWAL TO QNMREAD;

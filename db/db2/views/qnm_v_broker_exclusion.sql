@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_EXCLUSION: read-only projection of broker exclusion for the portal and reporting
+CREATE VIEW QNM.V_BROKER_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.CURRENCY_CODE,
+         t.UPDATED_TS,
+         t.PERIL_CODE,
+         t.PORT_OF_LOADING,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_EXCLUSION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_INSURED: read-only projection of apac fleet insured for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_INSURED AS
+  SELECT t.INSURED_NO,
+         t.FLEET_REF,
+         t.CARGO_CLASS,
+         t.CONTAINER_COUNT,
+         t.VESSEL_NAME,
+         t.RATE_PCT,
+         t.GROSS_AMOUNT,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_INSURED TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_PREMIUM: read-only projection of storage premium for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.STORAGE_REF,
+         t.REMARKS,
+         t.QUANTITY,
+         t.GROSS_WEIGHT_KG,
+         t.CONTAINER_COUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_PREMIUM t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_STORAGE_PREMIUM TO QNMREAD;

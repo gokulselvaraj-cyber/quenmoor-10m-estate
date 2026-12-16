@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_PREMIUM: read-only projection of emea transit premium for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.TRANSIT_REF,
+         t.SUM_INSURED,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.UPDATED_TS,
+         t.VESSEL_NAME,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_PREMIUM TO QNMREAD;

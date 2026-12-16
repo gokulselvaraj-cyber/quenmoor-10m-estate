@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_ALLOCATION: read-only projection of project allocation for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.PROJECT_REF,
+         t.UPDATED_TS,
+         t.LIEN_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_ALLOCATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_ALLOCATION TO QNMREAD;

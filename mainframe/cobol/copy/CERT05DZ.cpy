@@ -1,0 +1,20 @@
+      * ==================================================================
+      * COPYBOOK : CERT05DZ - EMEA1TRANSIT CERTIFICATE RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  CERT05DZ.
+           05  CERT-REC-TYPE        PIC X(2).
+           05  CERT-CERTIFICATE-NO        PIC X(12).
+           05  CERT-TRANSIT-REF           PIC X(10).
+           05  CERT-EXPIRY-DATE           PIC 9(8).
+           05  CERT-EXPIRY-DATE-R REDEFINES CERT-EXPIRY-DATE.
+               10  CERT-YYYY  PIC 9(4).
+               10  CERT-MM    PIC 99.
+               10  CERT-DD    PIC 99.
+           05  CERT-BROKER-REF            PIC X(14).
+           05  CERT-TREATY-REF            PIC X(12).
+           05  CERT-APPROVED-FLAG         PIC X.
+           05  CERT-LINE-COUNT            PIC S9(9) COMP.
+           05  CERT-RESERVE-AMOUNT        PIC S9(11)V99 COMP-3.
+           05  CERT-CREATED-BY            PIC X(12).
+           05  CERT-FILLER          PIC X(39).

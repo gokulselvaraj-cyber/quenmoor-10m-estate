@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_JOURNAL: read-only projection of emea cargo journal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.CARGO_REF,
+         t.RESERVE_AMOUNT,
+         t.PRIORITY,
+         t.LIEN_FLAG,
+         t.EXPIRY_DATE,
+         t.APPROVED_FLAG,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_JOURNAL TO QNMREAD;

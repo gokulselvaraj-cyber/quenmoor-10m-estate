@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_SLIP: read-only projection of offshore slip for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_SLIP AS
+  SELECT t.SLIP_NO,
+         t.OFFSHORE_REF,
+         t.SUM_INSURED,
+         t.LINE_COUNT,
+         t.SETTLEMENT_DATE,
+         t.VESSEL_NAME,
+         t.NET_AMOUNT,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_SLIP TO QNMREAD;

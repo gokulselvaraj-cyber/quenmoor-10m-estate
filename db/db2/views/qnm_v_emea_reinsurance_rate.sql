@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_REINSURANCE_RATE: read-only projection of emea reinsurance rate for the portal and reporting
+CREATE VIEW QNM.V_EMEA_REINSURANCE_RATE AS
+  SELECT t.RATE_NO,
+         t.REINSURANCE_REF,
+         t.COUNTRY_CODE,
+         t.TAX_AMOUNT,
+         t.CARGO_CLASS,
+         t.PERIL_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_REINSURANCE_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_REINSURANCE_RATE TO QNMREAD;

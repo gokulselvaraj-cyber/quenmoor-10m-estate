@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_EXCESS: read-only projection of transit excess for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.TRANSIT_REF,
+         t.INSURED_NAME,
+         t.APPROVED_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.COUNTRY_CODE,
+         t.SURVEYOR_REF,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_EXCESS TO QNMREAD;

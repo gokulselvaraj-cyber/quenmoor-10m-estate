@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_RECOVERY: read-only projection of emea fleet recovery for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.FLEET_REF,
+         t.PERIL_CODE,
+         t.CONTAINER_COUNT,
+         t.QUANTITY,
+         t.CREATED_TS,
+         t.SURVEYOR_REF,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_RECOVERY TO QNMREAD;

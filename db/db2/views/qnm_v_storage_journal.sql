@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_JOURNAL: read-only projection of storage journal for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.STORAGE_REF,
+         t.SETTLEMENT_DATE,
+         t.APPROVED_FLAG,
+         t.REMARKS,
+         t.LIEN_FLAG,
+         t.PORT_OF_LOADING,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_JOURNAL TO QNMREAD;

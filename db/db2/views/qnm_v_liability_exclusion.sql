@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_EXCLUSION: read-only projection of liability exclusion for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.LIABILITY_REF,
+         t.RATE_PCT,
+         t.CANCELLED_FLAG,
+         t.UPDATED_TS,
+         t.SETTLEMENT_DATE,
+         t.PORT_OF_LOADING,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_EXCLUSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_EXCLUSION TO QNMREAD;

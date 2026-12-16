@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_VOYAGE: read-only projection of emea marine voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.MARINE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.GROSS_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.NET_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_VOYAGE TO QNMREAD;

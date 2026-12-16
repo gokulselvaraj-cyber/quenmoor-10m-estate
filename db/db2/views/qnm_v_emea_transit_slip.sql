@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_SLIP: read-only projection of emea transit slip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_SLIP AS
+  SELECT t.SLIP_NO,
+         t.TRANSIT_REF,
+         t.QUANTITY,
+         t.CARGO_CLASS,
+         t.SUM_INSURED,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_SLIP TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_RECOVERY: read-only projection of inland recovery for the portal and reporting
+CREATE VIEW QNM.V_INLAND_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.INLAND_REF,
+         t.CURRENCY_CODE,
+         t.COUNTRY_CODE,
+         t.UPDATED_TS,
+         t.EFFECTIVE_DATE,
+         t.TAX_AMOUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_RECOVERY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_RECOVERY TO QNMREAD;

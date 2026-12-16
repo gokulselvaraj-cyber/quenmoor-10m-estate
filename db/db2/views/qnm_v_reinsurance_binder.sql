@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_BINDER: read-only projection of reinsurance binder for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_BINDER AS
+  SELECT t.BINDER_NO,
+         t.REINSURANCE_REF,
+         t.GROSS_AMOUNT,
+         t.BROKER_REF,
+         t.QUANTITY,
+         t.NET_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_BINDER TO QNMREAD;

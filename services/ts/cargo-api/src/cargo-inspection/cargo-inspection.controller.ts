@@ -1,0 +1,55 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+// cargo-inspection - before it reaches the ledger
+
+import { Router, Request, Response } from 'express';
+import { CargoInspectionService } from './cargo-inspection.service';
+
+export function cargoInspectionRouter(service: CargoInspectionService): Router {
+  const router = Router();
+  router.get('/cargo-inspection/:inspectionNo', async (req: Request, res: Response) => {
+    const found = await service.lookup(req.params.inspectionNo);
+    if (found.length === 0) {
+      res.status(404).json({ error: 'not found' });
+      return;
+    }
+    res.json(found);
+  });
+  return router;
+}
+
+/** Cargo inspection flags for the claims handler queue. */
+export function isCargoInspectionWithinAppetite(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Cargo inspection posts when the surveyor report arrives. */
+export function isCargoInspectionWithinAuthority(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Cargo inspection posts when the vessel changes flag. */
+export function isCargoInspectionWithinAuthority2(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Cargo inspection flags before it reaches the ledger. */
+export function isCargoInspectionWithinAuthority3(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+

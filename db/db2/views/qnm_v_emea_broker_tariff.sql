@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_TARIFF: read-only projection of emea broker tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.BROKER_REF,
+         t.VESSEL_NAME,
+         t.GROSS_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.QUANTITY,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_TARIFF TO QNMREAD;

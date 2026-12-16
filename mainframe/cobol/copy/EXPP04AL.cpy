@@ -1,0 +1,22 @@
+      * ==================================================================
+      * COPYBOOK : EXPP04AL - BALTIC PROJECT EXPOSURE RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  EXPP04AL.
+           05  EXPP-REC-TYPE        PIC X(2).
+           05  EXPP-EXPOSURE-NO           PIC X(12).
+           05  EXPP-PROJECT-REF           PIC X(16).
+           05  EXPP-LIEN-FLAG             PIC X.
+           05  EXPP-SUM-INSURED           PIC S9(11)V99 COMP-3.
+           05  EXPP-INSURED-NAME          PIC X(60).
+           05  EXPP-CREATED-BY            PIC X(12).
+           05  EXPP-EFFECTIVE-DATE        PIC 9(8).
+           05  EXPP-EFFECTIVE-DATE-R REDEFINES EXPP-EFFECTIVE-DATE.
+               10  EXPP-YYYY  PIC 9(4).
+               10  EXPP-MM    PIC 99.
+               10  EXPP-DD    PIC 99.
+           05  EXPP-NET-AMOUNT            PIC S9(11)V99 COMP-3.
+           05  EXPP-RATE-PCT              PIC S9(11)V99 COMP-3.
+           05  EXPP-CONTACT-EMAIL         PIC X(80).
+           05  EXPP-QUANTITY              PIC S9(9) COMP.
+           05  EXPP-FILLER          PIC X(37).

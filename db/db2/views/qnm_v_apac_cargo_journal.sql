@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_JOURNAL: read-only projection of apac cargo journal for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.CARGO_REF,
+         t.VOYAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.LIEN_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_JOURNAL TO QNMREAD;

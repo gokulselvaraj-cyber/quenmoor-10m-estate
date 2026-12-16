@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_RESERVE: read-only projection of apac cargo reserve for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.CARGO_REF,
+         t.GROSS_AMOUNT,
+         t.TAX_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_RESERVE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_POLICY_SUMMARY: read-only projection of cargo policy for the portal and reporting
+CREATE VIEW QNM.V_POLICY_SUMMARY AS
+  SELECT t.POLICY_NO,
+         t.CARGO_REF,
+         t.CREATED_TS,
+         t.PORT_OF_LOADING,
+         t.GROSS_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.PORT_OF_DISCHARGE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_POLICY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_POLICY_SUMMARY TO QNMREAD;

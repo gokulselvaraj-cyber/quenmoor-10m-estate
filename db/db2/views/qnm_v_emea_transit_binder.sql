@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_BINDER: read-only projection of emea transit binder for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_BINDER AS
+  SELECT t.BINDER_NO,
+         t.TRANSIT_REF,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         t.INSURED_NAME,
+         t.CARGO_CLASS,
+         t.CREATED_BY,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_BINDER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_BINDER TO QNMREAD;

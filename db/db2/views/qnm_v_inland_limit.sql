@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_LIMIT: read-only projection of inland limit for the portal and reporting
+CREATE VIEW QNM.V_INLAND_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.INLAND_REF,
+         t.BROKER_REF,
+         t.CURRENCY_CODE,
+         t.INSURED_NAME,
+         t.EXPIRY_DATE,
+         t.PORT_OF_DISCHARGE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_LIMIT TO QNMREAD;

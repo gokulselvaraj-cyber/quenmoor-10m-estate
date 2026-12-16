@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_QUOTE: read-only projection of emea offshore quote for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.OFFSHORE_REF,
+         t.CURRENCY_CODE,
+         t.QUANTITY,
+         t.APPROVED_FLAG,
+         t.SURVEYOR_REF,
+         t.UPDATED_TS,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_QUOTE TO QNMREAD;

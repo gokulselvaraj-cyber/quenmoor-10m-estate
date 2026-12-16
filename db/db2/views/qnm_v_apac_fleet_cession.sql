@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_CESSION: read-only projection of apac fleet cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_CESSION AS
+  SELECT t.CESSION_NO,
+         t.FLEET_REF,
+         t.EXPIRY_DATE,
+         t.PORT_OF_LOADING,
+         t.PERIL_CODE,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_CESSION TO QNMREAD;

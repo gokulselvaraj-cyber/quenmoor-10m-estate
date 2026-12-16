@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_ADJUSTER: read-only projection of storage adjuster for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.STORAGE_REF,
+         t.PORT_OF_LOADING,
+         t.LIEN_FLAG,
+         t.CARGO_CLASS,
+         t.RATE_PCT,
+         t.RESERVE_AMOUNT,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_ADJUSTER TO QNMREAD;

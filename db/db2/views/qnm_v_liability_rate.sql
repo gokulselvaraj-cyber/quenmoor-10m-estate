@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_RATE: read-only projection of liability rate for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_RATE AS
+  SELECT t.RATE_NO,
+         t.LIABILITY_REF,
+         t.VESSEL_NAME,
+         t.PORT_OF_LOADING,
+         t.CURRENCY_CODE,
+         t.CONTACT_EMAIL,
+         t.CONTAINER_COUNT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_RATE TO QNMREAD;

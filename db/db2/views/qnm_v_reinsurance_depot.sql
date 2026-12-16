@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_DEPOT: read-only projection of reinsurance depot for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.REINSURANCE_REF,
+         t.LIEN_FLAG,
+         t.RESERVE_AMOUNT,
+         t.SURVEYOR_REF,
+         t.PORT_OF_DISCHARGE,
+         t.PERIL_CODE,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_DEPOT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_DEPOT TO QNMREAD;

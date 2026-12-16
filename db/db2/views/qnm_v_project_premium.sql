@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_PREMIUM: read-only projection of project premium for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.PROJECT_REF,
+         t.LIEN_FLAG,
+         t.NET_AMOUNT,
+         t.SURVEYOR_REF,
+         t.SETTLEMENT_DATE,
+         t.CARGO_CLASS,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_PREMIUM t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_PREMIUM TO QNMREAD;

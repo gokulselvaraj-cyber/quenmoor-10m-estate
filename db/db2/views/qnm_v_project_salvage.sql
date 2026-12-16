@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_SALVAGE: read-only projection of project salvage for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.PROJECT_REF,
+         t.SUM_INSURED,
+         t.REMARKS,
+         t.APPROVED_FLAG,
+         t.SETTLEMENT_DATE,
+         t.TREATY_REF,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_SALVAGE TO QNMREAD;

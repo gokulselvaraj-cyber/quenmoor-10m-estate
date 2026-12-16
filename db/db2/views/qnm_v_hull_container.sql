@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_CONTAINER: read-only projection of hull container for the portal and reporting
+CREATE VIEW QNM.V_HULL_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.HULL_REF,
+         t.QUANTITY,
+         t.CONTACT_EMAIL,
+         t.VESSEL_NAME,
+         t.GROSS_WEIGHT_KG,
+         t.TREATY_REF,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_CONTAINER TO QNMREAD;

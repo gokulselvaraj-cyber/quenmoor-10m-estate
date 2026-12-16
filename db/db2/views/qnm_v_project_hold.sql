@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_HOLD: read-only projection of project hold for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_HOLD AS
+  SELECT t.HOLD_NO,
+         t.PROJECT_REF,
+         t.SETTLEMENT_DATE,
+         t.PRIORITY,
+         t.LINE_COUNT,
+         t.APPROVED_FLAG,
+         t.INSURED_NAME,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_HOLD TO QNMREAD;

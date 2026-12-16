@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_ROUTE: read-only projection of apac liability route for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.LIABILITY_REF,
+         t.SURVEYOR_REF,
+         t.PORT_OF_DISCHARGE,
+         t.SUM_INSURED,
+         t.UPDATED_TS,
+         t.EXPIRY_DATE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_ROUTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_ROUTE TO QNMREAD;

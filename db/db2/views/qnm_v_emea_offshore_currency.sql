@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_CURRENCY: read-only projection of emea offshore currency for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.OFFSHORE_REF,
+         t.CONTACT_EMAIL,
+         t.RESERVE_AMOUNT,
+         t.REMARKS,
+         t.VOYAGE_REF,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_CURRENCY TO QNMREAD;

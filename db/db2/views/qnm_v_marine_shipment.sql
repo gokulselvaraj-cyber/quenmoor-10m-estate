@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_SHIPMENT: read-only projection of marine shipment for the portal and reporting
+CREATE VIEW QNM.V_MARINE_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.MARINE_REF,
+         t.PRIORITY,
+         t.SUM_INSURED,
+         t.GROSS_AMOUNT,
+         t.BROKER_REF,
+         t.APPROVED_FLAG,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_SHIPMENT TO QNMREAD;

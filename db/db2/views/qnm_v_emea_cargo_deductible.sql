@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_DEDUCTIBLE: read-only projection of emea cargo deductible for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.CARGO_REF,
+         t.EFFECTIVE_DATE,
+         t.QUANTITY,
+         t.VOYAGE_REF,
+         t.TREATY_REF,
+         t.BROKER_REF,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_DEDUCTIBLE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_DEDUCTIBLE TO QNMREAD;

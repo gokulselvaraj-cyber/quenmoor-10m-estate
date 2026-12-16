@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_LIMIT: read-only projection of emea transit limit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.TRANSIT_REF,
+         t.EFFECTIVE_DATE,
+         t.SURVEYOR_REF,
+         t.STATUS_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.NET_AMOUNT,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_LIMIT TO QNMREAD;

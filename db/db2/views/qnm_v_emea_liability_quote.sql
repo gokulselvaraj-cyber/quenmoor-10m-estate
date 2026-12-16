@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_QUOTE: read-only projection of emea liability quote for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.LIABILITY_REF,
+         t.APPROVED_FLAG,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         t.BROKER_REF,
+         t.CURRENCY_CODE,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_QUOTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_QUOTE TO QNMREAD;

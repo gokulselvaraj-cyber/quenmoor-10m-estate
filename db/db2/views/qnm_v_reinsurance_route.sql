@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_ROUTE: read-only projection of reinsurance route for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.REINSURANCE_REF,
+         t.CREATED_BY,
+         t.TAX_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.REMARKS,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_ROUTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_ROUTE TO QNMREAD;

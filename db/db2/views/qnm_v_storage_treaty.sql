@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_TREATY: read-only projection of storage treaty for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_TREATY AS
+  SELECT t.TREATY_NO,
+         t.STORAGE_REF,
+         t.INSURED_NAME,
+         t.PRIORITY,
+         t.APPROVED_FLAG,
+         t.TREATY_REF,
+         t.TAX_AMOUNT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_TREATY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_CLAIM: read-only projection of emea liability claim for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.LIABILITY_REF,
+         t.RESERVE_AMOUNT,
+         t.PERIL_CODE,
+         t.CREATED_BY,
+         t.BROKER_REF,
+         t.CURRENCY_CODE,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_CLAIM TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_INSURED: read-only projection of emea marine insured for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_INSURED AS
+  SELECT t.INSURED_NO,
+         t.MARINE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         t.VOYAGE_REF,
+         t.QUANTITY,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_INSURED TO QNMREAD;

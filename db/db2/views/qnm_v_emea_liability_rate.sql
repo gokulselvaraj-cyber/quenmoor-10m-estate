@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_RATE: read-only projection of emea liability rate for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_RATE AS
+  SELECT t.RATE_NO,
+         t.LIABILITY_REF,
+         t.CREATED_TS,
+         t.CANCELLED_FLAG,
+         t.CURRENCY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_RATE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_RATE TO QNMREAD;

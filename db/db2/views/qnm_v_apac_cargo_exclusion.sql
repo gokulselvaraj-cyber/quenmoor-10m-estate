@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_EXCLUSION: read-only projection of apac cargo exclusion for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.CARGO_REF,
+         t.APPROVED_FLAG,
+         t.CREATED_BY,
+         t.BROKER_REF,
+         t.EFFECTIVE_DATE,
+         t.REMARKS,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_EXCLUSION TO QNMREAD;

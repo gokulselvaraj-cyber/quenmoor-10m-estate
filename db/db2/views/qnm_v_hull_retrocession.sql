@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_RETROCESSION: read-only projection of hull retrocession for the portal and reporting
+CREATE VIEW QNM.V_HULL_RETROCESSION AS
+  SELECT t.RETROCESSION_NO,
+         t.HULL_REF,
+         t.CARGO_CLASS,
+         t.EXPIRY_DATE,
+         t.REMARKS,
+         t.NET_AMOUNT,
+         t.RATE_PCT,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_RETROCESSION t
+   WHERE t.RETROCESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_RETROCESSION TO QNMREAD;

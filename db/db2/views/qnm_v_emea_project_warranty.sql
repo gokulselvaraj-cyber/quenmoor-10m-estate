@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_WARRANTY: read-only projection of emea project warranty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.PROJECT_REF,
+         t.PERIL_CODE,
+         t.EFFECTIVE_DATE,
+         t.APPROVED_FLAG,
+         t.SETTLEMENT_DATE,
+         t.CANCELLED_FLAG,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_WARRANTY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_WARRANTY TO QNMREAD;

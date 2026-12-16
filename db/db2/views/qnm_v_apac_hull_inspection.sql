@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_INSPECTION: read-only projection of apac hull inspection for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.HULL_REF,
+         t.PERIL_CODE,
+         t.PRIORITY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.NET_AMOUNT,
+         t.VOYAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_INSPECTION t
+   WHERE t.INSPECTION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_INSPECTION TO QNMREAD;

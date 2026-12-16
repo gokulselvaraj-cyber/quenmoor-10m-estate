@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_SALVAGE: read-only projection of emea cargo salvage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.CARGO_REF,
+         t.VESSEL_NAME,
+         t.STATUS_CODE,
+         t.LINE_COUNT,
+         t.PORT_OF_LOADING,
+         t.BROKER_REF,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_SALVAGE TO QNMREAD;

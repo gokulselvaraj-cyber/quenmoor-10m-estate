@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_INVOICE: read-only projection of transit invoice for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.TRANSIT_REF,
+         t.QUANTITY,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         t.RATE_PCT,
+         t.SUM_INSURED,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_INVOICE TO QNMREAD;

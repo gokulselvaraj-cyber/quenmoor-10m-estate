@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_RENEWAL: read-only projection of storage renewal for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.STORAGE_REF,
+         t.PORT_OF_LOADING,
+         t.CONTAINER_COUNT,
+         t.UPDATED_TS,
+         t.VOYAGE_REF,
+         t.LINE_COUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_RENEWAL TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_JOURNAL: read-only projection of apac marine journal for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.MARINE_REF,
+         t.REMARKS,
+         t.CARGO_CLASS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CURRENCY_CODE,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_JOURNAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_JOURNAL TO QNMREAD;

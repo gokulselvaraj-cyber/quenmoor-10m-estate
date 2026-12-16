@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_INSURED: read-only projection of emea fleet insured for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_INSURED AS
+  SELECT t.INSURED_NO,
+         t.FLEET_REF,
+         t.EFFECTIVE_DATE,
+         t.STATUS_CODE,
+         t.CREATED_TS,
+         t.APPROVED_FLAG,
+         t.PORT_OF_DISCHARGE,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_INSURED TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_VESSEL: read-only projection of apac cargo vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.CARGO_REF,
+         t.TAX_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.PORT_OF_LOADING,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_VESSEL TO QNMREAD;

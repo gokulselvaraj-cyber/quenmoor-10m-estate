@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_LEDGER: read-only projection of offshore ledger for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.OFFSHORE_REF,
+         t.LIEN_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.CARGO_CLASS,
+         t.CONTAINER_COUNT,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_LEDGER TO QNMREAD;

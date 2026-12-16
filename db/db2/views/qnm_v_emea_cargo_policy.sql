@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_POLICY: read-only projection of emea cargo policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_POLICY AS
+  SELECT t.POLICY_NO,
+         t.CARGO_REF,
+         t.SURVEYOR_REF,
+         t.SETTLEMENT_DATE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LINE_COUNT,
+         t.APPROVED_FLAG,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_POLICY TO QNMREAD;

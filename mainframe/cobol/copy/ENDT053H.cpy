@@ -1,0 +1,25 @@
+      * ==================================================================
+      * COPYBOOK : ENDT053H - EMEA1TRANSIT ENDORSEMENT RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  ENDT053H.
+           05  ENDT-REC-TYPE        PIC X(2).
+           05  ENDT-ENDORSEMENT-NO        PIC X(12).
+           05  ENDT-TRANSIT-REF           PIC X(10).
+           05  ENDT-SURVEYOR-REF          PIC X(12).
+           05  ENDT-LIEN-FLAG             PIC X.
+           05  ENDT-PRIORITY              PIC S9(9) COMP.
+           05  ENDT-CONTAINER-COUNT       PIC S9(9) COMP.
+           05  ENDT-EFFECTIVE-DATE        PIC 9(8).
+           05  ENDT-EFFECTIVE-DATE-R REDEFINES ENDT-EFFECTIVE-DATE.
+               10  ENDT-YYYY  PIC 9(4).
+               10  ENDT-MM    PIC 99.
+               10  ENDT-DD    PIC 99.
+           05  ENDT-PORT-OF-LOADING       PIC X(5).
+           05  ENDT-RATE-PCT              PIC S9(11)V99 COMP-3.
+           05  ENDT-VESSEL-NAME           PIC X(40).
+           05  ENDT-DEDUCTIBLE-AMOUNT     PIC S9(11)V99 COMP-3.
+           05  ENDT-RESERVE-AMOUNT        PIC S9(11)V99 COMP-3.
+           05  ENDT-CONTACT-EMAIL         PIC X(80).
+           05  ENDT-VOYAGE-REF            PIC X(16).
+           05  ENDT-FILLER          PIC X(21).

@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_CONDITION: read-only projection of storage condition for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.STORAGE_REF,
+         t.LIEN_FLAG,
+         t.EXPIRY_DATE,
+         t.VOYAGE_REF,
+         t.VESSEL_NAME,
+         t.UPDATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_CONDITION TO QNMREAD;

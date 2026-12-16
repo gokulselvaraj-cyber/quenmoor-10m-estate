@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_RESERVE: read-only projection of emea broker reserve for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.BROKER_REF,
+         t.SURVEYOR_REF,
+         t.CONTAINER_COUNT,
+         t.TREATY_REF,
+         t.COUNTRY_CODE,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_RESERVE TO QNMREAD;

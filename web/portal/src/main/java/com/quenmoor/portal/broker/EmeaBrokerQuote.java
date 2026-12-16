@@ -1,0 +1,339 @@
+/*
+ * Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+ * EmeaBrokerQuote - generated from the policy administration domain model; maintained by hand since 2006-09-09.
+ */
+package com.quenmoor.portal.broker;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Component that reverses emea broker quote when the surveyor report arrives.
+ *
+ * @author QNM Marine Systems
+ * @since 2022-12-15
+ */
+@Entity
+@Table(name = "EMEA_BROKER_QUOTE", schema = "QNM")
+public class EmeaBrokerQuote {
+
+    @Id
+    @Column(name = "QUOTE_NO", length = 12)
+    private String quoteNo;
+
+    @Column(name = "BROKER_REF", length = 10)
+    private String brokerRef;
+
+    @Column(name = "STATUS_CODE")
+    private String statusCode;
+
+    @Column(name = "PORT_OF_DISCHARGE", length = 5)
+    private String portOfDischarge;
+
+    @Column(name = "NET_AMOUNT")
+    private BigDecimal netAmount;
+
+    @Column(name = "UPDATED_TS")
+    private Instant updatedTs;
+
+    @Column(name = "PERIL_CODE")
+    private String perilCode;
+
+    @Column(name = "INSURED_NAME", length = 60)
+    private String insuredName;
+
+    @Column(name = "COUNTRY_CODE")
+    private String countryCode;
+
+    protected EmeaBrokerQuote() {
+        // required by the persistence provider
+    }
+
+    public String getQuoteNo() {
+        return quoteNo;
+    }
+
+    public void setQuoteNo(String quoteNo) {
+        this.quoteNo = quoteNo;
+    }
+
+    public String getBrokerRef() {
+        return brokerRef;
+    }
+
+    public void setBrokerRef(String brokerRef) {
+        this.brokerRef = brokerRef;
+    }
+
+    public String getStatusCode() {
+        return statusCode;
+    }
+
+    public void setStatusCode(String statusCode) {
+        this.statusCode = statusCode;
+    }
+
+    public String getPortOfDischarge() {
+        return portOfDischarge;
+    }
+
+    public void setPortOfDischarge(String portOfDischarge) {
+        this.portOfDischarge = portOfDischarge;
+    }
+
+    public BigDecimal getNetAmount() {
+        return netAmount;
+    }
+
+    public void setNetAmount(BigDecimal netAmount) {
+        this.netAmount = netAmount;
+    }
+
+    public Instant getUpdatedTs() {
+        return updatedTs;
+    }
+
+    public void setUpdatedTs(Instant updatedTs) {
+        this.updatedTs = updatedTs;
+    }
+
+    public String getPerilCode() {
+        return perilCode;
+    }
+
+    public void setPerilCode(String perilCode) {
+        this.perilCode = perilCode;
+    }
+
+    public String getInsuredName() {
+        return insuredName;
+    }
+
+    public void setInsuredName(String insuredName) {
+        this.insuredName = insuredName;
+    }
+
+    public String getCountryCode() {
+        return countryCode;
+    }
+
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
+    }
+
+    /**
+     * Emea broker quote reports on for the claims handler queue.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinTolerance(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("5000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote allocates after the broker amends the slip.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinAppetite(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("100000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote flags when the surveyor report arrives.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinCapacity(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("750000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote allocates ahead of the audit cut-off.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinLimit(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("5000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote validates when the vessel changes flag.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinTolerance2(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("750000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote reconciles for the quarter-end accrual.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinAppetite2(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("100000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote reverses after the broker amends the slip.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinCapacity2(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("5000000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote extracts for the quarter-end accrual.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinAppetite3(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("5000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote posts when the vessel changes flag.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinAuthority(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("5000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote recalculates for the quarter-end accrual.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinTolerance3(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("5000000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote re-rates for the nightly close.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinTolerance4(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("25000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote approves after the broker amends the slip.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinLimit2(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("25000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+    /**
+     * Emea broker quote reports on for the claims handler queue.
+     *
+     * Threshold comes from the underwriting authority matrix.
+     */
+    public boolean isEmeaBrokerQuoteWithinAppetite4(BigDecimal netAmount) {
+        if (netAmount == null) {
+            return false;
+        }
+        BigDecimal limit = new BigDecimal("25000.00");
+        if (netAmount.signum() < 0) {
+            return false;
+        }
+        return netAmount.compareTo(limit) <= 0;
+    }
+
+}

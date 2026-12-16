@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_LINESLIP: read-only projection of cargo lineslip for the portal and reporting
+CREATE VIEW QNM.V_CARGO_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.CARGO_REF,
+         t.NET_AMOUNT,
+         t.QUANTITY,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_LINESLIP TO QNMREAD;

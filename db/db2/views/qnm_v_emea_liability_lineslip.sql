@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_LINESLIP: read-only projection of emea liability lineslip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.LIABILITY_REF,
+         t.SURVEYOR_REF,
+         t.LIEN_FLAG,
+         t.BROKER_REF,
+         t.CANCELLED_FLAG,
+         t.VOYAGE_REF,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_LINESLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_LINESLIP TO QNMREAD;

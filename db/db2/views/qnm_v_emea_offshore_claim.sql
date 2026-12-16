@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_CLAIM: read-only projection of emea offshore claim for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.OFFSHORE_REF,
+         t.PRIORITY,
+         t.TAX_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_CLAIM TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_CLAIM: read-only projection of offshore claim for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.OFFSHORE_REF,
+         t.VESSEL_NAME,
+         t.STATUS_CODE,
+         t.SURVEYOR_REF,
+         t.PRIORITY,
+         t.GROSS_AMOUNT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_CLAIM TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_PREMIUM: read-only projection of apac hull premium for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.HULL_REF,
+         t.LIEN_FLAG,
+         t.CREATED_TS,
+         t.QUANTITY,
+         t.INSURED_NAME,
+         t.CONTAINER_COUNT,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_PREMIUM TO QNMREAD;

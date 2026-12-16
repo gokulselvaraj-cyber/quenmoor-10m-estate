@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_ADJUSTER: read-only projection of apac project adjuster for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.PROJECT_REF,
+         t.UPDATED_TS,
+         t.CREATED_BY,
+         t.LIEN_FLAG,
+         t.CARGO_CLASS,
+         t.BROKER_REF,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_ADJUSTER TO QNMREAD;

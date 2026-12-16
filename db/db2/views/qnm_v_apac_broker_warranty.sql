@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_WARRANTY: read-only projection of apac broker warranty for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.BROKER_REF,
+         t.SUM_INSURED,
+         t.SETTLEMENT_DATE,
+         t.CREATED_TS,
+         t.CONTAINER_COUNT,
+         t.LINE_COUNT,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_WARRANTY TO QNMREAD;

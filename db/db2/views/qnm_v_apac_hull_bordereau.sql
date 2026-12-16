@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_BORDEREAU: read-only projection of apac hull bordereau for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.HULL_REF,
+         t.APPROVED_FLAG,
+         t.CURRENCY_CODE,
+         t.SUM_INSURED,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_BORDEREAU TO QNMREAD;

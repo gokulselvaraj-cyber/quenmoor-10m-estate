@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_RESERVE: read-only projection of cargo reserve for the portal and reporting
+CREATE VIEW QNM.V_CARGO_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.CARGO_REF,
+         t.APPROVED_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.BROKER_REF,
+         t.RATE_PCT,
+         t.CREATED_TS,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_RESERVE TO QNMREAD;

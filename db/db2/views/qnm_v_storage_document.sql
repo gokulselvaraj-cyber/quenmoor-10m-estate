@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_DOCUMENT: read-only projection of storage document for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.STORAGE_REF,
+         t.PORT_OF_LOADING,
+         t.STATUS_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.QUANTITY,
+         t.REMARKS,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_DOCUMENT TO QNMREAD;

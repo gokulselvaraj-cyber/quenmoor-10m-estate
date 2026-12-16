@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_DEPOT: read-only projection of offshore depot for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.OFFSHORE_REF,
+         t.SETTLEMENT_DATE,
+         t.RATE_PCT,
+         t.QUANTITY,
+         t.PORT_OF_LOADING,
+         t.PERIL_CODE,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_DEPOT TO QNMREAD;

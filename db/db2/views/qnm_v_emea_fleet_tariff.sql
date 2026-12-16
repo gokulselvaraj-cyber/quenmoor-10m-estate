@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_TARIFF: read-only projection of emea fleet tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.FLEET_REF,
+         t.NET_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.STATUS_CODE,
+         t.EXPIRY_DATE,
+         t.BROKER_REF,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_TARIFF TO QNMREAD;

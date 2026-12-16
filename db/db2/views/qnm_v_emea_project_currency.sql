@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_CURRENCY: read-only projection of emea project currency for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.PROJECT_REF,
+         t.RATE_PCT,
+         t.CREATED_BY,
+         t.APPROVED_FLAG,
+         t.LINE_COUNT,
+         t.GROSS_AMOUNT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_CURRENCY TO QNMREAD;

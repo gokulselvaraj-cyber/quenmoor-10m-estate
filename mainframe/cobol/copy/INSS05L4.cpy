@@ -1,0 +1,24 @@
+      * ==================================================================
+      * COPYBOOK : INSS05L4 - APAC1STORAGE INSTALMENT RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  INSS05L4.
+           05  INSS-REC-TYPE        PIC X(2).
+           05  INSS-INSTALMENT-NO         PIC X(12).
+           05  INSS-STORAGE-REF           PIC X(10).
+           05  INSS-VOYAGE-REF            PIC X(16).
+           05  INSS-PRIORITY              PIC S9(9) COMP.
+           05  INSS-EFFECTIVE-DATE        PIC 9(8).
+           05  INSS-EFFECTIVE-DATE-R REDEFINES INSS-EFFECTIVE-DATE.
+               10  INSS-YYYY  PIC 9(4).
+               10  INSS-MM    PIC 99.
+               10  INSS-DD    PIC 99.
+           05  INSS-BROKER-REF            PIC X(14).
+           05  INSS-LIEN-FLAG             PIC X.
+           05  INSS-CREATED-TS            PIC X(26).
+           05  INSS-QUANTITY              PIC S9(9) COMP.
+           05  INSS-GROSS-AMOUNT          PIC S9(11)V99 COMP-3.
+           05  INSS-CANCELLED-FLAG        PIC X.
+           05  INSS-DEDUCTIBLE-AMOUNT     PIC S9(11)V99 COMP-3.
+           05  INSS-LINE-COUNT            PIC S9(9) COMP.
+           05  INSS-FILLER          PIC X(32).

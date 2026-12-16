@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_EXCESS: read-only projection of project excess for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.PROJECT_REF,
+         t.RATE_PCT,
+         t.APPROVED_FLAG,
+         t.CONTAINER_COUNT,
+         t.RESERVE_AMOUNT,
+         t.SUM_INSURED,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_EXCESS TO QNMREAD;

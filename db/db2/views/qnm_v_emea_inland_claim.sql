@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_CLAIM: read-only projection of emea inland claim for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.INLAND_REF,
+         t.TAX_AMOUNT,
+         t.LINE_COUNT,
+         t.SETTLEMENT_DATE,
+         t.VESSEL_NAME,
+         t.TREATY_REF,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_CLAIM TO QNMREAD;

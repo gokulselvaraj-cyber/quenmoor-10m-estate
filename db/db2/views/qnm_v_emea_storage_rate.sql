@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_RATE: read-only projection of emea storage rate for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_RATE AS
+  SELECT t.RATE_NO,
+         t.STORAGE_REF,
+         t.GROSS_AMOUNT,
+         t.CREATED_TS,
+         t.COUNTRY_CODE,
+         t.TREATY_REF,
+         t.CONTAINER_COUNT,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_RATE TO QNMREAD;

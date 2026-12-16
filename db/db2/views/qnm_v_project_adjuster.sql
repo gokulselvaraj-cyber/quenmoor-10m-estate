@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_ADJUSTER: read-only projection of project adjuster for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.PROJECT_REF,
+         t.PORT_OF_LOADING,
+         t.INSURED_NAME,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         t.QUANTITY,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_ADJUSTER TO QNMREAD;

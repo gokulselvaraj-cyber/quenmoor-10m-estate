@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_LEDGER: read-only projection of emea offshore ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.OFFSHORE_REF,
+         t.CARGO_CLASS,
+         t.GROSS_WEIGHT_KG,
+         t.SUM_INSURED,
+         t.TREATY_REF,
+         t.INSURED_NAME,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_LEDGER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_SETTLEMENT: read-only projection of apac transit settlement for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_SETTLEMENT AS
+  SELECT t.SETTLEMENT_NO,
+         t.TRANSIT_REF,
+         t.VESSEL_NAME,
+         t.REMARKS,
+         t.CREATED_TS,
+         t.STATUS_CODE,
+         t.CURRENCY_CODE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_SETTLEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_SETTLEMENT TO QNMREAD;

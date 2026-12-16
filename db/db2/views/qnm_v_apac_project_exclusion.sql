@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_EXCLUSION: read-only projection of apac project exclusion for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.PROJECT_REF,
+         t.PERIL_CODE,
+         t.INSURED_NAME,
+         t.GROSS_AMOUNT,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_EXCLUSION TO QNMREAD;

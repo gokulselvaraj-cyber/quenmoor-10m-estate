@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_BINDER: read-only projection of apac marine binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_BINDER AS
+  SELECT t.BINDER_NO,
+         t.MARINE_REF,
+         t.UPDATED_TS,
+         t.CONTACT_EMAIL,
+         t.APPROVED_FLAG,
+         t.LINE_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_BINDER TO QNMREAD;

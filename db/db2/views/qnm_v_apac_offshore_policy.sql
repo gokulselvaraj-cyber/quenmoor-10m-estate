@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_POLICY: read-only projection of apac offshore policy for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_POLICY AS
+  SELECT t.POLICY_NO,
+         t.OFFSHORE_REF,
+         t.SURVEYOR_REF,
+         t.VOYAGE_REF,
+         t.CREATED_BY,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_POLICY TO QNMREAD;

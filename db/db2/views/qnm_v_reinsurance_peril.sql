@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_PERIL: read-only projection of reinsurance peril for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_PERIL AS
+  SELECT t.PERIL_NO,
+         t.REINSURANCE_REF,
+         t.VOYAGE_REF,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         t.APPROVED_FLAG,
+         t.UPDATED_TS,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_PERIL TO QNMREAD;

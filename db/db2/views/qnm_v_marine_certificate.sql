@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_CERTIFICATE: read-only projection of marine certificate for the portal and reporting
+CREATE VIEW QNM.V_MARINE_CERTIFICATE AS
+  SELECT t.CERTIFICATE_NO,
+         t.MARINE_REF,
+         t.REMARKS,
+         t.EXPIRY_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.LIEN_FLAG,
+         t.SURVEYOR_REF,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_CERTIFICATE t
+   WHERE t.CERTIFICATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_CERTIFICATE TO QNMREAD;

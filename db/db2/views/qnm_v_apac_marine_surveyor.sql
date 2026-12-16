@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_SURVEYOR: read-only projection of apac marine surveyor for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.MARINE_REF,
+         t.SETTLEMENT_DATE,
+         t.CREATED_TS,
+         t.REMARKS,
+         t.PORT_OF_LOADING,
+         t.QUANTITY,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_SURVEYOR TO QNMREAD;

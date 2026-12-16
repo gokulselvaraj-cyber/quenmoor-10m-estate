@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_POLICY: read-only projection of emea offshore policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_POLICY AS
+  SELECT t.POLICY_NO,
+         t.OFFSHORE_REF,
+         t.QUANTITY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.VESSEL_NAME,
+         t.CURRENCY_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_POLICY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_POLICY TO QNMREAD;

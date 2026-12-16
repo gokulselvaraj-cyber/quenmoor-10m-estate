@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_RECOVERY: read-only projection of apac hull recovery for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.HULL_REF,
+         t.PORT_OF_LOADING,
+         t.CARGO_CLASS,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.UPDATED_TS,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_RECOVERY TO QNMREAD;

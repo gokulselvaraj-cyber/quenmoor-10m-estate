@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_SETTLEMENT: read-only projection of fleet settlement for the portal and reporting
+CREATE VIEW QNM.V_FLEET_SETTLEMENT AS
+  SELECT t.SETTLEMENT_NO,
+         t.FLEET_REF,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         t.PORT_OF_LOADING,
+         t.EXPIRY_DATE,
+         t.EFFECTIVE_DATE,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_SETTLEMENT t
+   WHERE t.SETTLEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_SETTLEMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_RESERVE: read-only projection of emea transit reserve for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.TRANSIT_REF,
+         t.VOYAGE_REF,
+         t.RATE_PCT,
+         t.PERIL_CODE,
+         t.STATUS_CODE,
+         t.INSURED_NAME,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_RESERVE TO QNMREAD;

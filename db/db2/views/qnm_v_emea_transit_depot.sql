@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_DEPOT: read-only projection of emea transit depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.TRANSIT_REF,
+         t.GROSS_AMOUNT,
+         t.REMARKS,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         t.LIEN_FLAG,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_DEPOT TO QNMREAD;

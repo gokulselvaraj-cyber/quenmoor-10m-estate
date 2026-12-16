@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_COMMISSION: read-only projection of apac marine commission for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.MARINE_REF,
+         t.LINE_COUNT,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.PORT_OF_DISCHARGE,
+         t.STATUS_CODE,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_COMMISSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_COMMISSION TO QNMREAD;

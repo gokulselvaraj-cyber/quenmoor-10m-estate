@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_INCIDENT: read-only projection of emea fleet incident for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.FLEET_REF,
+         t.PORT_OF_LOADING,
+         t.DEDUCTIBLE_AMOUNT,
+         t.QUANTITY,
+         t.PORT_OF_DISCHARGE,
+         t.INSURED_NAME,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_INCIDENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_INCIDENT TO QNMREAD;

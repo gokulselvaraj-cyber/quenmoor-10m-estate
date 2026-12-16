@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_LEDGER: read-only projection of storage ledger for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.STORAGE_REF,
+         t.EXPIRY_DATE,
+         t.APPROVED_FLAG,
+         t.CONTACT_EMAIL,
+         t.BROKER_REF,
+         t.SURVEYOR_REF,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_LEDGER TO QNMREAD;

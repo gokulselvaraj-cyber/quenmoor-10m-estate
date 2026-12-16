@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_INSTALMENT: read-only projection of broker instalment for the portal and reporting
+CREATE VIEW QNM.V_BROKER_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.BROKER_REF,
+         t.QUANTITY,
+         t.UPDATED_TS,
+         t.GROSS_AMOUNT,
+         t.CURRENCY_CODE,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_INSTALMENT t
+   WHERE t.INSTALMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_INSTALMENT TO QNMREAD;

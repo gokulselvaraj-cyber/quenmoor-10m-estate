@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_TARIFF: read-only projection of apac cargo tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.CARGO_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PERIL_CODE,
+         t.STATUS_CODE,
+         t.LINE_COUNT,
+         t.VOYAGE_REF,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_TARIFF TO QNMREAD;

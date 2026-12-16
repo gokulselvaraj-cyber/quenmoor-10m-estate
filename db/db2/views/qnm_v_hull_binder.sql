@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_BINDER: read-only projection of hull binder for the portal and reporting
+CREATE VIEW QNM.V_HULL_BINDER AS
+  SELECT t.BINDER_NO,
+         t.HULL_REF,
+         t.EFFECTIVE_DATE,
+         t.CURRENCY_CODE,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         t.SURVEYOR_REF,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_BINDER TO QNMREAD;

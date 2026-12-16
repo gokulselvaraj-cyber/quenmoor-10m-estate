@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_PREMIUM: read-only projection of apac storage premium for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.STORAGE_REF,
+         t.REMARKS,
+         t.LIEN_FLAG,
+         t.LINE_COUNT,
+         t.PORT_OF_LOADING,
+         t.CONTACT_EMAIL,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_PREMIUM TO QNMREAD;

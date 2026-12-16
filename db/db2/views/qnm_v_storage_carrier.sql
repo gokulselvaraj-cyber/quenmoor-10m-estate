@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_CARRIER: read-only projection of storage carrier for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.STORAGE_REF,
+         t.CREATED_TS,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.RESERVE_AMOUNT,
+         t.CREATED_BY,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_CARRIER TO QNMREAD;

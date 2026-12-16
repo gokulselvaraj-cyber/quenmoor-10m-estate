@@ -1,0 +1,129 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- fleet-depot-search: fleet depot when the surveyor report arrives --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Fleet Depot" />
+</jsp:include>
+<div class="qnm-page qnm-fleet-depot">
+  <h1>Fleet Depot</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Depot no</th>
+      <th>Fleet ref</th>
+      <th>Insured name</th>
+      <th>Tax amount</th>
+      <th>Remarks</th>
+      <th>Surveyor ref</th>
+      <th>Lien flag</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${fleetDepotList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.depotNo}" /></td>
+          <td><c:out value="${row.fleetRef}" /></td>
+          <td><c:out value="${row.insuredName}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.taxAmount}" type="currency" currencySymbol="" /></td>
+          <td><c:out value="${row.remarks}" /></td>
+          <td><c:out value="${row.surveyorRef}" /></td>
+          <td><c:out value="${row.lienFlag}" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <c:if test="${fleetDepot.depotNo gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="fleet-depot.depot-no.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="insuredName">Insured name</label>
+    <input type="text" id="insuredName" name="insuredName" value="${fn:escapeXml(fleetDepot.insuredName)}" />
+    <span class="hint"><fmt:message key="hint.insured-name" /></span>
+  </div>
+  <c:if test="${fleetDepot.fleetRef gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="fleet-depot.fleet-ref.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="containerCount">Container count</label>
+    <input type="text" id="containerCount" name="containerCount" value="${fn:escapeXml(fleetDepot.containerCount)}" />
+    <span class="hint"><fmt:message key="hint.container-count" /></span>
+  </div>
+  <div class="qnm-field">
+    <label for="remarks">Remarks</label>
+    <input type="text" id="remarks" name="remarks" value="${fn:escapeXml(fleetDepot.remarks)}" />
+    <span class="hint"><fmt:message key="hint.remarks" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${fleetDepot.portOfLoading == 'C'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${fleetDepot.portOfLoading}</span>
+    </c:otherwise>
+  </c:choose>
+  <div class="qnm-field">
+    <label for="grossAmount">Gross amount</label>
+    <input type="text" id="grossAmount" name="grossAmount" value="${fn:escapeXml(fleetDepot.grossAmount)}" />
+    <span class="hint"><fmt:message key="hint.gross-amount" /></span>
+  </div>
+  <div class="qnm-field">
+    <label for="remarks">Remarks</label>
+    <input type="text" id="remarks" name="remarks" value="${fn:escapeXml(fleetDepot.remarks)}" />
+    <span class="hint"><fmt:message key="hint.remarks" /></span>
+  </div>
+  <c:if test="${fleetDepot.insuredName gt 5000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="fleet-depot.insured-name.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="containerCount">Container count</label>
+    <input type="text" id="containerCount" name="containerCount" value="${fn:escapeXml(fleetDepot.containerCount)}" />
+    <span class="hint"><fmt:message key="hint.container-count" /></span>
+  </div>
+  <div class="qnm-field">
+    <label for="depotNo">Depot no</label>
+    <input type="text" id="depotNo" name="depotNo" value="${fn:escapeXml(fleetDepot.depotNo)}" />
+    <span class="hint"><fmt:message key="hint.depot-no" /></span>
+  </div>
+  <c:if test="${fleetDepot.sumInsured gt 0}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="fleet-depot.sum-insured.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="effectiveDate">Effective date</label>
+    <input type="text" id="effectiveDate" name="effectiveDate" value="${fn:escapeXml(fleetDepot.effectiveDate)}" />
+    <span class="hint"><fmt:message key="hint.effective-date" /></span>
+  </div>
+  <c:if test="${fleetDepot.grossAmount gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="fleet-depot.gross-amount.notice" />
+    </div>
+  </c:if>
+  <c:if test="${fleetDepot.containerCount gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="fleet-depot.container-count.notice" />
+    </div>
+  </c:if>
+  <c:if test="${fleetDepot.lienFlag gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="fleet-depot.lien-flag.notice" />
+    </div>
+  </c:if>
+  <c:if test="${fleetDepot.grossAmount gt 5000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="fleet-depot.gross-amount.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="surveyorRef">Surveyor ref</label>
+    <input type="text" id="surveyorRef" name="surveyorRef" value="${fn:escapeXml(fleetDepot.surveyorRef)}" />
+    <span class="hint"><fmt:message key="hint.surveyor-ref" /></span>
+  </div>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_INCIDENT: read-only projection of storage incident for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.STORAGE_REF,
+         t.INSURED_NAME,
+         t.TAX_AMOUNT,
+         t.APPROVED_FLAG,
+         t.CREATED_BY,
+         t.RATE_PCT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_INCIDENT TO QNMREAD;

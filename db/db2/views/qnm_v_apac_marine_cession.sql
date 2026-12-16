@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_CESSION: read-only projection of apac marine cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_CESSION AS
+  SELECT t.CESSION_NO,
+         t.MARINE_REF,
+         t.SUM_INSURED,
+         t.CREATED_BY,
+         t.CONTAINER_COUNT,
+         t.VESSEL_NAME,
+         t.LIEN_FLAG,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_CESSION TO QNMREAD;

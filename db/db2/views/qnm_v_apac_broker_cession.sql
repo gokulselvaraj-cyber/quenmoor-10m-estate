@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_CESSION: read-only projection of apac broker cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_CESSION AS
+  SELECT t.CESSION_NO,
+         t.BROKER_REF,
+         t.SETTLEMENT_DATE,
+         t.EFFECTIVE_DATE,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.PERIL_CODE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_CESSION TO QNMREAD;

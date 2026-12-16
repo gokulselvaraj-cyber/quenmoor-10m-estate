@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_VOYAGE: read-only projection of apac cargo voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.CARGO_REF,
+         t.VESSEL_NAME,
+         t.SUM_INSURED,
+         t.PORT_OF_DISCHARGE,
+         t.PORT_OF_LOADING,
+         t.APPROVED_FLAG,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_VOYAGE TO QNMREAD;

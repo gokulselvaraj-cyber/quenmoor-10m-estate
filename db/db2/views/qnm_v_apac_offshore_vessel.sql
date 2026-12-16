@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_VESSEL: read-only projection of apac offshore vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.OFFSHORE_REF,
+         t.STATUS_CODE,
+         t.PERIL_CODE,
+         t.VOYAGE_REF,
+         t.SETTLEMENT_DATE,
+         t.UPDATED_TS,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_VESSEL TO QNMREAD;

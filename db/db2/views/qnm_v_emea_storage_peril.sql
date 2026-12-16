@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_PERIL: read-only projection of emea storage peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_PERIL AS
+  SELECT t.PERIL_NO,
+         t.STORAGE_REF,
+         t.SUM_INSURED,
+         t.CREATED_TS,
+         t.VESSEL_NAME,
+         t.SURVEYOR_REF,
+         t.EXPIRY_DATE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_PERIL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_PERIL TO QNMREAD;

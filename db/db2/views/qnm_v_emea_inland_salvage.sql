@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_SALVAGE: read-only projection of emea inland salvage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.INLAND_REF,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.RATE_PCT,
+         t.EFFECTIVE_DATE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_SALVAGE TO QNMREAD;

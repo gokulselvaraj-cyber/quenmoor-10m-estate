@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_BINDER: read-only projection of apac broker binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_BINDER AS
+  SELECT t.BINDER_NO,
+         t.BROKER_REF,
+         t.TAX_AMOUNT,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         t.CONTACT_EMAIL,
+         t.NET_AMOUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_BINDER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_EXCLUSION: read-only projection of cargo exclusion for the portal and reporting
+CREATE VIEW QNM.V_CARGO_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.CARGO_REF,
+         t.NET_AMOUNT,
+         t.CREATED_TS,
+         t.PERIL_CODE,
+         t.CONTAINER_COUNT,
+         t.APPROVED_FLAG,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_EXCLUSION TO QNMREAD;

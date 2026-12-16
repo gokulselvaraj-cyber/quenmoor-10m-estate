@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_ROUTE: read-only projection of offshore route for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.OFFSHORE_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LIEN_FLAG,
+         t.NET_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CURRENCY_CODE,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_ROUTE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_VOYAGE: read-only projection of apac marine voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.MARINE_REF,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         t.RESERVE_AMOUNT,
+         t.BROKER_REF,
+         t.GROSS_WEIGHT_KG,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_VOYAGE TO QNMREAD;

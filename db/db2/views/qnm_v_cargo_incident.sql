@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_INCIDENT: read-only projection of cargo incident for the portal and reporting
+CREATE VIEW QNM.V_CARGO_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.CARGO_REF,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         t.CONTACT_EMAIL,
+         t.INSURED_NAME,
+         t.BROKER_REF,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_INCIDENT TO QNMREAD;

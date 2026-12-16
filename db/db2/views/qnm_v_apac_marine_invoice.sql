@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_INVOICE: read-only projection of apac marine invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.MARINE_REF,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.TREATY_REF,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_INVOICE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_INVOICE TO QNMREAD;

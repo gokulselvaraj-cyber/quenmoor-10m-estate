@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_INVOICE: read-only projection of emea storage invoice for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.STORAGE_REF,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.SUM_INSURED,
+         t.PORT_OF_DISCHARGE,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_INVOICE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_INVOICE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_ROUTE: read-only projection of apac inland route for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.INLAND_REF,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.LINE_COUNT,
+         t.INSURED_NAME,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_ROUTE TO QNMREAD;

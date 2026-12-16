@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_PAYMENT: read-only projection of emea inland payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.INLAND_REF,
+         t.RATE_PCT,
+         t.EXPIRY_DATE,
+         t.UPDATED_TS,
+         t.RESERVE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_PAYMENT TO QNMREAD;

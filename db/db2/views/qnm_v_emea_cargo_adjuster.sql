@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_ADJUSTER: read-only projection of emea cargo adjuster for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.CARGO_REF,
+         t.GROSS_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.APPROVED_FLAG,
+         t.CURRENCY_CODE,
+         t.CARGO_CLASS,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_ADJUSTER TO QNMREAD;

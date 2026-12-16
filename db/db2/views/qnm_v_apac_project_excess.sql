@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_EXCESS: read-only projection of apac project excess for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.PROJECT_REF,
+         t.EXPIRY_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.RATE_PCT,
+         t.INSURED_NAME,
+         t.TAX_AMOUNT,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_EXCESS TO QNMREAD;

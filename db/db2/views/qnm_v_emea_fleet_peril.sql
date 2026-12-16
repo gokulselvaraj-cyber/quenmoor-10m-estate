@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_PERIL: read-only projection of emea fleet peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_PERIL AS
+  SELECT t.PERIL_NO,
+         t.FLEET_REF,
+         t.EFFECTIVE_DATE,
+         t.RESERVE_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.TREATY_REF,
+         t.PORT_OF_DISCHARGE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_PERIL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_PERIL TO QNMREAD;

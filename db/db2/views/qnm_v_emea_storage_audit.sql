@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_AUDIT: read-only projection of emea storage audit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.STORAGE_REF,
+         t.INSURED_NAME,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         t.VOYAGE_REF,
+         t.CREATED_TS,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_AUDIT t
+   WHERE t.AUDIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_AUDIT TO QNMREAD;

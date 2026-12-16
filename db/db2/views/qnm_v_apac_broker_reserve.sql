@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_RESERVE: read-only projection of apac broker reserve for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.BROKER_REF,
+         t.PRIORITY,
+         t.EFFECTIVE_DATE,
+         t.TREATY_REF,
+         t.VOYAGE_REF,
+         t.RATE_PCT,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_RESERVE TO QNMREAD;

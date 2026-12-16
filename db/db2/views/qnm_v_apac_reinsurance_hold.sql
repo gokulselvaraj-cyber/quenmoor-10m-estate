@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_REINSURANCE_HOLD: read-only projection of apac reinsurance hold for the portal and reporting
+CREATE VIEW QNM.V_APAC_REINSURANCE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.REINSURANCE_REF,
+         t.STATUS_CODE,
+         t.PORT_OF_LOADING,
+         t.SETTLEMENT_DATE,
+         t.PRIORITY,
+         t.CREATED_TS,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_REINSURANCE_HOLD t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_REINSURANCE_HOLD TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_TREATY: read-only projection of liability treaty for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_TREATY AS
+  SELECT t.TREATY_NO,
+         t.LIABILITY_REF,
+         t.SURVEYOR_REF,
+         t.QUANTITY,
+         t.CREATED_BY,
+         t.RATE_PCT,
+         t.PORT_OF_LOADING,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_TREATY TO QNMREAD;

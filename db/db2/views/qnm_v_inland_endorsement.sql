@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_ENDORSEMENT: read-only projection of inland endorsement for the portal and reporting
+CREATE VIEW QNM.V_INLAND_ENDORSEMENT AS
+  SELECT t.ENDORSEMENT_NO,
+         t.INLAND_REF,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         t.LIEN_FLAG,
+         t.EXPIRY_DATE,
+         t.CONTAINER_COUNT,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_ENDORSEMENT t
+   WHERE t.ENDORSEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_ENDORSEMENT TO QNMREAD;

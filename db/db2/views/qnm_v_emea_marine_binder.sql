@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_BINDER: read-only projection of emea marine binder for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_BINDER AS
+  SELECT t.BINDER_NO,
+         t.MARINE_REF,
+         t.BROKER_REF,
+         t.UPDATED_TS,
+         t.SUM_INSURED,
+         t.EFFECTIVE_DATE,
+         t.VESSEL_NAME,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_BINDER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_BINDER TO QNMREAD;

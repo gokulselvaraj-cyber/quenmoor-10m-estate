@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_BINDER: read-only projection of project binder for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_BINDER AS
+  SELECT t.BINDER_NO,
+         t.PROJECT_REF,
+         t.INSURED_NAME,
+         t.EFFECTIVE_DATE,
+         t.VESSEL_NAME,
+         t.VOYAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_BINDER TO QNMREAD;

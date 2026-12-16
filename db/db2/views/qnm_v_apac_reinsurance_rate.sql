@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_REINSURANCE_RATE: read-only projection of apac reinsurance rate for the portal and reporting
+CREATE VIEW QNM.V_APAC_REINSURANCE_RATE AS
+  SELECT t.RATE_NO,
+         t.REINSURANCE_REF,
+         t.BROKER_REF,
+         t.PORT_OF_LOADING,
+         t.LINE_COUNT,
+         t.CONTAINER_COUNT,
+         t.APPROVED_FLAG,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_REINSURANCE_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_REINSURANCE_RATE TO QNMREAD;

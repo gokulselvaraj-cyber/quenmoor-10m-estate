@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_VESSEL: read-only projection of storage vessel for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.STORAGE_REF,
+         t.LINE_COUNT,
+         t.CARGO_CLASS,
+         t.GROSS_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.VOYAGE_REF,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_VESSEL TO QNMREAD;

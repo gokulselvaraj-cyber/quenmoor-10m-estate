@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_SHIPMENT: read-only projection of apac inland shipment for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.INLAND_REF,
+         t.REMARKS,
+         t.QUANTITY,
+         t.CARGO_CLASS,
+         t.APPROVED_FLAG,
+         t.NET_AMOUNT,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_SHIPMENT TO QNMREAD;

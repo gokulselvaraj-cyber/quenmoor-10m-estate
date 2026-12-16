@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_SHIPMENT: read-only projection of storage shipment for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.STORAGE_REF,
+         t.SUM_INSURED,
+         t.UPDATED_TS,
+         t.RESERVE_AMOUNT,
+         t.TAX_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_SHIPMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_BINDER: read-only projection of apac offshore binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_BINDER AS
+  SELECT t.BINDER_NO,
+         t.OFFSHORE_REF,
+         t.CONTAINER_COUNT,
+         t.TAX_AMOUNT,
+         t.RATE_PCT,
+         t.STATUS_CODE,
+         t.VESSEL_NAME,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_BINDER TO QNMREAD;

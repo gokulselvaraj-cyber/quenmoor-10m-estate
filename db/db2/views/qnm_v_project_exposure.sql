@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_EXPOSURE: read-only projection of project exposure for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.PROJECT_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CURRENCY_CODE,
+         t.BROKER_REF,
+         t.STATUS_CODE,
+         t.UPDATED_TS,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_EXPOSURE TO QNMREAD;

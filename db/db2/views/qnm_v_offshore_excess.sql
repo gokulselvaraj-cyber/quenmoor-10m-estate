@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_EXCESS: read-only projection of offshore excess for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.OFFSHORE_REF,
+         t.VOYAGE_REF,
+         t.CURRENCY_CODE,
+         t.CONTAINER_COUNT,
+         t.SETTLEMENT_DATE,
+         t.SUM_INSURED,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_EXCESS TO QNMREAD;

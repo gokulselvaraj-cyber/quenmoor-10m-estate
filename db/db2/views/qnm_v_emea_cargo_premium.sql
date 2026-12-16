@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_PREMIUM: read-only projection of emea cargo premium for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.CARGO_REF,
+         t.PRIORITY,
+         t.SUM_INSURED,
+         t.LIEN_FLAG,
+         t.GROSS_AMOUNT,
+         t.REMARKS,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_PREMIUM TO QNMREAD;

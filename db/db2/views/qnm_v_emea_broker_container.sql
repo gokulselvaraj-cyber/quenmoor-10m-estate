@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_CONTAINER: read-only projection of emea broker container for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.BROKER_REF,
+         t.CURRENCY_CODE,
+         t.VOYAGE_REF,
+         t.GROSS_AMOUNT,
+         t.NET_AMOUNT,
+         t.INSURED_NAME,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_CONTAINER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_VOYAGE: read-only projection of emea broker voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.BROKER_REF,
+         t.STATUS_CODE,
+         t.PORT_OF_LOADING,
+         t.NET_AMOUNT,
+         t.COUNTRY_CODE,
+         t.CREATED_TS,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_VOYAGE TO QNMREAD;

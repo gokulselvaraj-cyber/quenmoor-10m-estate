@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_POLICY: read-only projection of emea storage policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_POLICY AS
+  SELECT t.POLICY_NO,
+         t.STORAGE_REF,
+         t.TREATY_REF,
+         t.SUM_INSURED,
+         t.PORT_OF_DISCHARGE,
+         t.STATUS_CODE,
+         t.CONTACT_EMAIL,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_POLICY TO QNMREAD;

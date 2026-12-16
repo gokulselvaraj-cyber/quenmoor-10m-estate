@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_INSURED: read-only projection of emea project insured for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_INSURED AS
+  SELECT t.INSURED_NO,
+         t.PROJECT_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CREATED_BY,
+         t.STATUS_CODE,
+         t.VOYAGE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_INSURED TO QNMREAD;

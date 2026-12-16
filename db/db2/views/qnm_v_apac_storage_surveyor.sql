@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_SURVEYOR: read-only projection of apac storage surveyor for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.STORAGE_REF,
+         t.RESERVE_AMOUNT,
+         t.CREATED_TS,
+         t.LINE_COUNT,
+         t.TREATY_REF,
+         t.PERIL_CODE,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_SURVEYOR TO QNMREAD;

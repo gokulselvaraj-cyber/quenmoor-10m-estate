@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_CLAUSE: read-only projection of marine clause for the portal and reporting
+CREATE VIEW QNM.V_MARINE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.MARINE_REF,
+         t.PORT_OF_LOADING,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         t.TREATY_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_CLAUSE TO QNMREAD;

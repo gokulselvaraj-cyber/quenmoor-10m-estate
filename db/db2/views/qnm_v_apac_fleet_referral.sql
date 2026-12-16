@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_REFERRAL: read-only projection of apac fleet referral for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.FLEET_REF,
+         t.UPDATED_TS,
+         t.CURRENCY_CODE,
+         t.PRIORITY,
+         t.CONTAINER_COUNT,
+         t.EXPIRY_DATE,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_REFERRAL TO QNMREAD;

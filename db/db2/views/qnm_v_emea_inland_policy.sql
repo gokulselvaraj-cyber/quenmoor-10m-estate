@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_POLICY: read-only projection of emea inland policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_POLICY AS
+  SELECT t.POLICY_NO,
+         t.INLAND_REF,
+         t.GROSS_AMOUNT,
+         t.CREATED_TS,
+         t.VESSEL_NAME,
+         t.CURRENCY_CODE,
+         t.CANCELLED_FLAG,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_POLICY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_POLICY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_EXCLUSION: read-only projection of fleet exclusion for the portal and reporting
+CREATE VIEW QNM.V_FLEET_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.FLEET_REF,
+         t.CANCELLED_FLAG,
+         t.STATUS_CODE,
+         t.LIEN_FLAG,
+         t.CREATED_BY,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_EXCLUSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_FLEET_EXCLUSION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_BINDER: read-only projection of apac transit binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_BINDER AS
+  SELECT t.BINDER_NO,
+         t.TRANSIT_REF,
+         t.PORT_OF_DISCHARGE,
+         t.STATUS_CODE,
+         t.CONTAINER_COUNT,
+         t.RATE_PCT,
+         t.CONTACT_EMAIL,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_BINDER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_BINDER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_POLICY: read-only projection of emea project policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_POLICY AS
+  SELECT t.POLICY_NO,
+         t.PROJECT_REF,
+         t.CREATED_TS,
+         t.LINE_COUNT,
+         t.COUNTRY_CODE,
+         t.NET_AMOUNT,
+         t.TAX_AMOUNT,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_POLICY TO QNMREAD;

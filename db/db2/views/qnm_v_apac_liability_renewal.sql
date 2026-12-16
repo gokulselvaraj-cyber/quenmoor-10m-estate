@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_RENEWAL: read-only projection of apac liability renewal for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.LIABILITY_REF,
+         t.SUM_INSURED,
+         t.VESSEL_NAME,
+         t.PRIORITY,
+         t.QUANTITY,
+         t.CANCELLED_FLAG,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_RENEWAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_RENEWAL TO QNMREAD;

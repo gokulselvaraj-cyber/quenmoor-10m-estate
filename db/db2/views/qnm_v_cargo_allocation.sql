@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_ALLOCATION: read-only projection of cargo allocation for the portal and reporting
+CREATE VIEW QNM.V_CARGO_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.CARGO_REF,
+         t.VESSEL_NAME,
+         t.TAX_AMOUNT,
+         t.LIEN_FLAG,
+         t.APPROVED_FLAG,
+         t.NET_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_ALLOCATION t
+   WHERE t.ALLOCATION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_ALLOCATION TO QNMREAD;

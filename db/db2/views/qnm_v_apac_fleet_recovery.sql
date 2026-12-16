@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_RECOVERY: read-only projection of apac fleet recovery for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.FLEET_REF,
+         t.PORT_OF_LOADING,
+         t.CONTAINER_COUNT,
+         t.PORT_OF_DISCHARGE,
+         t.SURVEYOR_REF,
+         t.INSURED_NAME,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_RECOVERY TO QNMREAD;

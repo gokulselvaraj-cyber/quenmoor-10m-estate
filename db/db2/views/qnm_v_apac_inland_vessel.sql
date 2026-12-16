@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_VESSEL: read-only projection of apac inland vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.INLAND_REF,
+         t.LINE_COUNT,
+         t.LIEN_FLAG,
+         t.PERIL_CODE,
+         t.RATE_PCT,
+         t.EFFECTIVE_DATE,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_VESSEL TO QNMREAD;

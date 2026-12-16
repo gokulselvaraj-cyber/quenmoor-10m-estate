@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_ADJUSTER: read-only projection of fleet adjuster for the portal and reporting
+CREATE VIEW QNM.V_FLEET_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.FLEET_REF,
+         t.LIEN_FLAG,
+         t.GROSS_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.TREATY_REF,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_ADJUSTER TO QNMREAD;

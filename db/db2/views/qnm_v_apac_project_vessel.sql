@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_VESSEL: read-only projection of apac project vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.PROJECT_REF,
+         t.CREATED_TS,
+         t.UPDATED_TS,
+         t.GROSS_WEIGHT_KG,
+         t.EXPIRY_DATE,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_VESSEL TO QNMREAD;

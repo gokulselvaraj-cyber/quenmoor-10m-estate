@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_INVOICE: read-only projection of liability invoice for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.LIABILITY_REF,
+         t.VOYAGE_REF,
+         t.SUM_INSURED,
+         t.RESERVE_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_DISCHARGE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_INVOICE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_INVOICE TO QNMREAD;

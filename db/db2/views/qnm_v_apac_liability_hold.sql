@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_HOLD: read-only projection of apac liability hold for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_HOLD AS
+  SELECT t.HOLD_NO,
+         t.LIABILITY_REF,
+         t.RESERVE_AMOUNT,
+         t.LINE_COUNT,
+         t.VOYAGE_REF,
+         t.PRIORITY,
+         t.GROSS_AMOUNT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_HOLD TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_SLIP: read-only projection of emea marine slip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_SLIP AS
+  SELECT t.SLIP_NO,
+         t.MARINE_REF,
+         t.SETTLEMENT_DATE,
+         t.BROKER_REF,
+         t.QUANTITY,
+         t.VESSEL_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_SLIP TO QNMREAD;

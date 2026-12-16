@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_PERIL: read-only projection of emea inland peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_PERIL AS
+  SELECT t.PERIL_NO,
+         t.INLAND_REF,
+         t.QUANTITY,
+         t.REMARKS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.RATE_PCT,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_PERIL TO QNMREAD;

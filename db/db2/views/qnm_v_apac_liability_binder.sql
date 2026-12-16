@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_BINDER: read-only projection of apac liability binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_BINDER AS
+  SELECT t.BINDER_NO,
+         t.LIABILITY_REF,
+         t.COUNTRY_CODE,
+         t.EXPIRY_DATE,
+         t.RATE_PCT,
+         t.REMARKS,
+         t.RESERVE_AMOUNT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_BINDER TO QNMREAD;

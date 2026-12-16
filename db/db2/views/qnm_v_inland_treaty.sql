@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_TREATY: read-only projection of inland treaty for the portal and reporting
+CREATE VIEW QNM.V_INLAND_TREATY AS
+  SELECT t.TREATY_NO,
+         t.INLAND_REF,
+         t.COUNTRY_CODE,
+         t.TAX_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         t.GROSS_WEIGHT_KG,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_TREATY TO QNMREAD;

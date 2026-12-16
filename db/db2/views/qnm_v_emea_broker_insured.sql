@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_INSURED: read-only projection of emea broker insured for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_INSURED AS
+  SELECT t.INSURED_NO,
+         t.BROKER_REF,
+         t.REMARKS,
+         t.APPROVED_FLAG,
+         t.GROSS_WEIGHT_KG,
+         t.QUANTITY,
+         t.CANCELLED_FLAG,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_INSURED t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_INSURED TO QNMREAD;

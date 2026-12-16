@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_CLAIM: read-only projection of emea broker claim for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.CURRENCY_CODE,
+         t.GROSS_AMOUNT,
+         t.QUANTITY,
+         t.GROSS_WEIGHT_KG,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_CLAIM TO QNMREAD;

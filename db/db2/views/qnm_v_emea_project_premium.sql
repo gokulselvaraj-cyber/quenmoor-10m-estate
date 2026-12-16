@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_PREMIUM: read-only projection of emea project premium for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.PROJECT_REF,
+         t.SETTLEMENT_DATE,
+         t.COUNTRY_CODE,
+         t.EXPIRY_DATE,
+         t.VOYAGE_REF,
+         t.RATE_PCT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_PREMIUM TO QNMREAD;

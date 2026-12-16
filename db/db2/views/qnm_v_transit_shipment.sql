@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_SHIPMENT: read-only projection of transit shipment for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.TRANSIT_REF,
+         t.VESSEL_NAME,
+         t.SUM_INSURED,
+         t.EXPIRY_DATE,
+         t.RATE_PCT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_SHIPMENT TO QNMREAD;

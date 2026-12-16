@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_ENDORSEMENT: read-only projection of hull endorsement for the portal and reporting
+CREATE VIEW QNM.V_HULL_ENDORSEMENT AS
+  SELECT t.ENDORSEMENT_NO,
+         t.HULL_REF,
+         t.INSURED_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         t.QUANTITY,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_ENDORSEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_HULL_ENDORSEMENT TO QNMREAD;

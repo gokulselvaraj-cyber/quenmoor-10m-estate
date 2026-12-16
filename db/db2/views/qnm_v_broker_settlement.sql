@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_SETTLEMENT: read-only projection of broker settlement for the portal and reporting
+CREATE VIEW QNM.V_BROKER_SETTLEMENT AS
+  SELECT t.SETTLEMENT_NO,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.QUANTITY,
+         t.RESERVE_AMOUNT,
+         t.LIEN_FLAG,
+         t.REMARKS,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_SETTLEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_SETTLEMENT TO QNMREAD;

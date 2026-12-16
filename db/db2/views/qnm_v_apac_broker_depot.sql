@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_DEPOT: read-only projection of apac broker depot for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.SETTLEMENT_DATE,
+         t.CURRENCY_CODE,
+         t.CARGO_CLASS,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_DEPOT TO QNMREAD;

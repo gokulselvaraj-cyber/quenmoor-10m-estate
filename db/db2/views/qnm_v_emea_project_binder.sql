@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_BINDER: read-only projection of emea project binder for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_BINDER AS
+  SELECT t.BINDER_NO,
+         t.PROJECT_REF,
+         t.COUNTRY_CODE,
+         t.RATE_PCT,
+         t.GROSS_AMOUNT,
+         t.PERIL_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_BINDER TO QNMREAD;

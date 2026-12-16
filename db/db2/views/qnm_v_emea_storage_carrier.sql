@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_CARRIER: read-only projection of emea storage carrier for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.STORAGE_REF,
+         t.CREATED_TS,
+         t.APPROVED_FLAG,
+         t.TAX_AMOUNT,
+         t.REMARKS,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_CARRIER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_CARRIER TO QNMREAD;

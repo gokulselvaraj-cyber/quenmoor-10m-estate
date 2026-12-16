@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_INCIDENT: read-only projection of apac inland incident for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.INLAND_REF,
+         t.TAX_AMOUNT,
+         t.LINE_COUNT,
+         t.NET_AMOUNT,
+         t.RATE_PCT,
+         t.CURRENCY_CODE,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_INCIDENT TO QNMREAD;

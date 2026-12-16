@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_CARRIER: read-only projection of emea offshore carrier for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.OFFSHORE_REF,
+         t.VOYAGE_REF,
+         t.LINE_COUNT,
+         t.CREATED_BY,
+         t.UPDATED_TS,
+         t.BROKER_REF,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_CARRIER TO QNMREAD;

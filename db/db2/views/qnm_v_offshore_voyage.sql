@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_VOYAGE: read-only projection of offshore voyage for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.OFFSHORE_REF,
+         t.COUNTRY_CODE,
+         t.GROSS_AMOUNT,
+         t.REMARKS,
+         t.NET_AMOUNT,
+         t.RATE_PCT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_VOYAGE TO QNMREAD;

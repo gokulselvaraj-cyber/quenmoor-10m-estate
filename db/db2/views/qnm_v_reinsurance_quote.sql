@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_QUOTE: read-only projection of reinsurance quote for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.REINSURANCE_REF,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         t.CONTAINER_COUNT,
+         t.APPROVED_FLAG,
+         t.CARGO_CLASS,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_QUOTE TO QNMREAD;

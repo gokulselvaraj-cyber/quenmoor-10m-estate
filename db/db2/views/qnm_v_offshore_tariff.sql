@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_TARIFF: read-only projection of offshore tariff for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.OFFSHORE_REF,
+         t.PORT_OF_LOADING,
+         t.PORT_OF_DISCHARGE,
+         t.CONTAINER_COUNT,
+         t.TAX_AMOUNT,
+         t.UPDATED_TS,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_TARIFF TO QNMREAD;

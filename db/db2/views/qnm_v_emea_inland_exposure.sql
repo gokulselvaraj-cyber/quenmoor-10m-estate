@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_EXPOSURE: read-only projection of emea inland exposure for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.INLAND_REF,
+         t.LIEN_FLAG,
+         t.NET_AMOUNT,
+         t.TAX_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.STATUS_CODE,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_EXPOSURE TO QNMREAD;

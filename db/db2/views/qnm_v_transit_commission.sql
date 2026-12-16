@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_COMMISSION: read-only projection of transit commission for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.TRANSIT_REF,
+         t.GROSS_WEIGHT_KG,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         t.CREATED_BY,
+         t.UPDATED_TS,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_COMMISSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_COMMISSION TO QNMREAD;

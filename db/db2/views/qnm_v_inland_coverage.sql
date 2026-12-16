@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_COVERAGE: read-only projection of inland coverage for the portal and reporting
+CREATE VIEW QNM.V_INLAND_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.INLAND_REF,
+         t.EXPIRY_DATE,
+         t.SETTLEMENT_DATE,
+         t.UPDATED_TS,
+         t.CREATED_BY,
+         t.PERIL_CODE,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_COVERAGE TO QNMREAD;

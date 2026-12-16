@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_CESSION: read-only projection of emea storage cession for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_CESSION AS
+  SELECT t.CESSION_NO,
+         t.STORAGE_REF,
+         t.APPROVED_FLAG,
+         t.TAX_AMOUNT,
+         t.BROKER_REF,
+         t.NET_AMOUNT,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_CESSION TO QNMREAD;

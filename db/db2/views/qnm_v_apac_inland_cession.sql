@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_CESSION: read-only projection of apac inland cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_CESSION AS
+  SELECT t.CESSION_NO,
+         t.INLAND_REF,
+         t.TAX_AMOUNT,
+         t.INSURED_NAME,
+         t.STATUS_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.SETTLEMENT_DATE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_CESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_CESSION TO QNMREAD;

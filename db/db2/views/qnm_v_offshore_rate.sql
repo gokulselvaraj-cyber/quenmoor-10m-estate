@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_RATE: read-only projection of offshore rate for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_RATE AS
+  SELECT t.RATE_NO,
+         t.OFFSHORE_REF,
+         t.CONTAINER_COUNT,
+         t.SURVEYOR_REF,
+         t.PRIORITY,
+         t.VESSEL_NAME,
+         t.PORT_OF_LOADING,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_RATE TO QNMREAD;

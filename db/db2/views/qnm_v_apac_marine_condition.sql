@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_CONDITION: read-only projection of apac marine condition for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.MARINE_REF,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         t.SURVEYOR_REF,
+         t.BROKER_REF,
+         t.VOYAGE_REF,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_CONDITION TO QNMREAD;

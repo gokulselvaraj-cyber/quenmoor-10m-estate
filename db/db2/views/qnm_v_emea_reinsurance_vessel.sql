@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_REINSURANCE_VESSEL: read-only projection of emea reinsurance vessel for the portal and reporting
+CREATE VIEW QNM.V_EMEA_REINSURANCE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.REINSURANCE_REF,
+         t.CARGO_CLASS,
+         t.RATE_PCT,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.NET_AMOUNT,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_REINSURANCE_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_REINSURANCE_VESSEL TO QNMREAD;

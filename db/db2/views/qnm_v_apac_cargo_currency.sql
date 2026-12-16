@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_CURRENCY: read-only projection of apac cargo currency for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.CARGO_REF,
+         t.GROSS_AMOUNT,
+         t.CURRENCY_CODE,
+         t.UPDATED_TS,
+         t.BROKER_REF,
+         t.PORT_OF_LOADING,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_CURRENCY TO QNMREAD;

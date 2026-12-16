@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_ADJUSTER: read-only projection of emea transit adjuster for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.TRANSIT_REF,
+         t.LIEN_FLAG,
+         t.CARGO_CLASS,
+         t.NET_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.PERIL_CODE,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_ADJUSTER TO QNMREAD;

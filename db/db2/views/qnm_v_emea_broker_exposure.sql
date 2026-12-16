@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_EXPOSURE: read-only projection of emea broker exposure for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.CONTAINER_COUNT,
+         t.CREATED_BY,
+         t.APPROVED_FLAG,
+         t.SUM_INSURED,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_EXPOSURE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_EXPOSURE TO QNMREAD;

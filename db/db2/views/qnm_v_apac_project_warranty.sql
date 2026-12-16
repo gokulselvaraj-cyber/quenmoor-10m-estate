@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_WARRANTY: read-only projection of apac project warranty for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.PROJECT_REF,
+         t.CREATED_TS,
+         t.LINE_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.VOYAGE_REF,
+         t.CONTACT_EMAIL,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_WARRANTY TO QNMREAD;

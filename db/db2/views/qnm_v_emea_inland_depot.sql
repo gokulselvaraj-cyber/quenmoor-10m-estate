@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_DEPOT: read-only projection of emea inland depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.INLAND_REF,
+         t.VESSEL_NAME,
+         t.APPROVED_FLAG,
+         t.CREATED_BY,
+         t.PERIL_CODE,
+         t.INSURED_NAME,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_DEPOT TO QNMREAD;

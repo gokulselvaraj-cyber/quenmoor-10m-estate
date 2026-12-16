@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_COVERAGE: read-only projection of transit coverage for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.TRANSIT_REF,
+         t.PRIORITY,
+         t.GROSS_WEIGHT_KG,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         t.RESERVE_AMOUNT,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_COVERAGE TO QNMREAD;

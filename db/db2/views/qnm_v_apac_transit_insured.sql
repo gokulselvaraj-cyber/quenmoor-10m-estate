@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_INSURED: read-only projection of apac transit insured for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_INSURED AS
+  SELECT t.INSURED_NO,
+         t.TRANSIT_REF,
+         t.INSURED_NAME,
+         t.RATE_PCT,
+         t.TAX_AMOUNT,
+         t.NET_AMOUNT,
+         t.CURRENCY_CODE,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_INSURED TO QNMREAD;

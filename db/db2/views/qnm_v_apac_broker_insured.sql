@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_INSURED: read-only projection of apac broker insured for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_INSURED AS
+  SELECT t.INSURED_NO,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.GROSS_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.REMARKS,
+         t.PORT_OF_LOADING,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_INSURED TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_DOCUMENT: read-only projection of emea storage document for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.STORAGE_REF,
+         t.PERIL_CODE,
+         t.RATE_PCT,
+         t.LINE_COUNT,
+         t.SUM_INSURED,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_DOCUMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_DOCUMENT TO QNMREAD;

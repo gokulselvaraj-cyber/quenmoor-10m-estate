@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_SALVAGE: read-only projection of transit salvage for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.TRANSIT_REF,
+         t.CREATED_TS,
+         t.RATE_PCT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.TREATY_REF,
+         t.EFFECTIVE_DATE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_SALVAGE TO QNMREAD;

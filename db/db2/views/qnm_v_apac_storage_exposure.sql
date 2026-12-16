@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_EXPOSURE: read-only projection of apac storage exposure for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.STORAGE_REF,
+         t.QUANTITY,
+         t.PORT_OF_DISCHARGE,
+         t.NET_AMOUNT,
+         t.PRIORITY,
+         t.CREATED_BY,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_EXPOSURE TO QNMREAD;

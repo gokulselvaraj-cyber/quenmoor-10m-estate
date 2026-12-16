@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_RATE: read-only projection of apac liability rate for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_RATE AS
+  SELECT t.RATE_NO,
+         t.LIABILITY_REF,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.PORT_OF_LOADING,
+         t.INSURED_NAME,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_RATE TO QNMREAD;

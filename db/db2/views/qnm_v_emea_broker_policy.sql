@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_POLICY: read-only projection of emea broker policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_POLICY AS
+  SELECT t.POLICY_NO,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         t.GROSS_WEIGHT_KG,
+         t.INSURED_NAME,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_POLICY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_POLICY TO QNMREAD;

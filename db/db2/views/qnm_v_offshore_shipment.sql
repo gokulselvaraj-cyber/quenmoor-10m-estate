@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_SHIPMENT: read-only projection of offshore shipment for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.OFFSHORE_REF,
+         t.UPDATED_TS,
+         t.REMARKS,
+         t.CURRENCY_CODE,
+         t.LINE_COUNT,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_SHIPMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_SLIP: read-only projection of apac broker slip for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_SLIP AS
+  SELECT t.SLIP_NO,
+         t.BROKER_REF,
+         t.PRIORITY,
+         t.VESSEL_NAME,
+         t.RESERVE_AMOUNT,
+         t.CURRENCY_CODE,
+         t.TAX_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_SLIP TO QNMREAD;

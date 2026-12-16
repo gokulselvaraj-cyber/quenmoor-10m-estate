@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_RENEWAL: read-only projection of hull renewal for the portal and reporting
+CREATE VIEW QNM.V_HULL_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.HULL_REF,
+         t.NET_AMOUNT,
+         t.PRIORITY,
+         t.INSURED_NAME,
+         t.SUM_INSURED,
+         t.SETTLEMENT_DATE,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_RENEWAL TO QNMREAD;

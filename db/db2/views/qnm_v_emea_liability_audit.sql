@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_AUDIT: read-only projection of emea liability audit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.LIABILITY_REF,
+         t.PERIL_CODE,
+         t.LIEN_FLAG,
+         t.SETTLEMENT_DATE,
+         t.CANCELLED_FLAG,
+         t.COUNTRY_CODE,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_AUDIT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_AUDIT TO QNMREAD;

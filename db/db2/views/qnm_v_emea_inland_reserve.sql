@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_RESERVE: read-only projection of emea inland reserve for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.INLAND_REF,
+         t.RESERVE_AMOUNT,
+         t.TAX_AMOUNT,
+         t.CARGO_CLASS,
+         t.SETTLEMENT_DATE,
+         t.VOYAGE_REF,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_RESERVE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_INVOICE: read-only projection of apac storage invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.STORAGE_REF,
+         t.APPROVED_FLAG,
+         t.STATUS_CODE,
+         t.CARGO_CLASS,
+         t.RATE_PCT,
+         t.CREATED_BY,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_INVOICE TO QNMREAD;

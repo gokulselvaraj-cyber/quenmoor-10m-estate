@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_REFERRAL: read-only projection of marine referral for the portal and reporting
+CREATE VIEW QNM.V_MARINE_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.MARINE_REF,
+         t.TREATY_REF,
+         t.RATE_PCT,
+         t.LIEN_FLAG,
+         t.SUM_INSURED,
+         t.SETTLEMENT_DATE,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_REFERRAL TO QNMREAD;

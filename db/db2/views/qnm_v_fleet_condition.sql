@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_CONDITION: read-only projection of fleet condition for the portal and reporting
+CREATE VIEW QNM.V_FLEET_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.FLEET_REF,
+         t.EFFECTIVE_DATE,
+         t.QUANTITY,
+         t.RESERVE_AMOUNT,
+         t.VOYAGE_REF,
+         t.VESSEL_NAME,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_CONDITION TO QNMREAD;

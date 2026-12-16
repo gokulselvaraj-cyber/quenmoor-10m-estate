@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_COVERAGE: read-only projection of emea fleet coverage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.FLEET_REF,
+         t.EFFECTIVE_DATE,
+         t.VOYAGE_REF,
+         t.COUNTRY_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.GROSS_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_COVERAGE TO QNMREAD;

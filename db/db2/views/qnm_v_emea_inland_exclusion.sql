@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_EXCLUSION: read-only projection of emea inland exclusion for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.INLAND_REF,
+         t.RESERVE_AMOUNT,
+         t.NET_AMOUNT,
+         t.LINE_COUNT,
+         t.LIEN_FLAG,
+         t.CURRENCY_CODE,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_EXCLUSION TO QNMREAD;

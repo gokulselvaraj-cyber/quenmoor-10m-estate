@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_EXPOSURE: read-only projection of emea marine exposure for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.MARINE_REF,
+         t.TAX_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CURRENCY_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_EXPOSURE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_EXPOSURE TO QNMREAD;

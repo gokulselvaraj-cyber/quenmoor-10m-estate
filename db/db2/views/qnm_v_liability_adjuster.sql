@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_ADJUSTER: read-only projection of liability adjuster for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.LIABILITY_REF,
+         t.VOYAGE_REF,
+         t.LIEN_FLAG,
+         t.LINE_COUNT,
+         t.CREATED_BY,
+         t.PERIL_CODE,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_ADJUSTER TO QNMREAD;

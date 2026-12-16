@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_LEDGER: read-only projection of emea storage ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.STORAGE_REF,
+         t.APPROVED_FLAG,
+         t.VOYAGE_REF,
+         t.COUNTRY_CODE,
+         t.CARGO_CLASS,
+         t.PORT_OF_DISCHARGE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_LEDGER TO QNMREAD;

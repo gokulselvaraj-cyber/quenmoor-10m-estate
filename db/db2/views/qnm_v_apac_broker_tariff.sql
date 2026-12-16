@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_TARIFF: read-only projection of apac broker tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.VOYAGE_REF,
+         t.EFFECTIVE_DATE,
+         t.COUNTRY_CODE,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_TARIFF TO QNMREAD;

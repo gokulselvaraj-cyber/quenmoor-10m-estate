@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_CLAUSE: read-only projection of emea project clause for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.PROJECT_REF,
+         t.PORT_OF_DISCHARGE,
+         t.PRIORITY,
+         t.TREATY_REF,
+         t.PORT_OF_LOADING,
+         t.VESSEL_NAME,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_CLAUSE TO QNMREAD;

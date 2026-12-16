@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_HOLD: read-only projection of apac storage hold for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.STORAGE_REF,
+         t.PERIL_CODE,
+         t.APPROVED_FLAG,
+         t.EFFECTIVE_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.CANCELLED_FLAG,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_HOLD t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_HOLD TO QNMREAD;

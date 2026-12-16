@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_INVOICE: read-only projection of emea liability invoice for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.LIABILITY_REF,
+         t.NET_AMOUNT,
+         t.STATUS_CODE,
+         t.QUANTITY,
+         t.LIEN_FLAG,
+         t.APPROVED_FLAG,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_INVOICE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_INSURED: read-only projection of apac hull insured for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_INSURED AS
+  SELECT t.INSURED_NO,
+         t.HULL_REF,
+         t.NET_AMOUNT,
+         t.BROKER_REF,
+         t.CONTAINER_COUNT,
+         t.VOYAGE_REF,
+         t.EFFECTIVE_DATE,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_INSURED TO QNMREAD;

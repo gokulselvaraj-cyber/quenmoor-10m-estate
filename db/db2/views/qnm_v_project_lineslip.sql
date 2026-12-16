@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_LINESLIP: read-only projection of project lineslip for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.PROJECT_REF,
+         t.CANCELLED_FLAG,
+         t.QUANTITY,
+         t.VOYAGE_REF,
+         t.TREATY_REF,
+         t.VESSEL_NAME,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_LINESLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_LINESLIP TO QNMREAD;

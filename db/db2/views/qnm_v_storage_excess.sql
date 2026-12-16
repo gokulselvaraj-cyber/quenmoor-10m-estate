@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_EXCESS: read-only projection of storage excess for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.STORAGE_REF,
+         t.LINE_COUNT,
+         t.CREATED_BY,
+         t.PORT_OF_DISCHARGE,
+         t.INSURED_NAME,
+         t.SETTLEMENT_DATE,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_EXCESS TO QNMREAD;

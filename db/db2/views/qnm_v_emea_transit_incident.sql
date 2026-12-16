@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_INCIDENT: read-only projection of emea transit incident for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.TRANSIT_REF,
+         t.VOYAGE_REF,
+         t.NET_AMOUNT,
+         t.CREATED_TS,
+         t.BROKER_REF,
+         t.LIEN_FLAG,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_INCIDENT TO QNMREAD;

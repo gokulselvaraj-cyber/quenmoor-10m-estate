@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_DOCUMENT: read-only projection of fleet document for the portal and reporting
+CREATE VIEW QNM.V_FLEET_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.FLEET_REF,
+         t.LINE_COUNT,
+         t.SURVEYOR_REF,
+         t.VESSEL_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_DOCUMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_QUOTE: read-only projection of apac storage quote for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.STORAGE_REF,
+         t.CARGO_CLASS,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         t.QUANTITY,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_QUOTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_QUOTE TO QNMREAD;

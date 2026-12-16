@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_ROUTE: read-only projection of storage route for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.STORAGE_REF,
+         t.GROSS_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.RESERVE_AMOUNT,
+         t.BROKER_REF,
+         t.UPDATED_TS,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_ROUTE TO QNMREAD;

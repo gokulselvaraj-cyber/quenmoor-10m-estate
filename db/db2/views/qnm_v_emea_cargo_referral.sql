@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_REFERRAL: read-only projection of emea cargo referral for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.CARGO_REF,
+         t.APPROVED_FLAG,
+         t.UPDATED_TS,
+         t.SETTLEMENT_DATE,
+         t.PORT_OF_LOADING,
+         t.CREATED_TS,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_REFERRAL TO QNMREAD;

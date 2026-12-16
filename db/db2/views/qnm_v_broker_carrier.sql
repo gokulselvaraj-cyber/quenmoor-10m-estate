@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_CARRIER: read-only projection of broker carrier for the portal and reporting
+CREATE VIEW QNM.V_BROKER_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.EFFECTIVE_DATE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.CANCELLED_FLAG,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_CARRIER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_CARRIER TO QNMREAD;

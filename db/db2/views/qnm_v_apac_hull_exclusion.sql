@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_EXCLUSION: read-only projection of apac hull exclusion for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.HULL_REF,
+         t.COUNTRY_CODE,
+         t.INSURED_NAME,
+         t.TREATY_REF,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_EXCLUSION TO QNMREAD;

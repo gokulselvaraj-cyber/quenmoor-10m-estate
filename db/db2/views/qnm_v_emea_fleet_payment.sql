@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_PAYMENT: read-only projection of emea fleet payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.FLEET_REF,
+         t.LIEN_FLAG,
+         t.LINE_COUNT,
+         t.CARGO_CLASS,
+         t.PRIORITY,
+         t.RESERVE_AMOUNT,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_PAYMENT TO QNMREAD;

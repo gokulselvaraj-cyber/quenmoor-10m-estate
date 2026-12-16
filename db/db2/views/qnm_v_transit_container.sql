@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_CONTAINER: read-only projection of transit container for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.TRANSIT_REF,
+         t.NET_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.LIEN_FLAG,
+         t.VESSEL_NAME,
+         t.COUNTRY_CODE,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_CONTAINER TO QNMREAD;

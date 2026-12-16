@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_BORDEREAU: read-only projection of marine bordereau for the portal and reporting
+CREATE VIEW QNM.V_MARINE_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.MARINE_REF,
+         t.PRIORITY,
+         t.PORT_OF_DISCHARGE,
+         t.VOYAGE_REF,
+         t.CARGO_CLASS,
+         t.UPDATED_TS,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_BORDEREAU t
+   WHERE t.BORDEREAU_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_BORDEREAU TO QNMREAD;

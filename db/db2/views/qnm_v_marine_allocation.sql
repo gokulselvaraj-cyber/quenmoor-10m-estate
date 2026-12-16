@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_ALLOCATION: read-only projection of marine allocation for the portal and reporting
+CREATE VIEW QNM.V_MARINE_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.MARINE_REF,
+         t.STATUS_CODE,
+         t.GROSS_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.SURVEYOR_REF,
+         t.SETTLEMENT_DATE,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_ALLOCATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_MARINE_ALLOCATION TO QNMREAD;

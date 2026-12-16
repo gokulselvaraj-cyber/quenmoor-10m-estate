@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_CURRENCY: read-only projection of broker currency for the portal and reporting
+CREATE VIEW QNM.V_BROKER_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.BROKER_REF,
+         t.SETTLEMENT_DATE,
+         t.NET_AMOUNT,
+         t.QUANTITY,
+         t.CARGO_CLASS,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_CURRENCY TO QNMREAD;

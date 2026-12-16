@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_STATEMENT: read-only projection of emea inland statement for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.INLAND_REF,
+         t.PERIL_CODE,
+         t.EFFECTIVE_DATE,
+         t.CANCELLED_FLAG,
+         t.PRIORITY,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_STATEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_STATEMENT TO QNMREAD;

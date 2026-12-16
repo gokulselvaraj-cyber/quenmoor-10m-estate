@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_SLIP: read-only projection of apac project slip for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_SLIP AS
+  SELECT t.SLIP_NO,
+         t.PROJECT_REF,
+         t.SETTLEMENT_DATE,
+         t.SURVEYOR_REF,
+         t.GROSS_AMOUNT,
+         t.VESSEL_NAME,
+         t.CONTAINER_COUNT,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_SLIP TO QNMREAD;

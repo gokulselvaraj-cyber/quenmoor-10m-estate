@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_TREATY: read-only projection of project treaty for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_TREATY AS
+  SELECT t.TREATY_NO,
+         t.PROJECT_REF,
+         t.REMARKS,
+         t.CONTAINER_COUNT,
+         t.VESSEL_NAME,
+         t.COUNTRY_CODE,
+         t.GROSS_AMOUNT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_TREATY TO QNMREAD;

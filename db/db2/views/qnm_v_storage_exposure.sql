@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_EXPOSURE: read-only projection of storage exposure for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.STORAGE_REF,
+         t.PORT_OF_LOADING,
+         t.VESSEL_NAME,
+         t.CONTACT_EMAIL,
+         t.PRIORITY,
+         t.CARGO_CLASS,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_EXPOSURE TO QNMREAD;

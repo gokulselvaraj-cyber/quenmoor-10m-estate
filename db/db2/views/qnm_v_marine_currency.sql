@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_CURRENCY: read-only projection of marine currency for the portal and reporting
+CREATE VIEW QNM.V_MARINE_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.MARINE_REF,
+         t.LIEN_FLAG,
+         t.RATE_PCT,
+         t.BROKER_REF,
+         t.LINE_COUNT,
+         t.VESSEL_NAME,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_CURRENCY TO QNMREAD;

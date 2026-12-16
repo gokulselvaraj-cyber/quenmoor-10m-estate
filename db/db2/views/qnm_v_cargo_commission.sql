@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_COMMISSION: read-only projection of cargo commission for the portal and reporting
+CREATE VIEW QNM.V_CARGO_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.CARGO_REF,
+         t.INSURED_NAME,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         t.PERIL_CODE,
+         t.RATE_PCT,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_COMMISSION t
+   WHERE t.COMMISSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_COMMISSION TO QNMREAD;

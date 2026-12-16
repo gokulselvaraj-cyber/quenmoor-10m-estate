@@ -1,0 +1,20 @@
+      * ==================================================================
+      * COPYBOOK : TREM0328 - IBERIA MARINE TREATY RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  TREM0328.
+           05  TREM-REC-TYPE        PIC X(2).
+           05  TREM-TREATY-NO             PIC X(12).
+           05  TREM-MARINE-REF            PIC X(16).
+           05  TREM-LIEN-FLAG             PIC X.
+           05  TREM-SETTLEMENT-DATE       PIC 9(8).
+           05  TREM-SETTLEMENT-DATE-R REDEFINES TREM-SETTLEMENT-DATE.
+               10  TREM-YYYY  PIC 9(4).
+               10  TREM-MM    PIC 99.
+               10  TREM-DD    PIC 99.
+           05  TREM-CONTAINER-COUNT       PIC S9(9) COMP.
+           05  TREM-TREATY-REF            PIC X(12).
+           05  TREM-APPROVED-FLAG         PIC X.
+           05  TREM-GROSS-WEIGHT-KG       PIC S9(11)V99 COMP-3.
+           05  TREM-VOYAGE-REF            PIC X(16).
+           05  TREM-FILLER          PIC X(24).

@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_PREMIUM: read-only projection of liability premium for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.LIABILITY_REF,
+         t.TREATY_REF,
+         t.PRIORITY,
+         t.PORT_OF_LOADING,
+         t.VOYAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_PREMIUM t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_PREMIUM TO QNMREAD;

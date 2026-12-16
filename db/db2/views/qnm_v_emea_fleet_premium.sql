@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_PREMIUM: read-only projection of emea fleet premium for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.FLEET_REF,
+         t.LIEN_FLAG,
+         t.VOYAGE_REF,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.STATUS_CODE,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_PREMIUM TO QNMREAD;

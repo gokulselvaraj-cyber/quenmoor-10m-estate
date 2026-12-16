@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_QUOTE: read-only projection of apac offshore quote for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.OFFSHORE_REF,
+         t.CANCELLED_FLAG,
+         t.SETTLEMENT_DATE,
+         t.CREATED_TS,
+         t.EFFECTIVE_DATE,
+         t.PORT_OF_LOADING,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_QUOTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_QUOTE TO QNMREAD;

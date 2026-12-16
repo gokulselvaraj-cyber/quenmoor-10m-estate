@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_INVOICE: read-only projection of apac project invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.PROJECT_REF,
+         t.GROSS_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.RATE_PCT,
+         t.REMARKS,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_INVOICE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_INVOICE TO QNMREAD;

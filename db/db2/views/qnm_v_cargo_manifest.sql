@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_MANIFEST: read-only projection of cargo manifest for the portal and reporting
+CREATE VIEW QNM.V_CARGO_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.CARGO_REF,
+         t.CONTAINER_COUNT,
+         t.COUNTRY_CODE,
+         t.QUANTITY,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_MANIFEST TO QNMREAD;

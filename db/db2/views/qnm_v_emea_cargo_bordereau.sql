@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_BORDEREAU: read-only projection of emea cargo bordereau for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.CARGO_REF,
+         t.NET_AMOUNT,
+         t.VOYAGE_REF,
+         t.PORT_OF_LOADING,
+         t.STATUS_CODE,
+         t.RATE_PCT,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_BORDEREAU t
+   WHERE t.BORDEREAU_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_BORDEREAU TO QNMREAD;

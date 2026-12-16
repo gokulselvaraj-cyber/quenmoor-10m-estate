@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_MANIFEST: read-only projection of emea fleet manifest for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.FLEET_REF,
+         t.PRIORITY,
+         t.INSURED_NAME,
+         t.TREATY_REF,
+         t.UPDATED_TS,
+         t.SURVEYOR_REF,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_MANIFEST TO QNMREAD;

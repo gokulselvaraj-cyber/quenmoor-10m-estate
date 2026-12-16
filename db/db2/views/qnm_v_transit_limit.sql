@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_LIMIT: read-only projection of transit limit for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.TRANSIT_REF,
+         t.SETTLEMENT_DATE,
+         t.SUM_INSURED,
+         t.TREATY_REF,
+         t.QUANTITY,
+         t.INSURED_NAME,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_LIMIT TO QNMREAD;

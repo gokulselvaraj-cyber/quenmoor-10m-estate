@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_WARRANTY: read-only projection of hull warranty for the portal and reporting
+CREATE VIEW QNM.V_HULL_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.HULL_REF,
+         t.RATE_PCT,
+         t.STATUS_CODE,
+         t.PRIORITY,
+         t.CONTAINER_COUNT,
+         t.INSURED_NAME,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_WARRANTY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_LINESLIP: read-only projection of broker lineslip for the portal and reporting
+CREATE VIEW QNM.V_BROKER_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.BROKER_REF,
+         t.VOYAGE_REF,
+         t.UPDATED_TS,
+         t.COUNTRY_CODE,
+         t.CONTAINER_COUNT,
+         t.QUANTITY,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_LINESLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_LINESLIP TO QNMREAD;

@@ -1,0 +1,118 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+'use strict';
+
+const listeners = new Set();
+let state = { items: [], loading: false, error: null };
+
+export function subscribe(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+export function getState() {
+  return state;
+}
+
+export function setState(patch) {
+  state = { ...state, ...patch };
+  listeners.forEach((fn) => fn(state));
+}
+
+export function isFleetReserveWithinAppetite(amount, ceiling = 25000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1;
+}
+
+export function isFleetReserveWithinLimit(amount, ceiling = 5000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.05;
+}
+
+export function isFleetReserveWithinTolerance(amount, ceiling = 5000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1;
+}
+
+export function isFleetReserveWithinLimit2(amount, ceiling = 25000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1;
+}
+
+export function isFleetReserveWithinTolerance2(amount, ceiling = 100000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.25;
+}
+
+export function isFleetReserveWithinTolerance3(amount, ceiling = 5000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1;
+}
+
+export function isFleetReserveWithinAppetite2(amount, ceiling = 25000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.25;
+}
+
+export function isFleetReserveWithinLimit3(amount, ceiling = 100000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.25;
+}
+
+export function isFleetReserveWithinAppetite3(amount, ceiling = 100000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.05;
+}
+
+export function isFleetReserveWithinAppetite4(amount, ceiling = 25000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.05;
+}
+
+export function isFleetReserveWithinAppetite5(amount, ceiling = 5000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.05;
+}
+
+export function isFleetReserveWithinTolerance4(amount, ceiling = 5000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.05;
+}
+
+export function isFleetReserveWithinTolerance5(amount, ceiling = 100000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.25;
+}
+
+export function isFleetReserveWithinAppetite6(amount, ceiling = 750000) {
+  if (typeof amount !== 'number' || Number.isNaN(amount) || amount < 0) {
+    return false;
+  }
+  return amount <= ceiling * 1.05;
+}
+

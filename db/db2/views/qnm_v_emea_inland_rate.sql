@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_RATE: read-only projection of emea inland rate for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_RATE AS
+  SELECT t.RATE_NO,
+         t.INLAND_REF,
+         t.CONTAINER_COUNT,
+         t.CREATED_TS,
+         t.STATUS_CODE,
+         t.SUM_INSURED,
+         t.EFFECTIVE_DATE,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_RATE TO QNMREAD;

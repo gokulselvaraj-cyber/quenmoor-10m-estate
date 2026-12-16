@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_WARRANTY: read-only projection of emea marine warranty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.MARINE_REF,
+         t.CREATED_TS,
+         t.TAX_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.QUANTITY,
+         t.INSURED_NAME,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_WARRANTY TO QNMREAD;

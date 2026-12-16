@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_VESSEL: read-only projection of emea project vessel for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.PROJECT_REF,
+         t.CANCELLED_FLAG,
+         t.STATUS_CODE,
+         t.CARGO_CLASS,
+         t.QUANTITY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_VESSEL TO QNMREAD;

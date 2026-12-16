@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_RECOVERY: read-only projection of emea inland recovery for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.INLAND_REF,
+         t.NET_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.APPROVED_FLAG,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_RECOVERY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_RECOVERY TO QNMREAD;

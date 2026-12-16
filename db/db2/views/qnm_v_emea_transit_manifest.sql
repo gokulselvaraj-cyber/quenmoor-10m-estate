@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_MANIFEST: read-only projection of emea transit manifest for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.TRANSIT_REF,
+         t.CONTACT_EMAIL,
+         t.STATUS_CODE,
+         t.UPDATED_TS,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_TS,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_MANIFEST TO QNMREAD;

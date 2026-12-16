@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_INSPECTION: read-only projection of emea hull inspection for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.HULL_REF,
+         t.CARGO_CLASS,
+         t.CREATED_TS,
+         t.TAX_AMOUNT,
+         t.CURRENCY_CODE,
+         t.APPROVED_FLAG,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_INSPECTION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_INSPECTION TO QNMREAD;

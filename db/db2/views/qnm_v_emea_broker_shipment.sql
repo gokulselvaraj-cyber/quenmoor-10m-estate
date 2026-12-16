@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_SHIPMENT: read-only projection of emea broker shipment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.CREATED_TS,
+         t.INSURED_NAME,
+         t.LINE_COUNT,
+         t.CARGO_CLASS,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_SHIPMENT TO QNMREAD;

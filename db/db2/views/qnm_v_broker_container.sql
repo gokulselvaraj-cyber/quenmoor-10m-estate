@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_CONTAINER: read-only projection of broker container for the portal and reporting
+CREATE VIEW QNM.V_BROKER_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.RATE_PCT,
+         t.EXPIRY_DATE,
+         t.INSURED_NAME,
+         t.GROSS_AMOUNT,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_CONTAINER TO QNMREAD;

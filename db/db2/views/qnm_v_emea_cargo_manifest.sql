@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_MANIFEST: read-only projection of emea cargo manifest for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.CARGO_REF,
+         t.CREATED_BY,
+         t.COUNTRY_CODE,
+         t.EFFECTIVE_DATE,
+         t.CANCELLED_FLAG,
+         t.TREATY_REF,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_MANIFEST t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_MANIFEST TO QNMREAD;

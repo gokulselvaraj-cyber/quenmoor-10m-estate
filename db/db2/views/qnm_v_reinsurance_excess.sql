@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_EXCESS: read-only projection of reinsurance excess for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.REINSURANCE_REF,
+         t.CREATED_TS,
+         t.REMARKS,
+         t.TAX_AMOUNT,
+         t.NET_AMOUNT,
+         t.CURRENCY_CODE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_EXCESS TO QNMREAD;

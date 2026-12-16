@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_RECOVERY: read-only projection of emea broker recovery for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.CARGO_CLASS,
+         t.GROSS_WEIGHT_KG,
+         t.VOYAGE_REF,
+         t.REMARKS,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_RECOVERY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_RECOVERY TO QNMREAD;

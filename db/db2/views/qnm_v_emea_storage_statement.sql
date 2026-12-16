@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_STATEMENT: read-only projection of emea storage statement for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.STORAGE_REF,
+         t.CREATED_BY,
+         t.PRIORITY,
+         t.CANCELLED_FLAG,
+         t.LINE_COUNT,
+         t.RESERVE_AMOUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_STATEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_STATEMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_MANIFEST: read-only projection of emea hull manifest for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.HULL_REF,
+         t.LINE_COUNT,
+         t.CURRENCY_CODE,
+         t.TAX_AMOUNT,
+         t.NET_AMOUNT,
+         t.CREATED_TS,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_MANIFEST TO QNMREAD;

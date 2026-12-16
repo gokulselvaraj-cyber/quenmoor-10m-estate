@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_CLAUSE: read-only projection of offshore clause for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.OFFSHORE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.GROSS_AMOUNT,
+         t.TAX_AMOUNT,
+         t.LIEN_FLAG,
+         t.SUM_INSURED,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_CLAUSE TO QNMREAD;

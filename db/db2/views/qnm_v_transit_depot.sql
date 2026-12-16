@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_DEPOT: read-only projection of transit depot for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.TRANSIT_REF,
+         t.CURRENCY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LINE_COUNT,
+         t.SURVEYOR_REF,
+         t.NET_AMOUNT,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_DEPOT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_SURVEYOR: read-only projection of emea hull surveyor for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.HULL_REF,
+         t.GROSS_WEIGHT_KG,
+         t.INSURED_NAME,
+         t.CREATED_TS,
+         t.APPROVED_FLAG,
+         t.RATE_PCT,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_SURVEYOR TO QNMREAD;

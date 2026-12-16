@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_CERTIFICATE: read-only projection of cargo certificate for the portal and reporting
+CREATE VIEW QNM.V_CARGO_CERTIFICATE AS
+  SELECT t.CERTIFICATE_NO,
+         t.CARGO_REF,
+         t.COUNTRY_CODE,
+         t.PRIORITY,
+         t.CARGO_CLASS,
+         t.UPDATED_TS,
+         t.EFFECTIVE_DATE,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_CERTIFICATE t
+   WHERE t.CERTIFICATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_CERTIFICATE TO QNMREAD;

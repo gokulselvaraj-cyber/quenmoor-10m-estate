@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_ROUTE: read-only projection of liability route for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.LIABILITY_REF,
+         t.PERIL_CODE,
+         t.BROKER_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.TAX_AMOUNT,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_ROUTE TO QNMREAD;

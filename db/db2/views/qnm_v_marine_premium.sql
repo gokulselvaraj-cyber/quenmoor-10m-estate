@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_PREMIUM: read-only projection of marine premium for the portal and reporting
+CREATE VIEW QNM.V_MARINE_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.MARINE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.GROSS_AMOUNT,
+         t.LIEN_FLAG,
+         t.SURVEYOR_REF,
+         t.RATE_PCT,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_PREMIUM TO QNMREAD;

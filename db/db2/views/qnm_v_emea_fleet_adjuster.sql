@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_ADJUSTER: read-only projection of emea fleet adjuster for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.FLEET_REF,
+         t.BROKER_REF,
+         t.SURVEYOR_REF,
+         t.COUNTRY_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.EFFECTIVE_DATE,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_ADJUSTER TO QNMREAD;

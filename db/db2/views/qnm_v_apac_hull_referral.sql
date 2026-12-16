@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_REFERRAL: read-only projection of apac hull referral for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.HULL_REF,
+         t.CONTACT_EMAIL,
+         t.COUNTRY_CODE,
+         t.PORT_OF_LOADING,
+         t.INSURED_NAME,
+         t.BROKER_REF,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_REFERRAL TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_LIMIT: read-only projection of emea offshore limit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.OFFSHORE_REF,
+         t.PERIL_CODE,
+         t.STATUS_CODE,
+         t.PORT_OF_LOADING,
+         t.CREATED_BY,
+         t.CREATED_TS,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_LIMIT TO QNMREAD;

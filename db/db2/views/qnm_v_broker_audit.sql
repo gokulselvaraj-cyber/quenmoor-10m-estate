@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_AUDIT: read-only projection of broker audit for the portal and reporting
+CREATE VIEW QNM.V_BROKER_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.BROKER_REF,
+         t.COUNTRY_CODE,
+         t.CURRENCY_CODE,
+         t.VESSEL_NAME,
+         t.SUM_INSURED,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_AUDIT t
+   WHERE t.AUDIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_AUDIT TO QNMREAD;

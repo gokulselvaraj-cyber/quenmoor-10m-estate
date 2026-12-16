@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_REFERRAL: read-only projection of emea inland referral for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.INLAND_REF,
+         t.CANCELLED_FLAG,
+         t.CREATED_BY,
+         t.CARGO_CLASS,
+         t.GROSS_WEIGHT_KG,
+         t.GROSS_AMOUNT,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_REFERRAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_REFERRAL TO QNMREAD;

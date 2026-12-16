@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_INSURED: read-only projection of apac storage insured for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_INSURED AS
+  SELECT t.INSURED_NO,
+         t.STORAGE_REF,
+         t.INSURED_NAME,
+         t.NET_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         t.PORT_OF_LOADING,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_INSURED TO QNMREAD;

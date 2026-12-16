@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_ROUTE: read-only projection of emea project route for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.PROJECT_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CARGO_CLASS,
+         t.EFFECTIVE_DATE,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_LOADING,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_ROUTE TO QNMREAD;

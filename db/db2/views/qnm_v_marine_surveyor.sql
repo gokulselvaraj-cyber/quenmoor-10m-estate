@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_SURVEYOR: read-only projection of marine surveyor for the portal and reporting
+CREATE VIEW QNM.V_MARINE_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.MARINE_REF,
+         t.COUNTRY_CODE,
+         t.EFFECTIVE_DATE,
+         t.STATUS_CODE,
+         t.CARGO_CLASS,
+         t.VOYAGE_REF,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_SURVEYOR TO QNMREAD;

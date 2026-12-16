@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_BORDEREAU: read-only projection of apac fleet bordereau for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.FLEET_REF,
+         t.CANCELLED_FLAG,
+         t.CURRENCY_CODE,
+         t.APPROVED_FLAG,
+         t.VESSEL_NAME,
+         t.SURVEYOR_REF,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_BORDEREAU TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_DEDUCTIBLE: read-only projection of project deductible for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.PROJECT_REF,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.VESSEL_NAME,
+         t.RATE_PCT,
+         t.QUANTITY,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_DEDUCTIBLE t
+   WHERE t.DEDUCTIBLE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_DEDUCTIBLE TO QNMREAD;

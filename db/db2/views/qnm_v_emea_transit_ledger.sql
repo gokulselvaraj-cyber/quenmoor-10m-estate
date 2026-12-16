@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_LEDGER: read-only projection of emea transit ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.TRANSIT_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_LEDGER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_LEDGER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_TARIFF: read-only projection of transit tariff for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.TRANSIT_REF,
+         t.APPROVED_FLAG,
+         t.COUNTRY_CODE,
+         t.EXPIRY_DATE,
+         t.LINE_COUNT,
+         t.QUANTITY,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_TARIFF TO QNMREAD;

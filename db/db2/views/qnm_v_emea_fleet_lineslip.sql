@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_LINESLIP: read-only projection of emea fleet lineslip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.FLEET_REF,
+         t.SETTLEMENT_DATE,
+         t.QUANTITY,
+         t.CONTAINER_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CURRENCY_CODE,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_LINESLIP TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_ADJUSTER: read-only projection of apac cargo adjuster for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.CARGO_REF,
+         t.APPROVED_FLAG,
+         t.CREATED_TS,
+         t.PERIL_CODE,
+         t.PORT_OF_LOADING,
+         t.RESERVE_AMOUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_ADJUSTER TO QNMREAD;

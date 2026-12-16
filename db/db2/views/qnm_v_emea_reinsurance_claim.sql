@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_REINSURANCE_CLAIM: read-only projection of emea reinsurance claim for the portal and reporting
+CREATE VIEW QNM.V_EMEA_REINSURANCE_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.REINSURANCE_REF,
+         t.PORT_OF_LOADING,
+         t.TREATY_REF,
+         t.COUNTRY_CODE,
+         t.CREATED_TS,
+         t.VESSEL_NAME,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_REINSURANCE_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_REINSURANCE_CLAIM TO QNMREAD;

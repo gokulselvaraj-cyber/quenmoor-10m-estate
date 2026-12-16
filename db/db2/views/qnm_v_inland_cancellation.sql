@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_CANCELLATION: read-only projection of inland cancellation for the portal and reporting
+CREATE VIEW QNM.V_INLAND_CANCELLATION AS
+  SELECT t.CANCELLATION_NO,
+         t.INLAND_REF,
+         t.CREATED_TS,
+         t.INSURED_NAME,
+         t.LINE_COUNT,
+         t.RATE_PCT,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_CANCELLATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_CANCELLATION TO QNMREAD;

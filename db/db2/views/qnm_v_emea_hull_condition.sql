@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_CONDITION: read-only projection of emea hull condition for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.HULL_REF,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_CONDITION TO QNMREAD;

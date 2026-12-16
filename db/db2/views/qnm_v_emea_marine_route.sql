@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_ROUTE: read-only projection of emea marine route for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.MARINE_REF,
+         t.APPROVED_FLAG,
+         t.INSURED_NAME,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_ROUTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_ROUTE TO QNMREAD;

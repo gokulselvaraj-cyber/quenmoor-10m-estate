@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_HOLD: read-only projection of liability hold for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_HOLD AS
+  SELECT t.HOLD_NO,
+         t.LIABILITY_REF,
+         t.LIEN_FLAG,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         t.SURVEYOR_REF,
+         t.PORT_OF_LOADING,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_HOLD TO QNMREAD;

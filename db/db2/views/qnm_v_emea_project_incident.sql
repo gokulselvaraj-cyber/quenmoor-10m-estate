@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_INCIDENT: read-only projection of emea project incident for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.PROJECT_REF,
+         t.SUM_INSURED,
+         t.STATUS_CODE,
+         t.QUANTITY,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_INCIDENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_DEDUCTIBLE: read-only projection of emea hull deductible for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.HULL_REF,
+         t.PRIORITY,
+         t.EXPIRY_DATE,
+         t.CONTACT_EMAIL,
+         t.NET_AMOUNT,
+         t.VOYAGE_REF,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_DEDUCTIBLE t
+   WHERE t.DEDUCTIBLE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_DEDUCTIBLE TO QNMREAD;

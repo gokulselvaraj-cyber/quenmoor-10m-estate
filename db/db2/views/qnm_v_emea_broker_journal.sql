@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_JOURNAL: read-only projection of emea broker journal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.BROKER_REF,
+         t.CANCELLED_FLAG,
+         t.LIEN_FLAG,
+         t.CREATED_TS,
+         t.GROSS_WEIGHT_KG,
+         t.STATUS_CODE,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_JOURNAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_JOURNAL TO QNMREAD;

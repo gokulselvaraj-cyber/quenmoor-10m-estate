@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_SURVEYOR: read-only projection of hull surveyor for the portal and reporting
+CREATE VIEW QNM.V_HULL_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.HULL_REF,
+         t.REMARKS,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_DISCHARGE,
+         t.EXPIRY_DATE,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_SURVEYOR TO QNMREAD;

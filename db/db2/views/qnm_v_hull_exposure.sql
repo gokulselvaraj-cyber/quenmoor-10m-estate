@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_EXPOSURE: read-only projection of hull exposure for the portal and reporting
+CREATE VIEW QNM.V_HULL_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.HULL_REF,
+         t.GROSS_AMOUNT,
+         t.LINE_COUNT,
+         t.VESSEL_NAME,
+         t.CREATED_BY,
+         t.COUNTRY_CODE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_EXPOSURE TO QNMREAD;

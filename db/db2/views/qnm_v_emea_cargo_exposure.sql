@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_EXPOSURE: read-only projection of emea cargo exposure for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.CARGO_REF,
+         t.PORT_OF_LOADING,
+         t.UPDATED_TS,
+         t.CURRENCY_CODE,
+         t.EXPIRY_DATE,
+         t.SETTLEMENT_DATE,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_EXPOSURE TO QNMREAD;

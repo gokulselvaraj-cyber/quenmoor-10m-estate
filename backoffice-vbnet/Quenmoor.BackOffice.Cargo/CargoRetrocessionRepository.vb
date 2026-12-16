@@ -1,0 +1,244 @@
+'-----------------------------------------------------------------------
+' <copyright company="Quenmoor Marine & Cargo">
+'     Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+' </copyright>
+'-----------------------------------------------------------------------
+Option Strict On
+Option Explicit On
+
+Imports System
+Imports System.Collections.Generic
+Imports System.Data
+Imports System.Data.SqlClient
+Imports System.Linq
+Imports System.Runtime.InteropServices
+
+Namespace Quenmoor.BackOffice.Cargo
+
+    ''' <summary>Cargo retrocession record as stored by the back office.</summary>
+    Public Class CargoRetrocessionRepositoryRow
+        Public Property RetrocessionNo As String
+        Public Property CargoRef As String
+        Public Property CountryCode As String
+        Public Property BrokerRef As String
+        Public Property PortOfDischarge As String
+        Public Property LienFlag As Boolean
+        Public Property CreatedBy As String
+        Public Property CurrencyCode As String
+        Public Property ExpiryDate As Date
+        Public Property CargoClass As String
+
+    End Class
+
+    ''' <summary>
+    ''' Cargo retrocession archives when the surveyor report arrives.
+    ''' </summary>
+    Public Class CargoRetrocessionRepository
+        Implements IDisposable
+
+        Private ReadOnly _connectionString As String
+        Private _disposed As Boolean
+
+        Public Sub New()
+            _connectionString = ConfigurationHelper.GetConnectionString("QuenmoorBackOffice")
+        End Sub
+
+        Public Sub New(ByVal connectionString As String)
+            _connectionString = connectionString
+        End Sub
+
+        ''' <summary>
+        ''' Cargo retrocession extracts for the quarter-end accrual.
+        ''' </summary>
+        Private Function ValidateRetrocessionNo(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.RetrocessionNo) Then
+                problems.Add("Retrocession no is required")
+            ElseIf rec.RetrocessionNo.Length > 12 Then
+                problems.Add("Retrocession no is longer than 12 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession allocates for the nightly close.
+        ''' </summary>
+        Private Function ValidateCargoRef(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.CargoRef) Then
+                problems.Add("Cargo ref is required")
+            ElseIf rec.CargoRef.Length > 10 Then
+                problems.Add("Cargo ref is longer than 10 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession reverses when the vessel changes flag.
+        ''' </summary>
+        Private Function ValidateCountryCode(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.CountryCode) Then
+                problems.Add("Country code is required")
+            ElseIf rec.CountryCode.Length > 2 Then
+                problems.Add("Country code is longer than 2 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession allocates for the quarter-end accrual.
+        ''' </summary>
+        Private Function ValidateBrokerRef(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.BrokerRef) Then
+                problems.Add("Broker ref is required")
+            ElseIf rec.BrokerRef.Length > 14 Then
+                problems.Add("Broker ref is longer than 14 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession allocates for the quarter-end accrual.
+        ''' </summary>
+        Private Function ValidatePortOfDischarge(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.PortOfDischarge) Then
+                problems.Add("Port of discharge is required")
+            ElseIf rec.PortOfDischarge.Length > 5 Then
+                problems.Add("Port of discharge is longer than 5 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession enriches after the broker amends the slip.
+        ''' </summary>
+        Private Function ValidateLienFlag(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            ' flags are always valid
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession screens for the nightly close.
+        ''' </summary>
+        Private Function ValidateCreatedBy(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.CreatedBy) Then
+                problems.Add("Created by is required")
+            ElseIf rec.CreatedBy.Length > 12 Then
+                problems.Add("Created by is longer than 12 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession posts after the broker amends the slip.
+        ''' </summary>
+        Private Function ValidateCurrencyCode(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.CurrencyCode) Then
+                problems.Add("Currency code is required")
+            ElseIf rec.CurrencyCode.Length > 3 Then
+                problems.Add("Currency code is longer than 3 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession archives before it reaches the ledger.
+        ''' </summary>
+        Private Function ValidateExpiryDate(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If rec.ExpiryDate < New DateTime(2004, 1, 1) Then
+                problems.Add("Expiry date is before the system start date")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession validates before it reaches the ledger.
+        ''' </summary>
+        Private Function ValidateCargoClass(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.CargoClass) Then
+                problems.Add("Cargo class is required")
+            ElseIf rec.CargoClass.Length > 4 Then
+                problems.Add("Cargo class is longer than 4 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession re-rates for the quarter-end accrual.
+        ''' </summary>
+        Public Function FindCargoRetrocessionByBroker(ByVal cargoRef As String) As List(Of CargoRetrocessionRepositoryRow)
+            Dim result As New List(Of CargoRetrocessionRepositoryRow)()
+            Using conn As New SqlConnection(_connectionString)
+                conn.Open()
+                Using cmd As New SqlCommand("SELECT RETROCESSION_NO, CARGO_REF, COUNTRY_CODE, BROKER_REF, PORT_OF_DISCHARGE FROM dbo.CARGO_RETROCESSION WHERE CARGO_REF = @p", conn)
+                    cmd.Parameters.AddWithValue("@p", cargoRef)
+                    Using rdr As SqlDataReader = cmd.ExecuteReader()
+                        While rdr.Read()
+                            Dim rec As New CargoRetrocessionRepositoryRow()
+                            rec.RetrocessionNo = rdr.GetString(0)
+                            rec.CargoRef = rdr.GetString(1)
+                            rec.CountryCode = rdr.GetString(2)
+                            rec.BrokerRef = rdr.GetString(3)
+                            rec.PortOfDischarge = rdr.GetString(4)
+                            result.Add(rec)
+                        End While
+                    End Using
+                End Using
+            End Using
+            Return result
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession loads ahead of the audit cut-off.
+        ''' </summary>
+        Private Function ValidateBrokerRef2(ByVal rec As CargoRetrocessionRepositoryRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.BrokerRef) Then
+                problems.Add("Broker ref is required")
+            ElseIf rec.BrokerRef.Length > 14 Then
+                problems.Add("Broker ref is longer than 14 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Cargo retrocession screens for the monthly bordereau.
+        ''' </summary>
+        Public Function FindCargoRetrocessionByStatus(ByVal portOfDischarge As String) As List(Of CargoRetrocessionRepositoryRow)
+            Dim result As New List(Of CargoRetrocessionRepositoryRow)()
+            Using conn As New SqlConnection(_connectionString)
+                conn.Open()
+                Using cmd As New SqlCommand("SELECT RETROCESSION_NO, CARGO_REF, COUNTRY_CODE, BROKER_REF, PORT_OF_DISCHARGE FROM dbo.CARGO_RETROCESSION WHERE PORT_OF_DISCHARGE = @p", conn)
+                    cmd.Parameters.AddWithValue("@p", portOfDischarge)
+                    Using rdr As SqlDataReader = cmd.ExecuteReader()
+                        While rdr.Read()
+                            Dim rec As New CargoRetrocessionRepositoryRow()
+                            rec.RetrocessionNo = rdr.GetString(0)
+                            rec.CargoRef = rdr.GetString(1)
+                            rec.CountryCode = rdr.GetString(2)
+                            rec.BrokerRef = rdr.GetString(3)
+                            rec.PortOfDischarge = rdr.GetString(4)
+                            result.Add(rec)
+                        End While
+                    End Using
+                End Using
+            End Using
+            Return result
+        End Function
+
+        Public Sub Dispose() Implements IDisposable.Dispose
+            _disposed = True
+            GC.SuppressFinalize(Me)
+        End Sub
+
+    End Class
+
+End Namespace

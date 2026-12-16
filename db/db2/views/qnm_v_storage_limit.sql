@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_LIMIT: read-only projection of storage limit for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.STORAGE_REF,
+         t.SUM_INSURED,
+         t.RATE_PCT,
+         t.CONTACT_EMAIL,
+         t.APPROVED_FLAG,
+         t.PERIL_CODE,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_LIMIT TO QNMREAD;

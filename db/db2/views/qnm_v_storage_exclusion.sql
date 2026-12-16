@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_EXCLUSION: read-only projection of storage exclusion for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.STORAGE_REF,
+         t.VESSEL_NAME,
+         t.EXPIRY_DATE,
+         t.QUANTITY,
+         t.RATE_PCT,
+         t.EFFECTIVE_DATE,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_EXCLUSION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_MANIFEST: read-only projection of marine manifest for the portal and reporting
+CREATE VIEW QNM.V_MARINE_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.MARINE_REF,
+         t.SETTLEMENT_DATE,
+         t.REMARKS,
+         t.BROKER_REF,
+         t.CARGO_CLASS,
+         t.LIEN_FLAG,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_MANIFEST TO QNMREAD;

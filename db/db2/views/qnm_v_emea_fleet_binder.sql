@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_BINDER: read-only projection of emea fleet binder for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_BINDER AS
+  SELECT t.BINDER_NO,
+         t.FLEET_REF,
+         t.BROKER_REF,
+         t.CANCELLED_FLAG,
+         t.RESERVE_AMOUNT,
+         t.UPDATED_TS,
+         t.SETTLEMENT_DATE,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_BINDER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_BINDER TO QNMREAD;

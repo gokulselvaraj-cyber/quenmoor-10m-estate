@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_LEDGER: read-only projection of apac liability ledger for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.LIABILITY_REF,
+         t.INSURED_NAME,
+         t.CONTACT_EMAIL,
+         t.UPDATED_TS,
+         t.BROKER_REF,
+         t.NET_AMOUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_LEDGER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_LEDGER TO QNMREAD;

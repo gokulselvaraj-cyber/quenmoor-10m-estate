@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_JOURNAL: read-only projection of apac project journal for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.PROJECT_REF,
+         t.TAX_AMOUNT,
+         t.RATE_PCT,
+         t.GROSS_WEIGHT_KG,
+         t.STATUS_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_JOURNAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_JOURNAL TO QNMREAD;

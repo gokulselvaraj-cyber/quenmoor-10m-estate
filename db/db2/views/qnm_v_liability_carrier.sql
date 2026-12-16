@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_CARRIER: read-only projection of liability carrier for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.LIABILITY_REF,
+         t.RATE_PCT,
+         t.EFFECTIVE_DATE,
+         t.NET_AMOUNT,
+         t.CURRENCY_CODE,
+         t.TREATY_REF,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_CARRIER TO QNMREAD;

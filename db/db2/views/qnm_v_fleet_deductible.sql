@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_DEDUCTIBLE: read-only projection of fleet deductible for the portal and reporting
+CREATE VIEW QNM.V_FLEET_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.FLEET_REF,
+         t.SUM_INSURED,
+         t.RATE_PCT,
+         t.CARGO_CLASS,
+         t.LINE_COUNT,
+         t.QUANTITY,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_DEDUCTIBLE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_FLEET_DEDUCTIBLE TO QNMREAD;

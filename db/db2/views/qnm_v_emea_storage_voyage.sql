@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_VOYAGE: read-only projection of emea storage voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.STORAGE_REF,
+         t.UPDATED_TS,
+         t.COUNTRY_CODE,
+         t.VESSEL_NAME,
+         t.CONTAINER_COUNT,
+         t.VOYAGE_REF,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_VOYAGE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_LEDGER: read-only projection of emea inland ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.INLAND_REF,
+         t.APPROVED_FLAG,
+         t.PERIL_CODE,
+         t.GROSS_AMOUNT,
+         t.INSURED_NAME,
+         t.RESERVE_AMOUNT,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_LEDGER TO QNMREAD;

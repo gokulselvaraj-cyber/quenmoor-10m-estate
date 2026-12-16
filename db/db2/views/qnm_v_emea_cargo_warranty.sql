@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_WARRANTY: read-only projection of emea cargo warranty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.CARGO_REF,
+         t.REMARKS,
+         t.RESERVE_AMOUNT,
+         t.QUANTITY,
+         t.PORT_OF_DISCHARGE,
+         t.CANCELLED_FLAG,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_WARRANTY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_WARRANTY TO QNMREAD;

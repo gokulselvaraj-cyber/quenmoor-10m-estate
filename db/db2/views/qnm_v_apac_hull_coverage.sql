@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_COVERAGE: read-only projection of apac hull coverage for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.HULL_REF,
+         t.CONTACT_EMAIL,
+         t.INSURED_NAME,
+         t.CONTAINER_COUNT,
+         t.CREATED_BY,
+         t.EXPIRY_DATE,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_COVERAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_COVERAGE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_DEDUCTIBLE: read-only projection of storage deductible for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.STORAGE_REF,
+         t.CARGO_CLASS,
+         t.UPDATED_TS,
+         t.LIEN_FLAG,
+         t.RESERVE_AMOUNT,
+         t.LINE_COUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_DEDUCTIBLE t
+   WHERE t.DEDUCTIBLE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_DEDUCTIBLE TO QNMREAD;

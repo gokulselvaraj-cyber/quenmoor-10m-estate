@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_TREATY: read-only projection of emea inland treaty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_TREATY AS
+  SELECT t.TREATY_NO,
+         t.INLAND_REF,
+         t.STATUS_CODE,
+         t.COUNTRY_CODE,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         t.QUANTITY,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_TREATY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_TREATY TO QNMREAD;

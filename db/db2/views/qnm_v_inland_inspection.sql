@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_INSPECTION: read-only projection of inland inspection for the portal and reporting
+CREATE VIEW QNM.V_INLAND_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.INLAND_REF,
+         t.COUNTRY_CODE,
+         t.RESERVE_AMOUNT,
+         t.SUM_INSURED,
+         t.NET_AMOUNT,
+         t.UPDATED_TS,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_INSPECTION t
+   WHERE t.INSPECTION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_INSPECTION TO QNMREAD;

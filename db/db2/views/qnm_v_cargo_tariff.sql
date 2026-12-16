@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_TARIFF: read-only projection of cargo tariff for the portal and reporting
+CREATE VIEW QNM.V_CARGO_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.CARGO_REF,
+         t.EFFECTIVE_DATE,
+         t.RESERVE_AMOUNT,
+         t.CARGO_CLASS,
+         t.LINE_COUNT,
+         t.SETTLEMENT_DATE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_TARIFF TO QNMREAD;

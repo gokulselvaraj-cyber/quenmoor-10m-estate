@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_SALVAGE: read-only projection of storage salvage for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.STORAGE_REF,
+         t.CARGO_CLASS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CURRENCY_CODE,
+         t.SURVEYOR_REF,
+         t.UPDATED_TS,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_SALVAGE TO QNMREAD;

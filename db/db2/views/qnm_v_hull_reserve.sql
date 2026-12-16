@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_RESERVE: read-only projection of hull reserve for the portal and reporting
+CREATE VIEW QNM.V_HULL_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.HULL_REF,
+         t.TREATY_REF,
+         t.PORT_OF_DISCHARGE,
+         t.VESSEL_NAME,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_RESERVE TO QNMREAD;

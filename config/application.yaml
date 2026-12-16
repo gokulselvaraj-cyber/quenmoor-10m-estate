@@ -1,0 +1,10 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: jdbc:db2://db2.internal.quenmoor.example:50000/QNMDB01
+    username: ${QNM_DB_USER}
+    password: ${QNM_DB_PASSWORD}
+mq:
+  manager: QM.QNM01
+  channel: QNM.SVRCONN

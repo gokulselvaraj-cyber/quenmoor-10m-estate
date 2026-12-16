@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_SALVAGE: read-only projection of marine salvage for the portal and reporting
+CREATE VIEW QNM.V_MARINE_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.MARINE_REF,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         t.LINE_COUNT,
+         t.VOYAGE_REF,
+         t.TREATY_REF,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_SALVAGE TO QNMREAD;

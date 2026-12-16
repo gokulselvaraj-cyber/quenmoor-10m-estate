@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_INVOICE: read-only projection of apac cargo invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.CARGO_REF,
+         t.INSURED_NAME,
+         t.UPDATED_TS,
+         t.CONTACT_EMAIL,
+         t.CANCELLED_FLAG,
+         t.QUANTITY,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_INVOICE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_INVOICE TO QNMREAD;

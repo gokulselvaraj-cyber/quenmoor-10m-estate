@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_DEPOT: read-only projection of emea offshore depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.OFFSHORE_REF,
+         t.STATUS_CODE,
+         t.LINE_COUNT,
+         t.RESERVE_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.BROKER_REF,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_DEPOT TO QNMREAD;

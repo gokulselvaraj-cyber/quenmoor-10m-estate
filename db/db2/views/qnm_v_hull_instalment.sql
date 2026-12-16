@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_INSTALMENT: read-only projection of hull instalment for the portal and reporting
+CREATE VIEW QNM.V_HULL_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.HULL_REF,
+         t.CANCELLED_FLAG,
+         t.COUNTRY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.TREATY_REF,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_HULL_INSTALMENT TO QNMREAD;

@@ -1,0 +1,21 @@
+      * ==================================================================
+      * COPYBOOK : CONH069Y - AMER1HULL CONTAINER RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  CONH069Y.
+           05  CONH-REC-TYPE        PIC X(2).
+           05  CONH-CONTAINER-NO          PIC X(12).
+           05  CONH-HULL-REF              PIC X(10).
+           05  CONH-TAX-AMOUNT            PIC S9(11)V99 COMP-3.
+           05  CONH-CONTACT-EMAIL         PIC X(80).
+           05  CONH-COUNTRY-CODE          PIC X(2).
+           05  CONH-SETTLEMENT-DATE       PIC 9(8).
+           05  CONH-SETTLEMENT-DATE-R REDEFINES CONH-SETTLEMENT-DATE.
+               10  CONH-YYYY  PIC 9(4).
+               10  CONH-MM    PIC 99.
+               10  CONH-DD    PIC 99.
+           05  CONH-LIEN-FLAG             PIC X.
+           05  CONH-CREATED-BY            PIC X(12).
+           05  CONH-DEDUCTIBLE-AMOUNT     PIC S9(11)V99 COMP-3.
+           05  CONH-NET-AMOUNT            PIC S9(11)V99 COMP-3.
+           05  CONH-FILLER          PIC X(38).

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_QUOTE: read-only projection of apac transit quote for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.TRANSIT_REF,
+         t.TREATY_REF,
+         t.SETTLEMENT_DATE,
+         t.CANCELLED_FLAG,
+         t.PERIL_CODE,
+         t.PRIORITY,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_QUOTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_QUOTE TO QNMREAD;

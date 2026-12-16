@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_ROUTE: read-only projection of emea cargo route for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.CARGO_REF,
+         t.EFFECTIVE_DATE,
+         t.APPROVED_FLAG,
+         t.VESSEL_NAME,
+         t.LINE_COUNT,
+         t.CONTAINER_COUNT,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_ROUTE TO QNMREAD;

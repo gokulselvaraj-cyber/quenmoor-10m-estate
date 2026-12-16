@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_PORT: read-only projection of emea project port for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_PORT AS
+  SELECT t.PORT_NO,
+         t.PROJECT_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CARGO_CLASS,
+         t.REMARKS,
+         t.UPDATED_TS,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_PORT t
+   WHERE t.PORT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_PORT TO QNMREAD;

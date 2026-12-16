@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_ALLOCATION: read-only projection of emea marine allocation for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.MARINE_REF,
+         t.SUM_INSURED,
+         t.VESSEL_NAME,
+         t.BROKER_REF,
+         t.TREATY_REF,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_ALLOCATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_ALLOCATION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_MANIFEST: read-only projection of fleet manifest for the portal and reporting
+CREATE VIEW QNM.V_FLEET_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.FLEET_REF,
+         t.SETTLEMENT_DATE,
+         t.REMARKS,
+         t.CONTACT_EMAIL,
+         t.VOYAGE_REF,
+         t.RESERVE_AMOUNT,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_MANIFEST TO QNMREAD;

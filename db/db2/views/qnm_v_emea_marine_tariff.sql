@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_TARIFF: read-only projection of emea marine tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.MARINE_REF,
+         t.TREATY_REF,
+         t.CREATED_BY,
+         t.CANCELLED_FLAG,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_TARIFF t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_TARIFF TO QNMREAD;

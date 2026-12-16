@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_CESSION: read-only projection of emea cargo cession for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_CESSION AS
+  SELECT t.CESSION_NO,
+         t.CARGO_REF,
+         t.RESERVE_AMOUNT,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         t.LINE_COUNT,
+         t.EXPIRY_DATE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_CESSION TO QNMREAD;

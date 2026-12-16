@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_TARIFF: read-only projection of apac offshore tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.OFFSHORE_REF,
+         t.REMARKS,
+         t.STATUS_CODE,
+         t.CREATED_TS,
+         t.COUNTRY_CODE,
+         t.NET_AMOUNT,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_TARIFF TO QNMREAD;

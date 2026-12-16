@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_SURVEYOR: read-only projection of apac liability surveyor for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.LIABILITY_REF,
+         t.PRIORITY,
+         t.RESERVE_AMOUNT,
+         t.REMARKS,
+         t.VOYAGE_REF,
+         t.CREATED_TS,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_SURVEYOR t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_SURVEYOR TO QNMREAD;

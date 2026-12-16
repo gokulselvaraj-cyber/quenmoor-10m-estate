@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_REINSURANCE_PERIL: read-only projection of emea reinsurance peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_REINSURANCE_PERIL AS
+  SELECT t.PERIL_NO,
+         t.REINSURANCE_REF,
+         t.SURVEYOR_REF,
+         t.LIEN_FLAG,
+         t.PRIORITY,
+         t.GROSS_WEIGHT_KG,
+         t.INSURED_NAME,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_REINSURANCE_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_REINSURANCE_PERIL TO QNMREAD;

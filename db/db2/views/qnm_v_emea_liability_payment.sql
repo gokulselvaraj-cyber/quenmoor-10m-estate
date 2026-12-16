@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_PAYMENT: read-only projection of emea liability payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.LIABILITY_REF,
+         t.BROKER_REF,
+         t.VOYAGE_REF,
+         t.CANCELLED_FLAG,
+         t.TAX_AMOUNT,
+         t.STATUS_CODE,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_PAYMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_PAYMENT TO QNMREAD;

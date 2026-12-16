@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_CLAUSE: read-only projection of apac inland clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.INLAND_REF,
+         t.UPDATED_TS,
+         t.COUNTRY_CODE,
+         t.VOYAGE_REF,
+         t.NET_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_CLAUSE TO QNMREAD;

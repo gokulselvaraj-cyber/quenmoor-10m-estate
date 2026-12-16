@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_CONTAINER: read-only projection of emea hull container for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.HULL_REF,
+         t.EFFECTIVE_DATE,
+         t.PORT_OF_LOADING,
+         t.GROSS_WEIGHT_KG,
+         t.CONTACT_EMAIL,
+         t.GROSS_AMOUNT,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_CONTAINER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_JOURNAL: read-only projection of emea offshore journal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.OFFSHORE_REF,
+         t.APPROVED_FLAG,
+         t.CONTACT_EMAIL,
+         t.COUNTRY_CODE,
+         t.CANCELLED_FLAG,
+         t.STATUS_CODE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_JOURNAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_JOURNAL TO QNMREAD;

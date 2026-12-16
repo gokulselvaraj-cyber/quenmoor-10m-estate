@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_LINESLIP: read-only projection of marine lineslip for the portal and reporting
+CREATE VIEW QNM.V_MARINE_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.MARINE_REF,
+         t.LINE_COUNT,
+         t.REMARKS,
+         t.SURVEYOR_REF,
+         t.SUM_INSURED,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_LINESLIP TO QNMREAD;

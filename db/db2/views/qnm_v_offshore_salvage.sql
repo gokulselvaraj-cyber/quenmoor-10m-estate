@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_SALVAGE: read-only projection of offshore salvage for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.OFFSHORE_REF,
+         t.QUANTITY,
+         t.GROSS_WEIGHT_KG,
+         t.PERIL_CODE,
+         t.VOYAGE_REF,
+         t.INSURED_NAME,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_SALVAGE TO QNMREAD;

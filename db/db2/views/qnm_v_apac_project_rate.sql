@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_RATE: read-only projection of apac project rate for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_RATE AS
+  SELECT t.RATE_NO,
+         t.PROJECT_REF,
+         t.PORT_OF_DISCHARGE,
+         t.SETTLEMENT_DATE,
+         t.UPDATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_RATE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_RATE TO QNMREAD;

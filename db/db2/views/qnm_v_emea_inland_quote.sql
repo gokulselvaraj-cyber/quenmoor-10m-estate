@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_QUOTE: read-only projection of emea inland quote for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.INLAND_REF,
+         t.COUNTRY_CODE,
+         t.LINE_COUNT,
+         t.UPDATED_TS,
+         t.EFFECTIVE_DATE,
+         t.PERIL_CODE,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_QUOTE TO QNMREAD;

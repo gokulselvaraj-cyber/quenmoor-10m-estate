@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_PERIL: read-only projection of emea transit peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_PERIL AS
+  SELECT t.PERIL_NO,
+         t.TRANSIT_REF,
+         t.CREATED_TS,
+         t.TAX_AMOUNT,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.UPDATED_TS,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_PERIL TO QNMREAD;

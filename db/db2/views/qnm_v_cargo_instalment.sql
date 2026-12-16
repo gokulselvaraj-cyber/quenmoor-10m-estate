@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_INSTALMENT: read-only projection of cargo instalment for the portal and reporting
+CREATE VIEW QNM.V_CARGO_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.CARGO_REF,
+         t.CARGO_CLASS,
+         t.CANCELLED_FLAG,
+         t.SETTLEMENT_DATE,
+         t.EXPIRY_DATE,
+         t.STATUS_CODE,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_CARGO_INSTALMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_CLAUSE: read-only projection of emea storage clause for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.STORAGE_REF,
+         t.SURVEYOR_REF,
+         t.GROSS_AMOUNT,
+         t.RATE_PCT,
+         t.INSURED_NAME,
+         t.SUM_INSURED,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_CLAUSE TO QNMREAD;

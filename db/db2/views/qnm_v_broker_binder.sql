@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_BINDER: read-only projection of broker binder for the portal and reporting
+CREATE VIEW QNM.V_BROKER_BINDER AS
+  SELECT t.BINDER_NO,
+         t.BROKER_REF,
+         t.CURRENCY_CODE,
+         t.RESERVE_AMOUNT,
+         t.TAX_AMOUNT,
+         t.LINE_COUNT,
+         t.VESSEL_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_BINDER TO QNMREAD;

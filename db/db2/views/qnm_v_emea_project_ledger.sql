@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_LEDGER: read-only projection of emea project ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.PROJECT_REF,
+         t.RATE_PCT,
+         t.GROSS_WEIGHT_KG,
+         t.GROSS_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.COUNTRY_CODE,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_LEDGER TO QNMREAD;

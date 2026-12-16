@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_ADJUSTER: read-only projection of apac transit adjuster for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.TRANSIT_REF,
+         t.SUM_INSURED,
+         t.CREATED_TS,
+         t.STATUS_CODE,
+         t.TREATY_REF,
+         t.LIEN_FLAG,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_ADJUSTER TO QNMREAD;

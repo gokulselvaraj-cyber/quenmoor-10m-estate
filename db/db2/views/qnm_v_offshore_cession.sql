@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_CESSION: read-only projection of offshore cession for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_CESSION AS
+  SELECT t.CESSION_NO,
+         t.OFFSHORE_REF,
+         t.VOYAGE_REF,
+         t.SURVEYOR_REF,
+         t.INSURED_NAME,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_CESSION TO QNMREAD;

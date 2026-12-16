@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_TREATY: read-only projection of emea transit treaty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_TREATY AS
+  SELECT t.TREATY_NO,
+         t.TRANSIT_REF,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.NET_AMOUNT,
+         t.VESSEL_NAME,
+         t.GROSS_AMOUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_TREATY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_TREATY TO QNMREAD;

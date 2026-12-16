@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_LINESLIP: read-only projection of emea hull lineslip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.HULL_REF,
+         t.GROSS_WEIGHT_KG,
+         t.EXPIRY_DATE,
+         t.INSURED_NAME,
+         t.CONTACT_EMAIL,
+         t.VOYAGE_REF,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_LINESLIP TO QNMREAD;

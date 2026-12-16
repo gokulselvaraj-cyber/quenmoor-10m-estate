@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_BORDEREAU: read-only projection of project bordereau for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.PROJECT_REF,
+         t.CANCELLED_FLAG,
+         t.CONTACT_EMAIL,
+         t.VOYAGE_REF,
+         t.INSURED_NAME,
+         t.BROKER_REF,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_BORDEREAU TO QNMREAD;

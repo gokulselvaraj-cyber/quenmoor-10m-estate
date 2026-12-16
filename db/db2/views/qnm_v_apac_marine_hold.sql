@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_HOLD: read-only projection of apac marine hold for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.MARINE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.EFFECTIVE_DATE,
+         t.APPROVED_FLAG,
+         t.INSURED_NAME,
+         t.CREATED_TS,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_HOLD t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_HOLD TO QNMREAD;

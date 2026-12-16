@@ -1,0 +1,91 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+// broker-lineslip - before it reaches the ledger
+
+import { Router, Request, Response } from 'express';
+import { BrokerLineslipService } from './broker-lineslip.service';
+
+export function brokerLineslipRouter(service: BrokerLineslipService): Router {
+  const router = Router();
+  router.get('/broker-lineslip/:lineslipNo', async (req: Request, res: Response) => {
+    const found = await service.lookup(req.params.lineslipNo);
+    if (found.length === 0) {
+      res.status(404).json({ error: 'not found' });
+      return;
+    }
+    res.json(found);
+  });
+  return router;
+}
+
+/** Broker lineslip posts for the quarter-end accrual. */
+export function isBrokerLineslipWithinAppetite(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Broker lineslip flags before it reaches the ledger. */
+export function isBrokerLineslipWithinTolerance(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Broker lineslip reverses when the surveyor report arrives. */
+export function isBrokerLineslipWithinTolerance2(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Broker lineslip allocates after the broker amends the slip. */
+export function isBrokerLineslipWithinTolerance3(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Broker lineslip screens ahead of the audit cut-off. */
+export function isBrokerLineslipWithinTolerance4(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Broker lineslip screens so finance can reconcile. */
+export function isBrokerLineslipWithinAuthority(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Broker lineslip loads when the surveyor report arrives. */
+export function isBrokerLineslipWithinLimit(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Broker lineslip extracts so finance can reconcile. */
+export function isBrokerLineslipWithinTolerance5(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+

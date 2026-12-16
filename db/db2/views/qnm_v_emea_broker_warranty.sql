@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_WARRANTY: read-only projection of emea broker warranty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.BROKER_REF,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         t.REMARKS,
+         t.TAX_AMOUNT,
+         t.CARGO_CLASS,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_WARRANTY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_WARRANTY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_ALLOCATION: read-only projection of apac broker allocation for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.VOYAGE_REF,
+         t.LINE_COUNT,
+         t.RATE_PCT,
+         t.SUM_INSURED,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_ALLOCATION t
+   WHERE t.ALLOCATION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_ALLOCATION TO QNMREAD;

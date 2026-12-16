@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_QUOTE: read-only projection of marine quote for the portal and reporting
+CREATE VIEW QNM.V_MARINE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.MARINE_REF,
+         t.QUANTITY,
+         t.RESERVE_AMOUNT,
+         t.COUNTRY_CODE,
+         t.NET_AMOUNT,
+         t.CARGO_CLASS,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_QUOTE TO QNMREAD;

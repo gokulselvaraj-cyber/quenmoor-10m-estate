@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_TARIFF: read-only projection of emea inland tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.INLAND_REF,
+         t.BROKER_REF,
+         t.PORT_OF_LOADING,
+         t.SETTLEMENT_DATE,
+         t.TAX_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_TARIFF TO QNMREAD;

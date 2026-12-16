@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_REINSURANCE_LEDGER: read-only projection of emea reinsurance ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_REINSURANCE_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.REINSURANCE_REF,
+         t.LIEN_FLAG,
+         t.TREATY_REF,
+         t.SURVEYOR_REF,
+         t.EFFECTIVE_DATE,
+         t.CREATED_TS,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_REINSURANCE_LEDGER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_REINSURANCE_LEDGER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_CONDITION: read-only projection of inland condition for the portal and reporting
+CREATE VIEW QNM.V_INLAND_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.INLAND_REF,
+         t.PRIORITY,
+         t.LIEN_FLAG,
+         t.GROSS_WEIGHT_KG,
+         t.GROSS_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_CONDITION TO QNMREAD;

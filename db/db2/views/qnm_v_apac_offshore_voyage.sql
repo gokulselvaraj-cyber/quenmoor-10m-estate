@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_VOYAGE: read-only projection of apac offshore voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.OFFSHORE_REF,
+         t.TREATY_REF,
+         t.SETTLEMENT_DATE,
+         t.REMARKS,
+         t.LIEN_FLAG,
+         t.QUANTITY,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_VOYAGE TO QNMREAD;

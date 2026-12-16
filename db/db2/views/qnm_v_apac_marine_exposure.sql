@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_EXPOSURE: read-only projection of apac marine exposure for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.MARINE_REF,
+         t.CURRENCY_CODE,
+         t.INSURED_NAME,
+         t.GROSS_AMOUNT,
+         t.SURVEYOR_REF,
+         t.TREATY_REF,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_EXPOSURE TO QNMREAD;

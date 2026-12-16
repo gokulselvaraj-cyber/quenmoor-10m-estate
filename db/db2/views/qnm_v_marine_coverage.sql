@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_COVERAGE: read-only projection of marine coverage for the portal and reporting
+CREATE VIEW QNM.V_MARINE_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.MARINE_REF,
+         t.UPDATED_TS,
+         t.EFFECTIVE_DATE,
+         t.SETTLEMENT_DATE,
+         t.TREATY_REF,
+         t.CARGO_CLASS,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_COVERAGE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_SHIPMENT: read-only projection of cargo shipment for the portal and reporting
+CREATE VIEW QNM.V_CARGO_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.CARGO_REF,
+         t.LIEN_FLAG,
+         t.CREATED_BY,
+         t.RESERVE_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_SHIPMENT TO QNMREAD;

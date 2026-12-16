@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_VESSEL: read-only projection of emea storage vessel for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.STORAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_BY,
+         t.PERIL_CODE,
+         t.CURRENCY_CODE,
+         t.QUANTITY,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_VESSEL TO QNMREAD;

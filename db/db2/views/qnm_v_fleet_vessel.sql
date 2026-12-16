@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_VESSEL: read-only projection of fleet vessel for the portal and reporting
+CREATE VIEW QNM.V_FLEET_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.FLEET_REF,
+         t.EFFECTIVE_DATE,
+         t.SUM_INSURED,
+         t.INSURED_NAME,
+         t.GROSS_WEIGHT_KG,
+         t.PORT_OF_DISCHARGE,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_VESSEL TO QNMREAD;

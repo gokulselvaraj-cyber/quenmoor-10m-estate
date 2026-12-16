@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_SLIP: read-only projection of emea storage slip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_SLIP AS
+  SELECT t.SLIP_NO,
+         t.STORAGE_REF,
+         t.RESERVE_AMOUNT,
+         t.CARGO_CLASS,
+         t.CANCELLED_FLAG,
+         t.VESSEL_NAME,
+         t.CURRENCY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_SLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_SLIP TO QNMREAD;

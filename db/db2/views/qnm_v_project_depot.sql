@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_DEPOT: read-only projection of project depot for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.PROJECT_REF,
+         t.APPROVED_FLAG,
+         t.NET_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.PERIL_CODE,
+         t.VOYAGE_REF,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_DEPOT TO QNMREAD;

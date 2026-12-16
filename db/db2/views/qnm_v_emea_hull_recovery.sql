@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_RECOVERY: read-only projection of emea hull recovery for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.HULL_REF,
+         t.PORT_OF_LOADING,
+         t.DEDUCTIBLE_AMOUNT,
+         t.STATUS_CODE,
+         t.EFFECTIVE_DATE,
+         t.NET_AMOUNT,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_RECOVERY TO QNMREAD;

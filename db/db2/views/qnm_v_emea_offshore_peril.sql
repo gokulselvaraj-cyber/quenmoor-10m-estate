@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_PERIL: read-only projection of emea offshore peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_PERIL AS
+  SELECT t.PERIL_NO,
+         t.OFFSHORE_REF,
+         t.NET_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.LINE_COUNT,
+         t.BROKER_REF,
+         t.PORT_OF_LOADING,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_PERIL TO QNMREAD;

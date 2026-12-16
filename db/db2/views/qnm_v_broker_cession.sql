@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_CESSION: read-only projection of broker cession for the portal and reporting
+CREATE VIEW QNM.V_BROKER_CESSION AS
+  SELECT t.CESSION_NO,
+         t.BROKER_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.REMARKS,
+         t.CONTAINER_COUNT,
+         t.UPDATED_TS,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_CESSION TO QNMREAD;

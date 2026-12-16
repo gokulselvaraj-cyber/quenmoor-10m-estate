@@ -1,0 +1,135 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+#include "qnm/nordic_fleet_slip_rater.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <stdexcept>
+
+namespace qnm::pricing {
+
+NordicFleetSlipRater::NordicFleetSlipRater(const std::map<std::string, double>& tariff) : tariff_(tariff) {
+    if (tariff_.empty()) {
+        throw std::invalid_argument("empty tariff table for nordic fleet slip");
+    }
+}
+
+double NordicFleetSlipRater::lookup(const std::string& key, double fallback) const {
+    const auto it = tariff_.find(key);
+    return it == tariff_.end() ? fallback : it->second;
+}
+
+double NordicFleetSlipRater::baseRate(const NordicFleetSlipInput& in) const {
+    const double rate = lookup("NORDIC_FLEET_SLIP.base", 0.0040);
+    return std::max(0.0, static_cast<double>(in.quantity)) * rate;
+}
+
+std::vector<std::string> NordicFleetSlipRater::validate(const NordicFleetSlipInput& in) const {
+    std::vector<std::string> problems;
+    if (in.slip_no.empty()) problems.emplace_back("slip no is required");
+    if (in.fleet_ref.empty()) problems.emplace_back("fleet ref is required");
+    if (in.quantity < 0) problems.emplace_back("quantity is negative");
+    if (in.vessel_name.empty()) problems.emplace_back("vessel name is required");
+    if (in.currency_code.empty()) problems.emplace_back("currency code is required");
+    if (in.broker_ref.empty()) problems.emplace_back("broker ref is required");
+    return problems;
+}
+
+double NordicFleetSlipRater::rateCommissionForTerm(const NordicFleetSlipInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("NORDIC_FLEET_SLIP.COMMISSIONFORTERM", 1.10);
+    if (in.quantity > 25000000) {
+        amount *= factor * 0.97;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double NordicFleetSlipRater::rateExcessByRoute(const NordicFleetSlipInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("NORDIC_FLEET_SLIP.EXCESSBYROUTE", 1.10);
+    if (in.quantity > 50000) {
+        amount *= factor * 1.10;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double NordicFleetSlipRater::rateSurchargeByClass(const NordicFleetSlipInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("NORDIC_FLEET_SLIP.SURCHARGEBYCLASS", 1.25);
+    if (in.sum_insured > 1000) {
+        amount *= factor * 1.10;
+    } else if (in.sum_insured <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double NordicFleetSlipRater::rateCommissionByRoute(const NordicFleetSlipInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("NORDIC_FLEET_SLIP.COMMISSIONBYROUTE", 0.85);
+    if (in.sum_insured > 50000) {
+        amount *= factor * 0.97;
+    } else if (in.sum_insured <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double NordicFleetSlipRater::rateLevyForPeril(const NordicFleetSlipInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("NORDIC_FLEET_SLIP.LEVYFORPERIL", 0.95);
+    if (in.quantity > 25000000) {
+        amount *= factor * 1.05;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double NordicFleetSlipRater::rateBrokerageByAge(const NordicFleetSlipInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("NORDIC_FLEET_SLIP.BROKERAGEBYAGE", 0.85);
+    if (in.quantity > 1000000) {
+        amount *= factor * 1.10;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double NordicFleetSlipRater::rateLevyByAge(const NordicFleetSlipInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("NORDIC_FLEET_SLIP.LEVYBYAGE", 1.25);
+    if (in.sum_insured > 1000000) {
+        amount *= factor * 0.97;
+    } else if (in.sum_insured <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+}  // namespace qnm::pricing

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_DEDUCTIBLE: read-only projection of apac fleet deductible for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_DEDUCTIBLE AS
+  SELECT t.DEDUCTIBLE_NO,
+         t.FLEET_REF,
+         t.BROKER_REF,
+         t.SUM_INSURED,
+         t.CANCELLED_FLAG,
+         t.CREATED_TS,
+         t.PORT_OF_LOADING,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_DEDUCTIBLE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_DEDUCTIBLE TO QNMREAD;

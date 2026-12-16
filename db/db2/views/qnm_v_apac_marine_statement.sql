@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_STATEMENT: read-only projection of apac marine statement for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.MARINE_REF,
+         t.QUANTITY,
+         t.COUNTRY_CODE,
+         t.RATE_PCT,
+         t.VOYAGE_REF,
+         t.EFFECTIVE_DATE,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_STATEMENT t
+   WHERE t.STATEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_STATEMENT TO QNMREAD;

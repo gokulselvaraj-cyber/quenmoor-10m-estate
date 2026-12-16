@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_CLAIM: read-only projection of apac project claim for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.PROJECT_REF,
+         t.EFFECTIVE_DATE,
+         t.VOYAGE_REF,
+         t.LINE_COUNT,
+         t.CREATED_TS,
+         t.EXPIRY_DATE,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_CLAIM TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_SURVEYOR: read-only projection of fleet surveyor for the portal and reporting
+CREATE VIEW QNM.V_FLEET_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.FLEET_REF,
+         t.SUM_INSURED,
+         t.SETTLEMENT_DATE,
+         t.VESSEL_NAME,
+         t.PRIORITY,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_SURVEYOR TO QNMREAD;

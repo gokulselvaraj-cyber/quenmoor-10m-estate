@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_REINSURANCE_ADJUSTER: read-only projection of emea reinsurance adjuster for the portal and reporting
+CREATE VIEW QNM.V_EMEA_REINSURANCE_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.REINSURANCE_REF,
+         t.RATE_PCT,
+         t.TAX_AMOUNT,
+         t.QUANTITY,
+         t.PRIORITY,
+         t.VOYAGE_REF,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_REINSURANCE_ADJUSTER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_REINSURANCE_ADJUSTER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_JOURNAL: read-only projection of marine journal for the portal and reporting
+CREATE VIEW QNM.V_MARINE_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.MARINE_REF,
+         t.COUNTRY_CODE,
+         t.CREATED_TS,
+         t.TAX_AMOUNT,
+         t.CURRENCY_CODE,
+         t.STATUS_CODE,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_JOURNAL TO QNMREAD;

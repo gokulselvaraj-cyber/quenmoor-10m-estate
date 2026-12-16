@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_PREMIUM: read-only projection of broker premium for the portal and reporting
+CREATE VIEW QNM.V_BROKER_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.CREATED_BY,
+         t.PRIORITY,
+         t.INSURED_NAME,
+         t.CARGO_CLASS,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_PREMIUM TO QNMREAD;

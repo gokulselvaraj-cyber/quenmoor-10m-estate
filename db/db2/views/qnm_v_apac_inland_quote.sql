@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_QUOTE: read-only projection of apac inland quote for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.INLAND_REF,
+         t.EXPIRY_DATE,
+         t.CURRENCY_CODE,
+         t.COUNTRY_CODE,
+         t.TREATY_REF,
+         t.UPDATED_TS,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_QUOTE TO QNMREAD;

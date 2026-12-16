@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_LEDGER: read-only projection of emea liability ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.LIABILITY_REF,
+         t.CANCELLED_FLAG,
+         t.UPDATED_TS,
+         t.EFFECTIVE_DATE,
+         t.TAX_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_LEDGER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_LEDGER TO QNMREAD;

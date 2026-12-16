@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_SHIPMENT: read-only projection of emea hull shipment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.HULL_REF,
+         t.LINE_COUNT,
+         t.GROSS_AMOUNT,
+         t.CURRENCY_CODE,
+         t.RESERVE_AMOUNT,
+         t.CARGO_CLASS,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_SHIPMENT TO QNMREAD;

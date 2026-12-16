@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_ADJUSTER: read-only projection of apac inland adjuster for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.INLAND_REF,
+         t.CONTACT_EMAIL,
+         t.SUM_INSURED,
+         t.PORT_OF_DISCHARGE,
+         t.CONTAINER_COUNT,
+         t.INSURED_NAME,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_ADJUSTER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_ADJUSTER TO QNMREAD;

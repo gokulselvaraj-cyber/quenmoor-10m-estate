@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_CESSION: read-only projection of storage cession for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_CESSION AS
+  SELECT t.CESSION_NO,
+         t.STORAGE_REF,
+         t.APPROVED_FLAG,
+         t.RESERVE_AMOUNT,
+         t.CURRENCY_CODE,
+         t.STATUS_CODE,
+         t.NET_AMOUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_CESSION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_CERTIFICATE: read-only projection of hull certificate for the portal and reporting
+CREATE VIEW QNM.V_HULL_CERTIFICATE AS
+  SELECT t.CERTIFICATE_NO,
+         t.HULL_REF,
+         t.CONTAINER_COUNT,
+         t.EXPIRY_DATE,
+         t.RESERVE_AMOUNT,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_CERTIFICATE t
+   WHERE t.CERTIFICATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_CERTIFICATE TO QNMREAD;

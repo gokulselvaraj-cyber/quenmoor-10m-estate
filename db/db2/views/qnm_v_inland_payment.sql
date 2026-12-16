@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_PAYMENT: read-only projection of inland payment for the portal and reporting
+CREATE VIEW QNM.V_INLAND_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.INLAND_REF,
+         t.CREATED_TS,
+         t.PORT_OF_LOADING,
+         t.GROSS_WEIGHT_KG,
+         t.STATUS_CODE,
+         t.EFFECTIVE_DATE,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_PAYMENT TO QNMREAD;

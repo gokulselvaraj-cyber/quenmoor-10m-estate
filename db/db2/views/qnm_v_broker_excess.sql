@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_EXCESS: read-only projection of broker excess for the portal and reporting
+CREATE VIEW QNM.V_BROKER_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.BROKER_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.RATE_PCT,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_EXCESS TO QNMREAD;

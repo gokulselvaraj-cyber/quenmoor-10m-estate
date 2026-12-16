@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_REFERRAL: read-only projection of apac inland referral for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.INLAND_REF,
+         t.APPROVED_FLAG,
+         t.CREATED_TS,
+         t.PORT_OF_DISCHARGE,
+         t.VOYAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_REFERRAL TO QNMREAD;

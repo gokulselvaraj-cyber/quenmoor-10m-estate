@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_HOLD: read-only projection of emea marine hold for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.MARINE_REF,
+         t.CURRENCY_CODE,
+         t.PERIL_CODE,
+         t.COUNTRY_CODE,
+         t.RESERVE_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_HOLD TO QNMREAD;

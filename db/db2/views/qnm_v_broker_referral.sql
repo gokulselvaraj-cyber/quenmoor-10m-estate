@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_REFERRAL: read-only projection of broker referral for the portal and reporting
+CREATE VIEW QNM.V_BROKER_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.BROKER_REF,
+         t.NET_AMOUNT,
+         t.CREATED_TS,
+         t.LINE_COUNT,
+         t.INSURED_NAME,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_REFERRAL TO QNMREAD;

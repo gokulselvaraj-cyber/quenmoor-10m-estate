@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_VESSEL: read-only projection of broker vessel for the portal and reporting
+CREATE VIEW QNM.V_BROKER_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.BROKER_REF,
+         t.CURRENCY_CODE,
+         t.EFFECTIVE_DATE,
+         t.UPDATED_TS,
+         t.PRIORITY,
+         t.APPROVED_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_VESSEL TO QNMREAD;

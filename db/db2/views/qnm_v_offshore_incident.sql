@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_INCIDENT: read-only projection of offshore incident for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.OFFSHORE_REF,
+         t.LIEN_FLAG,
+         t.LINE_COUNT,
+         t.PORT_OF_LOADING,
+         t.RESERVE_AMOUNT,
+         t.BROKER_REF,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_INCIDENT TO QNMREAD;

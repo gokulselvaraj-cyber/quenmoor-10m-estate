@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_CESSION: read-only projection of inland cession for the portal and reporting
+CREATE VIEW QNM.V_INLAND_CESSION AS
+  SELECT t.CESSION_NO,
+         t.INLAND_REF,
+         t.PORT_OF_DISCHARGE,
+         t.STATUS_CODE,
+         t.EFFECTIVE_DATE,
+         t.CANCELLED_FLAG,
+         t.CREATED_BY,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_CESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_CESSION TO QNMREAD;

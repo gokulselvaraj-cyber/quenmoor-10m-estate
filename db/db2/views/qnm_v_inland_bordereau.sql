@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_BORDEREAU: read-only projection of inland bordereau for the portal and reporting
+CREATE VIEW QNM.V_INLAND_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.INLAND_REF,
+         t.GROSS_AMOUNT,
+         t.CREATED_TS,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         t.RESERVE_AMOUNT,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_BORDEREAU t
+   WHERE t.BORDEREAU_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_BORDEREAU TO QNMREAD;

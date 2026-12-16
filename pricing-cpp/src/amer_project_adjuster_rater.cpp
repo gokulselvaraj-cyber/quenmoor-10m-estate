@@ -1,0 +1,177 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+#include "qnm/amer_project_adjuster_rater.hpp"
+
+#include <algorithm>
+#include <cmath>
+#include <stdexcept>
+
+namespace qnm::pricing {
+
+AmerProjectAdjusterRater::AmerProjectAdjusterRater(const std::map<std::string, double>& tariff) : tariff_(tariff) {
+    if (tariff_.empty()) {
+        throw std::invalid_argument("empty tariff table for amer project adjuster");
+    }
+}
+
+double AmerProjectAdjusterRater::lookup(const std::string& key, double fallback) const {
+    const auto it = tariff_.find(key);
+    return it == tariff_.end() ? fallback : it->second;
+}
+
+double AmerProjectAdjusterRater::baseRate(const AmerProjectAdjusterInput& in) const {
+    const double rate = lookup("AMER_PROJECT_ADJUSTER.base", 0.0210);
+    return std::max(0.0, static_cast<double>(in.gross_amount)) * rate;
+}
+
+std::vector<std::string> AmerProjectAdjusterRater::validate(const AmerProjectAdjusterInput& in) const {
+    std::vector<std::string> problems;
+    if (in.adjuster_no.empty()) problems.emplace_back("adjuster no is required");
+    if (in.project_ref.empty()) problems.emplace_back("project ref is required");
+    if (in.port_of_loading.empty()) problems.emplace_back("port of loading is required");
+    if (in.created_by.empty()) problems.emplace_back("created by is required");
+    if (in.gross_amount < 0) problems.emplace_back("gross amount is negative");
+    if (in.quantity < 0) problems.emplace_back("quantity is negative");
+    return problems;
+}
+
+double AmerProjectAdjusterRater::rateExcess(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.EXCESS", 1.00);
+    if (in.quantity > 25000000) {
+        amount *= factor * 1.10;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateReserve(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.RESERVE", 1.10);
+    if (in.quantity > 1000000) {
+        amount *= factor * 1.05;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateCommission(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.COMMISSION", 1.25);
+    if (in.gross_amount > 1000) {
+        amount *= factor * 0.97;
+    } else if (in.gross_amount <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateLoadingByAge(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.LOADINGBYAGE", 0.85);
+    if (in.quantity > 1000) {
+        amount *= factor * 0.97;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateLevyForTerm(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.LEVYFORTERM", 0.95);
+    if (in.quantity > 50000) {
+        amount *= factor * 1.05;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateDiscountForTerm(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.DISCOUNTFORTERM", 1.25);
+    if (in.gross_amount > 1000000) {
+        amount *= factor * 0.97;
+    } else if (in.gross_amount <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateLevy(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.LEVY", 1.10);
+    if (in.quantity > 1000) {
+        amount *= factor * 1.10;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateLevyByRoute(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.LEVYBYROUTE", 0.85);
+    if (in.quantity > 1000000) {
+        amount *= factor * 1.10;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateLevyForPeril(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.LEVYFORPERIL", 0.85);
+    if (in.quantity > 1000) {
+        amount *= factor * 1.05;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+double AmerProjectAdjusterRater::rateLoadingForPeril(const AmerProjectAdjusterInput& in) const {
+    double amount = baseRate(in);
+    const double factor = lookup("AMER_PROJECT_ADJUSTER.LOADINGFORPERIL", 1.25);
+    if (in.quantity > 25000000) {
+        amount *= factor * 1.10;
+    } else if (in.quantity <= 0) {
+        return 0.0;
+    } else {
+        amount *= factor;
+    }
+    // round to the minor unit, banker's rounding is not used for premiums
+    return std::round(amount * 100.0) / 100.0;
+}
+
+}  // namespace qnm::pricing

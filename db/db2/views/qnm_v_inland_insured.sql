@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_INSURED: read-only projection of inland insured for the portal and reporting
+CREATE VIEW QNM.V_INLAND_INSURED AS
+  SELECT t.INSURED_NO,
+         t.INLAND_REF,
+         t.PRIORITY,
+         t.SETTLEMENT_DATE,
+         t.CREATED_TS,
+         t.APPROVED_FLAG,
+         t.TAX_AMOUNT,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_INSURED TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_ADJUSTER: read-only projection of emea hull adjuster for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.HULL_REF,
+         t.PORT_OF_LOADING,
+         t.GROSS_WEIGHT_KG,
+         t.TREATY_REF,
+         t.SURVEYOR_REF,
+         t.SETTLEMENT_DATE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_ADJUSTER TO QNMREAD;

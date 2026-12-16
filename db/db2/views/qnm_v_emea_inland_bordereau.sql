@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_BORDEREAU: read-only projection of emea inland bordereau for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.INLAND_REF,
+         t.STATUS_CODE,
+         t.CONTACT_EMAIL,
+         t.TREATY_REF,
+         t.REMARKS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_BORDEREAU TO QNMREAD;

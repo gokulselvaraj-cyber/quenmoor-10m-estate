@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_ADJUSTER: read-only projection of apac storage adjuster for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.STORAGE_REF,
+         t.PRIORITY,
+         t.APPROVED_FLAG,
+         t.PERIL_CODE,
+         t.TREATY_REF,
+         t.CREATED_BY,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_ADJUSTER TO QNMREAD;

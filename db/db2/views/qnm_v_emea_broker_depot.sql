@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_DEPOT: read-only projection of emea broker depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.COUNTRY_CODE,
+         t.GROSS_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_DEPOT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_DEPOT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_RESERVE: read-only projection of liability reserve for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.LIABILITY_REF,
+         t.NET_AMOUNT,
+         t.REMARKS,
+         t.GROSS_AMOUNT,
+         t.PERIL_CODE,
+         t.APPROVED_FLAG,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_RESERVE TO QNMREAD;

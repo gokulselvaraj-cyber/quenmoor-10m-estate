@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_JOURNAL: read-only projection of apac broker journal for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.BROKER_REF,
+         t.CREATED_TS,
+         t.SURVEYOR_REF,
+         t.INSURED_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LIEN_FLAG,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_JOURNAL TO QNMREAD;

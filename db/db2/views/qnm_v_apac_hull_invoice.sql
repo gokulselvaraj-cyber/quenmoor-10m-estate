@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_INVOICE: read-only projection of apac hull invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.HULL_REF,
+         t.EXPIRY_DATE,
+         t.CURRENCY_CODE,
+         t.INSURED_NAME,
+         t.VESSEL_NAME,
+         t.REMARKS,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_INVOICE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_INVOICE TO QNMREAD;

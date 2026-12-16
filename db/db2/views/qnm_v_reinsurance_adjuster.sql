@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_ADJUSTER: read-only projection of reinsurance adjuster for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.REINSURANCE_REF,
+         t.CREATED_BY,
+         t.BROKER_REF,
+         t.LINE_COUNT,
+         t.TAX_AMOUNT,
+         t.RATE_PCT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_ADJUSTER TO QNMREAD;

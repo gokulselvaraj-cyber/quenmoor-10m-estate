@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_RENEWAL: read-only projection of emea storage renewal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.STORAGE_REF,
+         t.APPROVED_FLAG,
+         t.SURVEYOR_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CANCELLED_FLAG,
+         t.SUM_INSURED,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_RENEWAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_RENEWAL TO QNMREAD;

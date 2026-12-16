@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_CLAUSE: read-only projection of apac fleet clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.FLEET_REF,
+         t.PORT_OF_LOADING,
+         t.LINE_COUNT,
+         t.QUANTITY,
+         t.CONTAINER_COUNT,
+         t.COUNTRY_CODE,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_CLAUSE TO QNMREAD;

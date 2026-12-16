@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_RECOVERY: read-only projection of emea cargo recovery for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.CARGO_REF,
+         t.CREATED_BY,
+         t.NET_AMOUNT,
+         t.CURRENCY_CODE,
+         t.LIEN_FLAG,
+         t.CANCELLED_FLAG,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_RECOVERY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_RECOVERY TO QNMREAD;

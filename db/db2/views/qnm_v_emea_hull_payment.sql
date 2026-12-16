@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_PAYMENT: read-only projection of emea hull payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.HULL_REF,
+         t.COUNTRY_CODE,
+         t.CREATED_BY,
+         t.CARGO_CLASS,
+         t.CONTAINER_COUNT,
+         t.TAX_AMOUNT,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_PAYMENT TO QNMREAD;

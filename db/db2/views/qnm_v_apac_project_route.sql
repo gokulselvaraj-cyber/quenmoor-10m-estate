@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_ROUTE: read-only projection of apac project route for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.PROJECT_REF,
+         t.COUNTRY_CODE,
+         t.EFFECTIVE_DATE,
+         t.SUM_INSURED,
+         t.SURVEYOR_REF,
+         t.CONTAINER_COUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_ROUTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_ROUTE TO QNMREAD;

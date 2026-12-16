@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_INCIDENT: read-only projection of project incident for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.PROJECT_REF,
+         t.RATE_PCT,
+         t.BROKER_REF,
+         t.LINE_COUNT,
+         t.LIEN_FLAG,
+         t.PRIORITY,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_INCIDENT TO QNMREAD;

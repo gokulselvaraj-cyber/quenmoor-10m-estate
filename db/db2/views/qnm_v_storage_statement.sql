@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_STATEMENT: read-only projection of storage statement for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.STORAGE_REF,
+         t.UPDATED_TS,
+         t.SETTLEMENT_DATE,
+         t.SUM_INSURED,
+         t.VESSEL_NAME,
+         t.INSURED_NAME,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_STATEMENT t
+   WHERE t.STATEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_STATEMENT TO QNMREAD;

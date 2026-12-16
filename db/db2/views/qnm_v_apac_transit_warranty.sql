@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_WARRANTY: read-only projection of apac transit warranty for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.TRANSIT_REF,
+         t.TREATY_REF,
+         t.VOYAGE_REF,
+         t.PRIORITY,
+         t.RESERVE_AMOUNT,
+         t.CREATED_BY,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_WARRANTY TO QNMREAD;

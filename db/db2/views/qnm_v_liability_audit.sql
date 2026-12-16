@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_AUDIT: read-only projection of liability audit for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.LIABILITY_REF,
+         t.CARGO_CLASS,
+         t.TREATY_REF,
+         t.EXPIRY_DATE,
+         t.COUNTRY_CODE,
+         t.SETTLEMENT_DATE,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_AUDIT t
+   WHERE t.AUDIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_AUDIT TO QNMREAD;

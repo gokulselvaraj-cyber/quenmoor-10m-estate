@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_LINESLIP: read-only projection of fleet lineslip for the portal and reporting
+CREATE VIEW QNM.V_FLEET_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.FLEET_REF,
+         t.VOYAGE_REF,
+         t.VESSEL_NAME,
+         t.UPDATED_TS,
+         t.CREATED_BY,
+         t.GROSS_AMOUNT,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_LINESLIP TO QNMREAD;

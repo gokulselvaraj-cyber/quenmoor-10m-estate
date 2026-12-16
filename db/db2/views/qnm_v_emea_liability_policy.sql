@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_POLICY: read-only projection of emea liability policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_POLICY AS
+  SELECT t.POLICY_NO,
+         t.LIABILITY_REF,
+         t.NET_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.TAX_AMOUNT,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_POLICY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_POLICY TO QNMREAD;

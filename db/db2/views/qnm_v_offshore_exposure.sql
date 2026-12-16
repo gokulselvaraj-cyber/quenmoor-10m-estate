@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_EXPOSURE: read-only projection of offshore exposure for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.OFFSHORE_REF,
+         t.SUM_INSURED,
+         t.PERIL_CODE,
+         t.PORT_OF_LOADING,
+         t.PRIORITY,
+         t.TAX_AMOUNT,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_EXPOSURE TO QNMREAD;

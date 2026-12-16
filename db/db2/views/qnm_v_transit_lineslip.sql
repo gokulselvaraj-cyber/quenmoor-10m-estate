@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_LINESLIP: read-only projection of transit lineslip for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.TRANSIT_REF,
+         t.SETTLEMENT_DATE,
+         t.EFFECTIVE_DATE,
+         t.RATE_PCT,
+         t.CARGO_CLASS,
+         t.PORT_OF_LOADING,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_LINESLIP TO QNMREAD;

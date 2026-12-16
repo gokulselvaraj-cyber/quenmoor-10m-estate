@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_RENEWAL: read-only projection of emea cargo renewal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.CARGO_REF,
+         t.CANCELLED_FLAG,
+         t.RESERVE_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         t.COUNTRY_CODE,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_RENEWAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_RENEWAL TO QNMREAD;

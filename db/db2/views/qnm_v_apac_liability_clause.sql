@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_CLAUSE: read-only projection of apac liability clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.LIABILITY_REF,
+         t.CANCELLED_FLAG,
+         t.UPDATED_TS,
+         t.TAX_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.SURVEYOR_REF,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_CLAUSE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_CLAUSE TO QNMREAD;

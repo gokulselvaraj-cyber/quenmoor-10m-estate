@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_RENEWAL: read-only projection of emea inland renewal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.INLAND_REF,
+         t.TAX_AMOUNT,
+         t.CREATED_BY,
+         t.CANCELLED_FLAG,
+         t.PORT_OF_LOADING,
+         t.LIEN_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_RENEWAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_RENEWAL TO QNMREAD;

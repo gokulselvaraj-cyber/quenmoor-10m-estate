@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_CONTAINER: read-only projection of inland container for the portal and reporting
+CREATE VIEW QNM.V_INLAND_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.INLAND_REF,
+         t.VOYAGE_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CARGO_CLASS,
+         t.GROSS_AMOUNT,
+         t.CREATED_TS,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_CONTAINER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_CONTAINER TO QNMREAD;

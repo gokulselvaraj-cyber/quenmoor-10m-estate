@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_ROUTE: read-only projection of marine route for the portal and reporting
+CREATE VIEW QNM.V_MARINE_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.MARINE_REF,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         t.SETTLEMENT_DATE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_ROUTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_MARINE_ROUTE TO QNMREAD;

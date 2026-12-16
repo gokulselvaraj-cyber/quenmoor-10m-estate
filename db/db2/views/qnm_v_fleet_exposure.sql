@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_EXPOSURE: read-only projection of fleet exposure for the portal and reporting
+CREATE VIEW QNM.V_FLEET_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.FLEET_REF,
+         t.EFFECTIVE_DATE,
+         t.SETTLEMENT_DATE,
+         t.INSURED_NAME,
+         t.CREATED_TS,
+         t.CONTACT_EMAIL,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_EXPOSURE TO QNMREAD;

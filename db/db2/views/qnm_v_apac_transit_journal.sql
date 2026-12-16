@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_JOURNAL: read-only projection of apac transit journal for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.TRANSIT_REF,
+         t.APPROVED_FLAG,
+         t.SUM_INSURED,
+         t.EFFECTIVE_DATE,
+         t.REMARKS,
+         t.SURVEYOR_REF,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_JOURNAL TO QNMREAD;

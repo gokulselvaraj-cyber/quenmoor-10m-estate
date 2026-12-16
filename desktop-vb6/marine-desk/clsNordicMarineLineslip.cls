@@ -1,0 +1,183 @@
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+  Persistable = 0  'NotPersistable
+  DataBindingBehavior = 0  'vbNone
+  DataSourceBehavior  = 0  'vbNone
+  MTSTransactionMode  = 0  'NotAnMTSObject
+END
+Attribute VB_Name = "clsNordicMarineLineslip"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = False
+Attribute VB_Exposed = True
+Option Explicit
+
+Private m_LineslipNo As String
+Private m_MarineRef As String
+Private m_GrossWeightKg As Currency
+Private m_CancelledFlag As Boolean
+Private m_PortOfLoading As String
+Private m_SurveyorRef As String
+Private m_ContainerCount As Long
+Private m_Priority As Long
+Private m_UpdatedTs As Date
+Private m_ReserveAmount As Currency
+Private m_VoyageRef As String
+Private m_CountryCode As String
+
+Public Property Get LineslipNo() As String
+    LineslipNo = m_LineslipNo
+End Property
+
+Public Property Let LineslipNo(ByVal vNewValue As String)
+    m_LineslipNo = vNewValue
+End Property
+
+Public Property Get MarineRef() As String
+    MarineRef = m_MarineRef
+End Property
+
+Public Property Let MarineRef(ByVal vNewValue As String)
+    m_MarineRef = vNewValue
+End Property
+
+Public Property Get GrossWeightKg() As Currency
+    GrossWeightKg = m_GrossWeightKg
+End Property
+
+Public Property Let GrossWeightKg(ByVal vNewValue As Currency)
+    m_GrossWeightKg = vNewValue
+End Property
+
+Public Property Get CancelledFlag() As Boolean
+    CancelledFlag = m_CancelledFlag
+End Property
+
+Public Property Let CancelledFlag(ByVal vNewValue As Boolean)
+    m_CancelledFlag = vNewValue
+End Property
+
+Public Property Get PortOfLoading() As String
+    PortOfLoading = m_PortOfLoading
+End Property
+
+Public Property Let PortOfLoading(ByVal vNewValue As String)
+    m_PortOfLoading = vNewValue
+End Property
+
+Public Property Get SurveyorRef() As String
+    SurveyorRef = m_SurveyorRef
+End Property
+
+Public Property Let SurveyorRef(ByVal vNewValue As String)
+    m_SurveyorRef = vNewValue
+End Property
+
+Public Property Get ContainerCount() As Long
+    ContainerCount = m_ContainerCount
+End Property
+
+Public Property Let ContainerCount(ByVal vNewValue As Long)
+    m_ContainerCount = vNewValue
+End Property
+
+Public Property Get Priority() As Long
+    Priority = m_Priority
+End Property
+
+Public Property Let Priority(ByVal vNewValue As Long)
+    m_Priority = vNewValue
+End Property
+
+Public Property Get UpdatedTs() As Date
+    UpdatedTs = m_UpdatedTs
+End Property
+
+Public Property Let UpdatedTs(ByVal vNewValue As Date)
+    m_UpdatedTs = vNewValue
+End Property
+
+Public Property Get ReserveAmount() As Currency
+    ReserveAmount = m_ReserveAmount
+End Property
+
+Public Property Let ReserveAmount(ByVal vNewValue As Currency)
+    m_ReserveAmount = vNewValue
+End Property
+
+Public Property Get VoyageRef() As String
+    VoyageRef = m_VoyageRef
+End Property
+
+Public Property Let VoyageRef(ByVal vNewValue As String)
+    m_VoyageRef = vNewValue
+End Property
+
+Public Property Get CountryCode() As String
+    CountryCode = m_CountryCode
+End Property
+
+Public Property Let CountryCode(ByVal vNewValue As String)
+    m_CountryCode = vNewValue
+End Property
+
+Public Function CheckNordicMarineLineslip13(ByVal cAmount As Currency) As String
+    Dim cLimit As Currency
+    cLimit = 500000
+    Select Case True
+        Case cAmount <= 0
+            CheckNordicMarineLineslip13 = "INVALID"
+        Case cAmount > cLimit * 5
+            CheckNordicMarineLineslip13 = "REFER"
+        Case cAmount > cLimit
+            CheckNordicMarineLineslip13 = "REVIEW"
+        Case Else
+            CheckNordicMarineLineslip13 = "OK"
+    End Select
+End Function
+
+Public Function CheckNordicMarineLineslip64(ByVal cAmount As Currency) As String
+    Dim cLimit As Currency
+    cLimit = 500000
+    Select Case True
+        Case cAmount <= 0
+            CheckNordicMarineLineslip64 = "INVALID"
+        Case cAmount > cLimit * 5
+            CheckNordicMarineLineslip64 = "REFER"
+        Case cAmount > cLimit
+            CheckNordicMarineLineslip64 = "REVIEW"
+        Case Else
+            CheckNordicMarineLineslip64 = "OK"
+    End Select
+End Function
+
+Private Function LoadNordicMarineLineslip(ByVal sKey As String) As Boolean
+    Dim cn As ADODB.Connection
+    Dim rs As ADODB.Recordset
+    On Error GoTo ErrHandler
+    Set cn = modDatabase.OpenConnection()
+    Set rs = New ADODB.Recordset
+    rs.Open "SELECT * FROM NORDIC_MARINE_LINESLIP WHERE LINESLIP_NO = '" & Replace(sKey, "'", "''") & "'", cn, adOpenStatic, adLockReadOnly
+    If rs.EOF Then
+        LoadNordicMarineLineslip = False
+    Else
+        m_LineslipNo = rs.Fields("LINESLIP_NO").Value & ""
+        m_MarineRef = rs.Fields("MARINE_REF").Value & ""
+        m_GrossWeightKg = rs.Fields("GROSS_WEIGHT_KG").Value & ""
+        m_CancelledFlag = rs.Fields("CANCELLED_FLAG").Value & ""
+        m_PortOfLoading = rs.Fields("PORT_OF_LOADING").Value & ""
+        m_SurveyorRef = rs.Fields("SURVEYOR_REF").Value & ""
+        m_ContainerCount = rs.Fields("CONTAINER_COUNT").Value & ""
+        m_Priority = rs.Fields("PRIORITY").Value & ""
+        LoadNordicMarineLineslip = True
+    End If
+    rs.Close
+    Set rs = Nothing
+    cn.Close
+    Exit Function
+ErrHandler:
+    LogError "LoadNordicMarineLineslip", Err.Number, Err.Description
+    LoadNordicMarineLineslip = False
+End Function
+

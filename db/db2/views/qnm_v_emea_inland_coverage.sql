@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_COVERAGE: read-only projection of emea inland coverage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.INLAND_REF,
+         t.COUNTRY_CODE,
+         t.TAX_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.GROSS_WEIGHT_KG,
+         t.SURVEYOR_REF,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_COVERAGE TO QNMREAD;

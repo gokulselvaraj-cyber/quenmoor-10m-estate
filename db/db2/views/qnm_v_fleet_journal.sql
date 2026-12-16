@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_JOURNAL: read-only projection of fleet journal for the portal and reporting
+CREATE VIEW QNM.V_FLEET_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.FLEET_REF,
+         t.CREATED_BY,
+         t.APPROVED_FLAG,
+         t.EFFECTIVE_DATE,
+         t.VESSEL_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_JOURNAL TO QNMREAD;

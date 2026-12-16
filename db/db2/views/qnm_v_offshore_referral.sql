@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_REFERRAL: read-only projection of offshore referral for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.OFFSHORE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.RESERVE_AMOUNT,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         t.COUNTRY_CODE,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_REFERRAL TO QNMREAD;

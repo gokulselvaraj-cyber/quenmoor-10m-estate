@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_SURVEYOR: read-only projection of apac broker surveyor for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.BROKER_REF,
+         t.SUM_INSURED,
+         t.EXPIRY_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_BY,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_SURVEYOR TO QNMREAD;

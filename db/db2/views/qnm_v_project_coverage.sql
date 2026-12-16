@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_COVERAGE: read-only projection of project coverage for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.PROJECT_REF,
+         t.VOYAGE_REF,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.UPDATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_COVERAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_COVERAGE TO QNMREAD;

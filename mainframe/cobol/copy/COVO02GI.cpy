@@ -1,0 +1,18 @@
+      * ==================================================================
+      * COPYBOOK : COVO02GI - NORDIC OFFSHORE COVERAGE RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  COVO02GI.
+           05  COVO-REC-TYPE        PIC X(2).
+           05  COVO-COVERAGE-NO           PIC X(12).
+           05  COVO-OFFSHORE-REF          PIC X(10).
+           05  COVO-REMARKS               PIC X(120).
+           05  COVO-STATUS-CODE           PIC X(3).
+           05  COVO-NET-AMOUNT            PIC S9(11)V99 COMP-3.
+           05  COVO-GROSS-AMOUNT          PIC S9(11)V99 COMP-3.
+           05  COVO-DEDUCTIBLE-AMOUNT     PIC S9(11)V99 COMP-3.
+           05  COVO-GROSS-WEIGHT-KG       PIC S9(11)V99 COMP-3.
+           05  COVO-RESERVE-AMOUNT        PIC S9(11)V99 COMP-3.
+           05  COVO-PERIL-CODE            PIC X(4).
+           05  COVO-PRIORITY              PIC S9(9) COMP.
+           05  COVO-FILLER          PIC X(34).

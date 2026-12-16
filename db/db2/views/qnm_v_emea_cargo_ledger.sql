@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_LEDGER: read-only projection of emea cargo ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.CARGO_REF,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.PORT_OF_LOADING,
+         t.SETTLEMENT_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_LEDGER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_SHIPMENT: read-only projection of hull shipment for the portal and reporting
+CREATE VIEW QNM.V_HULL_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.HULL_REF,
+         t.EFFECTIVE_DATE,
+         t.PERIL_CODE,
+         t.CARGO_CLASS,
+         t.SUM_INSURED,
+         t.EXPIRY_DATE,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_SHIPMENT TO QNMREAD;

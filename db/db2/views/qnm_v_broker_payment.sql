@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_PAYMENT: read-only projection of broker payment for the portal and reporting
+CREATE VIEW QNM.V_BROKER_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.BROKER_REF,
+         t.PORT_OF_LOADING,
+         t.QUANTITY,
+         t.INSURED_NAME,
+         t.SETTLEMENT_DATE,
+         t.UPDATED_TS,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_PAYMENT TO QNMREAD;

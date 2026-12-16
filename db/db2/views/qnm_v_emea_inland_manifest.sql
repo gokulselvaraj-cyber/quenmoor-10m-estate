@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_MANIFEST: read-only projection of emea inland manifest for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.INLAND_REF,
+         t.PORT_OF_LOADING,
+         t.SUM_INSURED,
+         t.CREATED_TS,
+         t.INSURED_NAME,
+         t.CANCELLED_FLAG,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_MANIFEST t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_MANIFEST TO QNMREAD;

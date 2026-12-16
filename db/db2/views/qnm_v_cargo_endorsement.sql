@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_ENDORSEMENT: read-only projection of cargo endorsement for the portal and reporting
+CREATE VIEW QNM.V_CARGO_ENDORSEMENT AS
+  SELECT t.ENDORSEMENT_NO,
+         t.CARGO_REF,
+         t.INSURED_NAME,
+         t.NET_AMOUNT,
+         t.PRIORITY,
+         t.CANCELLED_FLAG,
+         t.CURRENCY_CODE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_ENDORSEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_CARGO_ENDORSEMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_VESSEL: read-only projection of emea marine vessel for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.MARINE_REF,
+         t.CONTAINER_COUNT,
+         t.SUM_INSURED,
+         t.RESERVE_AMOUNT,
+         t.CARGO_CLASS,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_VESSEL TO QNMREAD;

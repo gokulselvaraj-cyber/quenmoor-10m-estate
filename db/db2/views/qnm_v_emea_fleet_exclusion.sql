@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_EXCLUSION: read-only projection of emea fleet exclusion for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.FLEET_REF,
+         t.INSURED_NAME,
+         t.CARGO_CLASS,
+         t.VESSEL_NAME,
+         t.CONTACT_EMAIL,
+         t.STATUS_CODE,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_EXCLUSION TO QNMREAD;

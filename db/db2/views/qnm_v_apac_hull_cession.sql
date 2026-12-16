@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_CESSION: read-only projection of apac hull cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_CESSION AS
+  SELECT t.CESSION_NO,
+         t.HULL_REF,
+         t.CREATED_BY,
+         t.RESERVE_AMOUNT,
+         t.PORT_OF_LOADING,
+         t.NET_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_CESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_CESSION TO QNMREAD;

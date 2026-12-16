@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_PORT: read-only projection of emea inland port for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_PORT AS
+  SELECT t.PORT_NO,
+         t.INLAND_REF,
+         t.STATUS_CODE,
+         t.CURRENCY_CODE,
+         t.EFFECTIVE_DATE,
+         t.EXPIRY_DATE,
+         t.APPROVED_FLAG,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_PORT t
+   WHERE t.PORT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_PORT TO QNMREAD;

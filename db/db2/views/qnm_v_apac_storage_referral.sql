@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_REFERRAL: read-only projection of apac storage referral for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.STORAGE_REF,
+         t.PERIL_CODE,
+         t.TAX_AMOUNT,
+         t.QUANTITY,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_REFERRAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_REFERRAL TO QNMREAD;

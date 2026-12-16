@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_TREATY: read-only projection of hull treaty for the portal and reporting
+CREATE VIEW QNM.V_HULL_TREATY AS
+  SELECT t.TREATY_NO,
+         t.HULL_REF,
+         t.SUM_INSURED,
+         t.SETTLEMENT_DATE,
+         t.PERIL_CODE,
+         t.PORT_OF_LOADING,
+         t.INSURED_NAME,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_TREATY TO QNMREAD;

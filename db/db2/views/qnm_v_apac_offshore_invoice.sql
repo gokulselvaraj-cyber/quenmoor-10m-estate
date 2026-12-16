@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_INVOICE: read-only projection of apac offshore invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.OFFSHORE_REF,
+         t.UPDATED_TS,
+         t.RATE_PCT,
+         t.CARGO_CLASS,
+         t.REMARKS,
+         t.CONTACT_EMAIL,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_INVOICE TO QNMREAD;

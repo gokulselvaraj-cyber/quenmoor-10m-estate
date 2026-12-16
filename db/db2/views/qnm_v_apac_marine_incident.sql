@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_INCIDENT: read-only projection of apac marine incident for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.MARINE_REF,
+         t.LINE_COUNT,
+         t.RATE_PCT,
+         t.EXPIRY_DATE,
+         t.CONTACT_EMAIL,
+         t.UPDATED_TS,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_INCIDENT TO QNMREAD;

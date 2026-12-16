@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_HOLD: read-only projection of emea project hold for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_HOLD AS
+  SELECT t.HOLD_NO,
+         t.PROJECT_REF,
+         t.CREATED_TS,
+         t.VESSEL_NAME,
+         t.SETTLEMENT_DATE,
+         t.EXPIRY_DATE,
+         t.EFFECTIVE_DATE,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_HOLD TO QNMREAD;

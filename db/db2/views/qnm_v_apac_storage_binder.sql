@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_BINDER: read-only projection of apac storage binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_BINDER AS
+  SELECT t.BINDER_NO,
+         t.STORAGE_REF,
+         t.EXPIRY_DATE,
+         t.STATUS_CODE,
+         t.UPDATED_TS,
+         t.RESERVE_AMOUNT,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_BINDER TO QNMREAD;

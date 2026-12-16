@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_INVOICE: read-only projection of emea fleet invoice for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.FLEET_REF,
+         t.SUM_INSURED,
+         t.DEDUCTIBLE_AMOUNT,
+         t.VOYAGE_REF,
+         t.LIEN_FLAG,
+         t.LINE_COUNT,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_INVOICE TO QNMREAD;

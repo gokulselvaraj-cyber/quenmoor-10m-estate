@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_VOYAGE: read-only projection of apac liability voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.LIABILITY_REF,
+         t.EFFECTIVE_DATE,
+         t.RATE_PCT,
+         t.TREATY_REF,
+         t.UPDATED_TS,
+         t.PRIORITY,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_VOYAGE TO QNMREAD;

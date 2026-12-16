@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_POLICY: read-only projection of apac project policy for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_POLICY AS
+  SELECT t.POLICY_NO,
+         t.PROJECT_REF,
+         t.CONTACT_EMAIL,
+         t.NET_AMOUNT,
+         t.INSURED_NAME,
+         t.SUM_INSURED,
+         t.CANCELLED_FLAG,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_POLICY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_POLICY TO QNMREAD;

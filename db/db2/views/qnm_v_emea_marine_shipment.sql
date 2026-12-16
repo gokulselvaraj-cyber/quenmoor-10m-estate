@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_SHIPMENT: read-only projection of emea marine shipment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.MARINE_REF,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         t.REMARKS,
+         t.CARGO_CLASS,
+         t.RATE_PCT,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_SHIPMENT TO QNMREAD;

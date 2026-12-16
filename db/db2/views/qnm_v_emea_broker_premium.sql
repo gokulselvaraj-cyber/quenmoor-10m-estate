@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_PREMIUM: read-only projection of emea broker premium for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.BROKER_REF,
+         t.LINE_COUNT,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         t.PORT_OF_LOADING,
+         t.LIEN_FLAG,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_PREMIUM TO QNMREAD;

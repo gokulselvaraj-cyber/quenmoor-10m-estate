@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_RATE: read-only projection of storage rate for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_RATE AS
+  SELECT t.RATE_NO,
+         t.STORAGE_REF,
+         t.QUANTITY,
+         t.STATUS_CODE,
+         t.APPROVED_FLAG,
+         t.PORT_OF_LOADING,
+         t.DEDUCTIBLE_AMOUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_RATE TO QNMREAD;

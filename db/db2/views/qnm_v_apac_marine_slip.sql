@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_SLIP: read-only projection of apac marine slip for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_SLIP AS
+  SELECT t.SLIP_NO,
+         t.MARINE_REF,
+         t.CANCELLED_FLAG,
+         t.SURVEYOR_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.NET_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_SLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_SLIP TO QNMREAD;

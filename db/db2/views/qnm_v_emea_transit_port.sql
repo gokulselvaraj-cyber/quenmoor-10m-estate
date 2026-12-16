@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_PORT: read-only projection of emea transit port for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_PORT AS
+  SELECT t.PORT_NO,
+         t.TRANSIT_REF,
+         t.CONTACT_EMAIL,
+         t.GROSS_WEIGHT_KG,
+         t.SUM_INSURED,
+         t.EXPIRY_DATE,
+         t.SURVEYOR_REF,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_PORT t
+   WHERE t.PORT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_PORT TO QNMREAD;

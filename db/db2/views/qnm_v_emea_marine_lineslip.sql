@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_LINESLIP: read-only projection of emea marine lineslip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.MARINE_REF,
+         t.BROKER_REF,
+         t.CREATED_BY,
+         t.COUNTRY_CODE,
+         t.CONTAINER_COUNT,
+         t.SETTLEMENT_DATE,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_LINESLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_LINESLIP TO QNMREAD;

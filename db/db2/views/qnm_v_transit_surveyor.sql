@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_SURVEYOR: read-only projection of transit surveyor for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.TRANSIT_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.RATE_PCT,
+         t.GROSS_AMOUNT,
+         t.APPROVED_FLAG,
+         t.PERIL_CODE,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_SURVEYOR TO QNMREAD;

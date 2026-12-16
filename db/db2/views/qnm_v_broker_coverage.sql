@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_COVERAGE: read-only projection of broker coverage for the portal and reporting
+CREATE VIEW QNM.V_BROKER_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.BROKER_REF,
+         t.CREATED_BY,
+         t.RATE_PCT,
+         t.EXPIRY_DATE,
+         t.CARGO_CLASS,
+         t.CANCELLED_FLAG,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_COVERAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_COVERAGE TO QNMREAD;

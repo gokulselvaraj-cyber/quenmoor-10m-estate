@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_ADJUSTER: read-only projection of apac fleet adjuster for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.FLEET_REF,
+         t.GROSS_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.CURRENCY_CODE,
+         t.VOYAGE_REF,
+         t.CONTACT_EMAIL,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_ADJUSTER TO QNMREAD;

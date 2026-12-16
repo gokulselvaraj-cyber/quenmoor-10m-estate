@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_RENEWAL: read-only projection of emea marine renewal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.MARINE_REF,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         t.SETTLEMENT_DATE,
+         t.LINE_COUNT,
+         t.RATE_PCT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_RENEWAL TO QNMREAD;

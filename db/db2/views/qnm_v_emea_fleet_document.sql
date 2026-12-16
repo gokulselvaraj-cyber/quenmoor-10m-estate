@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_DOCUMENT: read-only projection of emea fleet document for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.FLEET_REF,
+         t.VOYAGE_REF,
+         t.CARGO_CLASS,
+         t.EXPIRY_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.UPDATED_TS,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_DOCUMENT TO QNMREAD;

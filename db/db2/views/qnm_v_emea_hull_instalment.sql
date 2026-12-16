@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_INSTALMENT: read-only projection of emea hull instalment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.HULL_REF,
+         t.INSURED_NAME,
+         t.VOYAGE_REF,
+         t.CANCELLED_FLAG,
+         t.CURRENCY_CODE,
+         t.UPDATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_INSTALMENT TO QNMREAD;

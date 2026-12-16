@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_SALVAGE: read-only projection of apac inland salvage for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.INLAND_REF,
+         t.PORT_OF_LOADING,
+         t.STATUS_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.REMARKS,
+         t.QUANTITY,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_SALVAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_SALVAGE TO QNMREAD;

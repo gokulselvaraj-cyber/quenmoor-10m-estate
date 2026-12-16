@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_QUOTE: read-only projection of offshore quote for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.OFFSHORE_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.VESSEL_NAME,
+         t.INSURED_NAME,
+         t.APPROVED_FLAG,
+         t.SUM_INSURED,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_QUOTE TO QNMREAD;

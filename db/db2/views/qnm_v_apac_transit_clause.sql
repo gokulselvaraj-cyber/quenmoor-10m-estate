@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_CLAUSE: read-only projection of apac transit clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.TRANSIT_REF,
+         t.LINE_COUNT,
+         t.CURRENCY_CODE,
+         t.GROSS_AMOUNT,
+         t.VOYAGE_REF,
+         t.INSURED_NAME,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_CLAUSE TO QNMREAD;

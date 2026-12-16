@@ -1,0 +1,141 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- project-excess-list: project excess for the nightly close --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Project Excess" />
+</jsp:include>
+<div class="qnm-page qnm-project-excess">
+  <h1>Project Excess</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Excess no</th>
+      <th>Project ref</th>
+      <th>Rate pct</th>
+      <th>Approved flag</th>
+      <th>Container count</th>
+      <th>Reserve amount</th>
+      <th>Sum insured</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${projectExcessList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.excessNo}" /></td>
+          <td><c:out value="${row.projectRef}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.ratePct}" type="currency" currencySymbol="" /></td>
+          <td><c:out value="${row.approvedFlag}" /></td>
+          <td><c:out value="${row.containerCount}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.reserveAmount}" type="currency" currencySymbol="" /></td>
+          <td class="num"><fmt:formatNumber value="${row.sumInsured}" type="currency" currencySymbol="" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <c:choose>
+    <c:when test="${projectExcess.statusCode == 'R'}">
+      <span class="badge badge-ok">New</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${projectExcess.statusCode}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${projectExcess.contactEmail gt 0}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="project-excess.contact-email.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="lienFlag">Lien flag</label>
+    <input type="text" id="lienFlag" name="lienFlag" value="${fn:escapeXml(projectExcess.lienFlag)}" />
+    <span class="hint"><fmt:message key="hint.lien-flag" /></span>
+  </div>
+  <div class="qnm-field">
+    <label for="insuredName">Insured name</label>
+    <input type="text" id="insuredName" name="insuredName" value="${fn:escapeXml(projectExcess.insuredName)}" />
+    <span class="hint"><fmt:message key="hint.insured-name" /></span>
+  </div>
+  <c:if test="${projectExcess.excessNo gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="project-excess.excess-no.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${projectExcess.projectRef == 'N'}">
+      <span class="badge badge-ok">New</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${projectExcess.projectRef}</span>
+    </c:otherwise>
+  </c:choose>
+  <div class="qnm-field">
+    <label for="containerCount">Container count</label>
+    <input type="text" id="containerCount" name="containerCount" value="${fn:escapeXml(projectExcess.containerCount)}" />
+    <span class="hint"><fmt:message key="hint.container-count" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${projectExcess.createdTs == 'N'}">
+      <span class="badge badge-ok">Active</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${projectExcess.createdTs}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${projectExcess.containerCount gt 100}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="project-excess.container-count.notice" />
+    </div>
+  </c:if>
+  <c:if test="${projectExcess.approvedFlag gt 5000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="project-excess.approved-flag.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="excessNo">Excess no</label>
+    <input type="text" id="excessNo" name="excessNo" value="${fn:escapeXml(projectExcess.excessNo)}" />
+    <span class="hint"><fmt:message key="hint.excess-no" /></span>
+  </div>
+  <c:if test="${projectExcess.sumInsured gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="project-excess.sum-insured.notice" />
+    </div>
+  </c:if>
+  <c:if test="${projectExcess.approvedFlag gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="project-excess.approved-flag.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${projectExcess.statusCode == 'C'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${projectExcess.statusCode}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${projectExcess.approvedFlag gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="project-excess.approved-flag.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="insuredName">Insured name</label>
+    <input type="text" id="insuredName" name="insuredName" value="${fn:escapeXml(projectExcess.insuredName)}" />
+    <span class="hint"><fmt:message key="hint.insured-name" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${projectExcess.containerCount == 'C'}">
+      <span class="badge badge-ok">Active</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${projectExcess.containerCount}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${projectExcess.insuredName gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="project-excess.insured-name.notice" />
+    </div>
+  </c:if>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_SALVAGE: read-only projection of emea liability salvage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.LIABILITY_REF,
+         t.LINE_COUNT,
+         t.PERIL_CODE,
+         t.RESERVE_AMOUNT,
+         t.QUANTITY,
+         t.SURVEYOR_REF,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_SALVAGE TO QNMREAD;

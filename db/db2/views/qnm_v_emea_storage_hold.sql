@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_HOLD: read-only projection of emea storage hold for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.STORAGE_REF,
+         t.PERIL_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.RATE_PCT,
+         t.CANCELLED_FLAG,
+         t.LINE_COUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_HOLD t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_HOLD TO QNMREAD;

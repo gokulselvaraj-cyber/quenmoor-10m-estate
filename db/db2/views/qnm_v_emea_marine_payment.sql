@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_PAYMENT: read-only projection of emea marine payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.MARINE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.RESERVE_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.SUM_INSURED,
+         t.PORT_OF_LOADING,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_PAYMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_PAYMENT TO QNMREAD;

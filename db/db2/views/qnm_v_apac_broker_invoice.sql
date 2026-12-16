@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_INVOICE: read-only projection of apac broker invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.RESERVE_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CREATED_TS,
+         t.SUM_INSURED,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_INVOICE TO QNMREAD;

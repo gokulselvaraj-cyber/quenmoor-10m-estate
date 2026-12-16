@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_SLIP: read-only projection of liability slip for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_SLIP AS
+  SELECT t.SLIP_NO,
+         t.LIABILITY_REF,
+         t.RESERVE_AMOUNT,
+         t.EXPIRY_DATE,
+         t.RATE_PCT,
+         t.APPROVED_FLAG,
+         t.LIEN_FLAG,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_SLIP TO QNMREAD;

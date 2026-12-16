@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_SETTLEMENT: read-only projection of apac broker settlement for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_SETTLEMENT AS
+  SELECT t.SETTLEMENT_NO,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.EFFECTIVE_DATE,
+         t.REMARKS,
+         t.STATUS_CODE,
+         t.APPROVED_FLAG,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_SETTLEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_SETTLEMENT TO QNMREAD;

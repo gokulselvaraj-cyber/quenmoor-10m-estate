@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_CLAUSE: read-only projection of emea offshore clause for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.OFFSHORE_REF,
+         t.SURVEYOR_REF,
+         t.REMARKS,
+         t.STATUS_CODE,
+         t.RESERVE_AMOUNT,
+         t.EXPIRY_DATE,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_CLAUSE TO QNMREAD;

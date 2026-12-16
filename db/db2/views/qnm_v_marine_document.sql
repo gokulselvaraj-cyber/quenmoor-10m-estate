@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_DOCUMENT: read-only projection of marine document for the portal and reporting
+CREATE VIEW QNM.V_MARINE_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.MARINE_REF,
+         t.CONTACT_EMAIL,
+         t.GROSS_WEIGHT_KG,
+         t.CARGO_CLASS,
+         t.GROSS_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_DOCUMENT TO QNMREAD;

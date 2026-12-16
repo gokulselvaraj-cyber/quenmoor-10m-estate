@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_EXCESS: read-only projection of liability excess for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.LIABILITY_REF,
+         t.VOYAGE_REF,
+         t.SURVEYOR_REF,
+         t.STATUS_CODE,
+         t.QUANTITY,
+         t.CREATED_TS,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_EXCESS TO QNMREAD;

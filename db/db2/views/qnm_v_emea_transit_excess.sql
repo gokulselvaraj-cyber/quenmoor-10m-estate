@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_EXCESS: read-only projection of emea transit excess for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.TRANSIT_REF,
+         t.NET_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.TAX_AMOUNT,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_EXCESS TO QNMREAD;

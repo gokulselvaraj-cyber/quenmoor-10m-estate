@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_RENEWAL: read-only projection of offshore renewal for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.OFFSHORE_REF,
+         t.PRIORITY,
+         t.CREATED_BY,
+         t.SUM_INSURED,
+         t.TAX_AMOUNT,
+         t.EXPIRY_DATE,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_RENEWAL TO QNMREAD;

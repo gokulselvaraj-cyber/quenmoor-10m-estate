@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_WARRANTY: read-only projection of cargo warranty for the portal and reporting
+CREATE VIEW QNM.V_CARGO_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.CARGO_REF,
+         t.GROSS_AMOUNT,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         t.CREATED_TS,
+         t.CONTACT_EMAIL,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_WARRANTY TO QNMREAD;

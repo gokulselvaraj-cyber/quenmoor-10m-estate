@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_BORDEREAU: read-only projection of cargo bordereau for the portal and reporting
+CREATE VIEW QNM.V_CARGO_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.CARGO_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         t.CANCELLED_FLAG,
+         t.UPDATED_TS,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_CARGO_BORDEREAU TO QNMREAD;

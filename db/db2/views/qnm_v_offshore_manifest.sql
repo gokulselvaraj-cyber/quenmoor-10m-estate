@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_MANIFEST: read-only projection of offshore manifest for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.OFFSHORE_REF,
+         t.SURVEYOR_REF,
+         t.LIEN_FLAG,
+         t.GROSS_AMOUNT,
+         t.STATUS_CODE,
+         t.NET_AMOUNT,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_MANIFEST TO QNMREAD;

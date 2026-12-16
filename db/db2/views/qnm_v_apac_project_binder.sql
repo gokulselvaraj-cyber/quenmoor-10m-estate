@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_BINDER: read-only projection of apac project binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_BINDER AS
+  SELECT t.BINDER_NO,
+         t.PROJECT_REF,
+         t.COUNTRY_CODE,
+         t.RESERVE_AMOUNT,
+         t.CARGO_CLASS,
+         t.EXPIRY_DATE,
+         t.CONTAINER_COUNT,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_BINDER TO QNMREAD;

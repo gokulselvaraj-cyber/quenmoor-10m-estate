@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_ADJUSTER: read-only projection of emea storage adjuster for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.STORAGE_REF,
+         t.SETTLEMENT_DATE,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         t.LINE_COUNT,
+         t.QUANTITY,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_ADJUSTER TO QNMREAD;

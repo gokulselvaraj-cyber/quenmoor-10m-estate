@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_COVERAGE: read-only projection of emea marine coverage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.MARINE_REF,
+         t.UPDATED_TS,
+         t.SUM_INSURED,
+         t.PRIORITY,
+         t.CANCELLED_FLAG,
+         t.RATE_PCT,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_COVERAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_COVERAGE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_PREMIUM: read-only projection of apac fleet premium for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.FLEET_REF,
+         t.CANCELLED_FLAG,
+         t.TREATY_REF,
+         t.CURRENCY_CODE,
+         t.SURVEYOR_REF,
+         t.VESSEL_NAME,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_PREMIUM t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_PREMIUM TO QNMREAD;

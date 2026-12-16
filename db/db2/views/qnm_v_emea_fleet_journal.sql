@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_JOURNAL: read-only projection of emea fleet journal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.FLEET_REF,
+         t.EXPIRY_DATE,
+         t.STATUS_CODE,
+         t.CARGO_CLASS,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_JOURNAL TO QNMREAD;

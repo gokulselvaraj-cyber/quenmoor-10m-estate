@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_RESERVE: read-only projection of apac marine reserve for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.MARINE_REF,
+         t.CONTACT_EMAIL,
+         t.PERIL_CODE,
+         t.COUNTRY_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.STATUS_CODE,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_RESERVE TO QNMREAD;

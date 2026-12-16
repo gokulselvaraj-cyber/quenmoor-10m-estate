@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_RESERVE: read-only projection of apac inland reserve for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.INLAND_REF,
+         t.EFFECTIVE_DATE,
+         t.CURRENCY_CODE,
+         t.REMARKS,
+         t.VOYAGE_REF,
+         t.LINE_COUNT,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_RESERVE TO QNMREAD;

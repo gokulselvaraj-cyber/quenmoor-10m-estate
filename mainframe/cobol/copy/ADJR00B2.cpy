@@ -1,0 +1,17 @@
+      * ==================================================================
+      * COPYBOOK : ADJR00B2 - REINSURANCE ADJUSTER RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  ADJR00B2.
+           05  ADJR-REC-TYPE        PIC X(2).
+           05  ADJR-ADJUSTER-NO           PIC X(12).
+           05  ADJR-REINSURANCE-REF       PIC X(16).
+           05  ADJR-CREATED-BY            PIC X(12).
+           05  ADJR-BROKER-REF            PIC X(14).
+           05  ADJR-LINE-COUNT            PIC S9(9) COMP.
+           05  ADJR-TAX-AMOUNT            PIC S9(11)V99 COMP-3.
+           05  ADJR-RATE-PCT              PIC S9(11)V99 COMP-3.
+           05  ADJR-UPDATED-TS            PIC X(26).
+           05  ADJR-CREATED-TS            PIC X(26).
+           05  ADJR-GROSS-WEIGHT-KG       PIC S9(11)V99 COMP-3.
+           05  ADJR-FILLER          PIC X(30).

@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_LEDGER: read-only projection of transit ledger for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.TRANSIT_REF,
+         t.BROKER_REF,
+         t.REMARKS,
+         t.PORT_OF_DISCHARGE,
+         t.SUM_INSURED,
+         t.CREATED_BY,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_LEDGER TO QNMREAD;

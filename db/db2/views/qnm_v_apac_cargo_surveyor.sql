@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_SURVEYOR: read-only projection of apac cargo surveyor for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.CARGO_REF,
+         t.UPDATED_TS,
+         t.GROSS_WEIGHT_KG,
+         t.NET_AMOUNT,
+         t.LINE_COUNT,
+         t.REMARKS,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_SURVEYOR TO QNMREAD;

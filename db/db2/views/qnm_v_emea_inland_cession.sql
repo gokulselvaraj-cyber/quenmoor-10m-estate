@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_CESSION: read-only projection of emea inland cession for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_CESSION AS
+  SELECT t.CESSION_NO,
+         t.INLAND_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_BY,
+         t.REMARKS,
+         t.TAX_AMOUNT,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_CESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_CESSION TO QNMREAD;

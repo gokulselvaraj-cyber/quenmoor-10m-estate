@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_HOLD: read-only projection of apac offshore hold for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.OFFSHORE_REF,
+         t.INSURED_NAME,
+         t.NET_AMOUNT,
+         t.STATUS_CODE,
+         t.COUNTRY_CODE,
+         t.UPDATED_TS,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_HOLD TO QNMREAD;

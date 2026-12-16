@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_TARIFF: read-only projection of storage tariff for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.STORAGE_REF,
+         t.VOYAGE_REF,
+         t.REMARKS,
+         t.PORT_OF_DISCHARGE,
+         t.SURVEYOR_REF,
+         t.APPROVED_FLAG,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_TARIFF TO QNMREAD;

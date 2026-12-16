@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_BINDER: read-only projection of emea broker binder for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_BINDER AS
+  SELECT t.BINDER_NO,
+         t.BROKER_REF,
+         t.NET_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CREATED_TS,
+         t.SURVEYOR_REF,
+         t.SUM_INSURED,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_BINDER TO QNMREAD;

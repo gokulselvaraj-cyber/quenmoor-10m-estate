@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_CONDITION: read-only projection of apac inland condition for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.INLAND_REF,
+         t.VOYAGE_REF,
+         t.RATE_PCT,
+         t.LINE_COUNT,
+         t.EXPIRY_DATE,
+         t.RESERVE_AMOUNT,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_CONDITION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_CONDITION: read-only projection of project condition for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.PROJECT_REF,
+         t.STATUS_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_BY,
+         t.EXPIRY_DATE,
+         t.INSURED_NAME,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_CONDITION TO QNMREAD;

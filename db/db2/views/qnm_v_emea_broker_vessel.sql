@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_VESSEL: read-only projection of emea broker vessel for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.BROKER_REF,
+         t.CREATED_TS,
+         t.INSURED_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.TREATY_REF,
+         t.CANCELLED_FLAG,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_VESSEL TO QNMREAD;

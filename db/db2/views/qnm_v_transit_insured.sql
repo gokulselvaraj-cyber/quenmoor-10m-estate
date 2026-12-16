@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_INSURED: read-only projection of transit insured for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_INSURED AS
+  SELECT t.INSURED_NO,
+         t.TRANSIT_REF,
+         t.REMARKS,
+         t.EFFECTIVE_DATE,
+         t.SETTLEMENT_DATE,
+         t.CREATED_BY,
+         t.SURVEYOR_REF,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_INSURED TO QNMREAD;

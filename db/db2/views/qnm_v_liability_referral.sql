@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_REFERRAL: read-only projection of liability referral for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.LIABILITY_REF,
+         t.PERIL_CODE,
+         t.LIEN_FLAG,
+         t.PORT_OF_DISCHARGE,
+         t.SURVEYOR_REF,
+         t.LINE_COUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_REFERRAL TO QNMREAD;

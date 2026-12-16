@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_SLIP: read-only projection of apac liability slip for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_SLIP AS
+  SELECT t.SLIP_NO,
+         t.LIABILITY_REF,
+         t.VOYAGE_REF,
+         t.COUNTRY_CODE,
+         t.NET_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.CANCELLED_FLAG,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_SLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_SLIP TO QNMREAD;

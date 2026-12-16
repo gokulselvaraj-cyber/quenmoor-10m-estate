@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_RECOVERY: read-only projection of emea marine recovery for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.MARINE_REF,
+         t.SUM_INSURED,
+         t.NET_AMOUNT,
+         t.INSURED_NAME,
+         t.GROSS_WEIGHT_KG,
+         t.SURVEYOR_REF,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_RECOVERY TO QNMREAD;

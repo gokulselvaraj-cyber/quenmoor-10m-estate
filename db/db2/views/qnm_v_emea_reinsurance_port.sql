@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_REINSURANCE_PORT: read-only projection of emea reinsurance port for the portal and reporting
+CREATE VIEW QNM.V_EMEA_REINSURANCE_PORT AS
+  SELECT t.PORT_NO,
+         t.REINSURANCE_REF,
+         t.GROSS_AMOUNT,
+         t.BROKER_REF,
+         t.PORT_OF_LOADING,
+         t.PRIORITY,
+         t.QUANTITY,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_REINSURANCE_PORT t
+   WHERE t.PORT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_REINSURANCE_PORT TO QNMREAD;

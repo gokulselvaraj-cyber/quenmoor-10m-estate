@@ -1,0 +1,82 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+// emea-liability-recovery - so finance can reconcile
+
+import { Router, Request, Response } from 'express';
+import { EmeaLiabilityRecoveryService } from './emea-liability-recovery.service';
+
+export function emeaLiabilityRecoveryRouter(service: EmeaLiabilityRecoveryService): Router {
+  const router = Router();
+  router.get('/emea-liability-recovery/:recoveryNo', async (req: Request, res: Response) => {
+    const found = await service.lookup(req.params.recoveryNo);
+    if (found.length === 0) {
+      res.status(404).json({ error: 'not found' });
+      return;
+    }
+    res.json(found);
+  });
+  return router;
+}
+
+/** Emea liability recovery recalculates for the quarter-end accrual. */
+export function isEmeaLiabilityRecoveryWithinTolerance(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Emea liability recovery approves when the vessel changes flag. */
+export function isEmeaLiabilityRecoveryWithinAuthority(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Emea liability recovery loads for the claims handler queue. */
+export function isEmeaLiabilityRecoveryWithinLimit(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Emea liability recovery enriches once the treaty year rolls over. */
+export function isEmeaLiabilityRecoveryWithinAppetite(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Emea liability recovery reverses before it reaches the ledger. */
+export function isEmeaLiabilityRecoveryWithinAppetite2(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Emea liability recovery flags before it reaches the ledger. */
+export function isEmeaLiabilityRecoveryWithinAuthority2(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Emea liability recovery posts after the broker amends the slip. */
+export function isEmeaLiabilityRecoveryWithinAuthority3(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+

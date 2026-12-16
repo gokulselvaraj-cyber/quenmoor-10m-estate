@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_CLAUSE: read-only projection of emea broker clause for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         t.GROSS_WEIGHT_KG,
+         t.UPDATED_TS,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_CLAUSE TO QNMREAD;

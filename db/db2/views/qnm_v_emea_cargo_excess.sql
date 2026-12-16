@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_EXCESS: read-only projection of emea cargo excess for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.CARGO_REF,
+         t.PERIL_CODE,
+         t.LIEN_FLAG,
+         t.QUANTITY,
+         t.PORT_OF_LOADING,
+         t.TAX_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_EXCESS TO QNMREAD;

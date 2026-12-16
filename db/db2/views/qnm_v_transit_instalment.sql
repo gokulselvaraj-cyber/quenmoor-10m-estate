@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_INSTALMENT: read-only projection of transit instalment for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.TRANSIT_REF,
+         t.QUANTITY,
+         t.TAX_AMOUNT,
+         t.REMARKS,
+         t.CONTAINER_COUNT,
+         t.LINE_COUNT,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_INSTALMENT TO QNMREAD;

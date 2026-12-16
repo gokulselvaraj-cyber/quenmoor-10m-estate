@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_CURRENCY: read-only projection of emea marine currency for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.MARINE_REF,
+         t.COUNTRY_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.UPDATED_TS,
+         t.CREATED_TS,
+         t.RATE_PCT,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_CURRENCY TO QNMREAD;

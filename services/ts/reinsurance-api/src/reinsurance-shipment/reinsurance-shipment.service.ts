@@ -1,0 +1,86 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+// reinsurance-shipment - once the treaty year rolls over
+
+import { ReinsuranceShipment } from './reinsurance-shipment.model';
+import { ReinsuranceShipmentRepository } from './reinsurance-shipment.repository';
+
+export class ReinsuranceShipmentService {
+  constructor(private readonly repo: ReinsuranceShipmentRepository) {}
+
+  async lookup(shipmentNo: string): Promise<ReinsuranceShipment[]> {
+    return this.repo.findByShipmentNo(shipmentNo);
+  }
+}
+
+/** Reinsurance shipment posts for the claims handler queue. */
+export function isReinsuranceShipmentWithinLimit(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Reinsurance shipment validates for the quarter-end accrual. */
+export function isReinsuranceShipmentWithinAuthority(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Reinsurance shipment recalculates once the treaty year rolls over. */
+export function isReinsuranceShipmentWithinAppetite(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Reinsurance shipment reports on so finance can reconcile. */
+export function isReinsuranceShipmentWithinAuthority2(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Reinsurance shipment reconciles for the claims handler queue. */
+export function isReinsuranceShipmentWithinTolerance(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Reinsurance shipment reconciles for the claims handler queue. */
+export function isReinsuranceShipmentWithinAuthority3(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Reinsurance shipment reports on for sanction screening. */
+export function isReinsuranceShipmentWithinLimit2(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Reinsurance shipment reconciles when the surveyor report arrives. */
+export function isReinsuranceShipmentWithinAppetite2(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+

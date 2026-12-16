@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_CLAUSE: read-only projection of apac marine clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.MARINE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.BROKER_REF,
+         t.LIEN_FLAG,
+         t.RESERVE_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_CLAUSE TO QNMREAD;

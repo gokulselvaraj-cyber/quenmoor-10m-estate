@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_VOYAGE: read-only projection of apac project voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.PROJECT_REF,
+         t.VESSEL_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.INSURED_NAME,
+         t.GROSS_WEIGHT_KG,
+         t.PRIORITY,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_VOYAGE TO QNMREAD;

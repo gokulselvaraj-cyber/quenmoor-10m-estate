@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_MANIFEST: read-only projection of emea project manifest for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.PROJECT_REF,
+         t.CANCELLED_FLAG,
+         t.TAX_AMOUNT,
+         t.RATE_PCT,
+         t.NET_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_MANIFEST t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_MANIFEST TO QNMREAD;

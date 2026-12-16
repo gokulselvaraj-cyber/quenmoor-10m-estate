@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_INSPECTION: read-only projection of project inspection for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.PROJECT_REF,
+         t.PORT_OF_LOADING,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_INSPECTION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_INSPECTION TO QNMREAD;

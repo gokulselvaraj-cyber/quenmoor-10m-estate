@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_EXPOSURE: read-only projection of apac cargo exposure for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.CARGO_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.REMARKS,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_EXPOSURE TO QNMREAD;

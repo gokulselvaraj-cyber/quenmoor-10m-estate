@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_LIMIT: read-only projection of liability limit for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.LIABILITY_REF,
+         t.CARGO_CLASS,
+         t.COUNTRY_CODE,
+         t.VOYAGE_REF,
+         t.CURRENCY_CODE,
+         t.SUM_INSURED,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_LIMIT TO QNMREAD;

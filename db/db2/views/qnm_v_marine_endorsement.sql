@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_ENDORSEMENT: read-only projection of marine endorsement for the portal and reporting
+CREATE VIEW QNM.V_MARINE_ENDORSEMENT AS
+  SELECT t.ENDORSEMENT_NO,
+         t.MARINE_REF,
+         t.LIEN_FLAG,
+         t.RATE_PCT,
+         t.TREATY_REF,
+         t.EXPIRY_DATE,
+         t.TAX_AMOUNT,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_ENDORSEMENT t
+   WHERE t.ENDORSEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_ENDORSEMENT TO QNMREAD;

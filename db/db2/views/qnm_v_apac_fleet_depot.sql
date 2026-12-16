@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_DEPOT: read-only projection of apac fleet depot for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.FLEET_REF,
+         t.PERIL_CODE,
+         t.SETTLEMENT_DATE,
+         t.VOYAGE_REF,
+         t.STATUS_CODE,
+         t.UPDATED_TS,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_DEPOT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_COMMISSION: read-only projection of emea hull commission for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.HULL_REF,
+         t.SETTLEMENT_DATE,
+         t.CANCELLED_FLAG,
+         t.CONTAINER_COUNT,
+         t.INSURED_NAME,
+         t.TREATY_REF,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_COMMISSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_COMMISSION TO QNMREAD;

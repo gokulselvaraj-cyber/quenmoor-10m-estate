@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_PAYMENT: read-only projection of marine payment for the portal and reporting
+CREATE VIEW QNM.V_MARINE_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.MARINE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.GROSS_WEIGHT_KG,
+         t.EXPIRY_DATE,
+         t.STATUS_CODE,
+         t.LINE_COUNT,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_PAYMENT TO QNMREAD;

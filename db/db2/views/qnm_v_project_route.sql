@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_ROUTE: read-only projection of project route for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.PROJECT_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.GROSS_AMOUNT,
+         t.REMARKS,
+         t.PORT_OF_LOADING,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_ROUTE TO QNMREAD;

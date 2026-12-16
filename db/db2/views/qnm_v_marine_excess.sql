@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_EXCESS: read-only projection of marine excess for the portal and reporting
+CREATE VIEW QNM.V_MARINE_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.MARINE_REF,
+         t.LINE_COUNT,
+         t.SETTLEMENT_DATE,
+         t.PORT_OF_DISCHARGE,
+         t.VESSEL_NAME,
+         t.EXPIRY_DATE,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_EXCESS t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_MARINE_EXCESS TO QNMREAD;

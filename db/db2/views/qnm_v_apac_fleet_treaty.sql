@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_TREATY: read-only projection of apac fleet treaty for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_TREATY AS
+  SELECT t.TREATY_NO,
+         t.FLEET_REF,
+         t.SURVEYOR_REF,
+         t.VESSEL_NAME,
+         t.CARGO_CLASS,
+         t.BROKER_REF,
+         t.RESERVE_AMOUNT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_TREATY TO QNMREAD;

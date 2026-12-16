@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_MANIFEST: read-only projection of inland manifest for the portal and reporting
+CREATE VIEW QNM.V_INLAND_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.INLAND_REF,
+         t.STATUS_CODE,
+         t.PORT_OF_LOADING,
+         t.NET_AMOUNT,
+         t.CURRENCY_CODE,
+         t.CONTAINER_COUNT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_MANIFEST TO QNMREAD;

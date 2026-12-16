@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_INSURED: read-only projection of apac cargo insured for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_INSURED AS
+  SELECT t.INSURED_NO,
+         t.CARGO_REF,
+         t.INSURED_NAME,
+         t.VOYAGE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.SURVEYOR_REF,
+         t.NET_AMOUNT,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_INSURED t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_INSURED TO QNMREAD;

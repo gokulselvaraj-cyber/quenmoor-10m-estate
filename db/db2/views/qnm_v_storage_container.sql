@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_CONTAINER: read-only projection of storage container for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.STORAGE_REF,
+         t.EXPIRY_DATE,
+         t.CREATED_BY,
+         t.APPROVED_FLAG,
+         t.VESSEL_NAME,
+         t.PERIL_CODE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_CONTAINER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_STATEMENT: read-only projection of marine statement for the portal and reporting
+CREATE VIEW QNM.V_MARINE_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.MARINE_REF,
+         t.RESERVE_AMOUNT,
+         t.VESSEL_NAME,
+         t.SURVEYOR_REF,
+         t.CREATED_TS,
+         t.CONTAINER_COUNT,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_STATEMENT t
+   WHERE t.STATEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_STATEMENT TO QNMREAD;

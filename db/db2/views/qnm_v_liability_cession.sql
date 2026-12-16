@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_CESSION: read-only projection of liability cession for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_CESSION AS
+  SELECT t.CESSION_NO,
+         t.LIABILITY_REF,
+         t.PRIORITY,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.SUM_INSURED,
+         t.CURRENCY_CODE,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_CESSION TO QNMREAD;

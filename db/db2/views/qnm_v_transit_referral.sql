@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_REFERRAL: read-only projection of transit referral for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.TRANSIT_REF,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.LINE_COUNT,
+         t.SETTLEMENT_DATE,
+         t.CURRENCY_CODE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_REFERRAL TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_BINDER: read-only projection of apac hull binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_BINDER AS
+  SELECT t.BINDER_NO,
+         t.HULL_REF,
+         t.CREATED_BY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.RATE_PCT,
+         t.PORT_OF_DISCHARGE,
+         t.CONTACT_EMAIL,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_BINDER TO QNMREAD;

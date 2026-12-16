@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_COVERAGE: read-only projection of apac cargo coverage for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.CARGO_REF,
+         t.EXPIRY_DATE,
+         t.EFFECTIVE_DATE,
+         t.SURVEYOR_REF,
+         t.APPROVED_FLAG,
+         t.CREATED_BY,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_COVERAGE TO QNMREAD;

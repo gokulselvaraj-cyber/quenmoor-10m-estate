@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_INCIDENT: read-only projection of marine incident for the portal and reporting
+CREATE VIEW QNM.V_MARINE_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.MARINE_REF,
+         t.INSURED_NAME,
+         t.EFFECTIVE_DATE,
+         t.VOYAGE_REF,
+         t.LINE_COUNT,
+         t.STATUS_CODE,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_INCIDENT TO QNMREAD;

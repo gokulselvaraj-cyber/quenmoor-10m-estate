@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_RECOVERY: read-only projection of broker recovery for the portal and reporting
+CREATE VIEW QNM.V_BROKER_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.BROKER_REF,
+         t.RATE_PCT,
+         t.SURVEYOR_REF,
+         t.EFFECTIVE_DATE,
+         t.PORT_OF_LOADING,
+         t.CURRENCY_CODE,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_RECOVERY TO QNMREAD;

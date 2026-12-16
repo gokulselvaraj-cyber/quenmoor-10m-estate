@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_INSPECTION: read-only projection of hull inspection for the portal and reporting
+CREATE VIEW QNM.V_HULL_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.HULL_REF,
+         t.PRIORITY,
+         t.CREATED_TS,
+         t.APPROVED_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_INSPECTION t
+   WHERE t.INSPECTION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_INSPECTION TO QNMREAD;

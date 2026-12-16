@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_INSURED: read-only projection of broker insured for the portal and reporting
+CREATE VIEW QNM.V_BROKER_INSURED AS
+  SELECT t.INSURED_NO,
+         t.BROKER_REF,
+         t.APPROVED_FLAG,
+         t.VOYAGE_REF,
+         t.REMARKS,
+         t.CREATED_TS,
+         t.TAX_AMOUNT,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_INSURED TO QNMREAD;

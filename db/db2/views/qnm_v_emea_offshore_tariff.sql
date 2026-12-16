@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_TARIFF: read-only projection of emea offshore tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.OFFSHORE_REF,
+         t.SUM_INSURED,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         t.VESSEL_NAME,
+         t.LIEN_FLAG,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_TARIFF t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_TARIFF TO QNMREAD;

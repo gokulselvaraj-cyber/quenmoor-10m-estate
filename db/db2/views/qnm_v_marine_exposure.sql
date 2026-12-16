@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_EXPOSURE: read-only projection of marine exposure for the portal and reporting
+CREATE VIEW QNM.V_MARINE_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.MARINE_REF,
+         t.PORT_OF_LOADING,
+         t.TREATY_REF,
+         t.SURVEYOR_REF,
+         t.CURRENCY_CODE,
+         t.NET_AMOUNT,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_EXPOSURE TO QNMREAD;

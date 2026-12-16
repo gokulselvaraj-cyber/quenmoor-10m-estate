@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_RESERVE: read-only projection of offshore reserve for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.OFFSHORE_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.RATE_PCT,
+         t.CONTACT_EMAIL,
+         t.SURVEYOR_REF,
+         t.REMARKS,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_RESERVE TO QNMREAD;

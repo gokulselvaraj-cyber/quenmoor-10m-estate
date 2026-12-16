@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_REFERRAL: read-only projection of apac transit referral for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.TRANSIT_REF,
+         t.EXPIRY_DATE,
+         t.GROSS_AMOUNT,
+         t.TAX_AMOUNT,
+         t.CREATED_BY,
+         t.GROSS_WEIGHT_KG,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_REFERRAL TO QNMREAD;

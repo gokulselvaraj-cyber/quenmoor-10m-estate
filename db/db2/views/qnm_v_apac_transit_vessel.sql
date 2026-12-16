@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_VESSEL: read-only projection of apac transit vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.TRANSIT_REF,
+         t.BROKER_REF,
+         t.PRIORITY,
+         t.CARGO_CLASS,
+         t.CANCELLED_FLAG,
+         t.UPDATED_TS,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_VESSEL TO QNMREAD;

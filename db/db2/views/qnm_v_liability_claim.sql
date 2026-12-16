@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_CLAIM: read-only projection of liability claim for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.LIABILITY_REF,
+         t.TAX_AMOUNT,
+         t.CREATED_BY,
+         t.PORT_OF_LOADING,
+         t.CURRENCY_CODE,
+         t.INSURED_NAME,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_CLAIM t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_CLAIM TO QNMREAD;

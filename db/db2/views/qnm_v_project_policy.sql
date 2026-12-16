@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_POLICY: read-only projection of project policy for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_POLICY AS
+  SELECT t.POLICY_NO,
+         t.PROJECT_REF,
+         t.EFFECTIVE_DATE,
+         t.INSURED_NAME,
+         t.PORT_OF_LOADING,
+         t.QUANTITY,
+         t.RATE_PCT,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_POLICY TO QNMREAD;

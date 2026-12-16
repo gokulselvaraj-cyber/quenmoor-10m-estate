@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_ROUTE: read-only projection of emea liability route for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.LIABILITY_REF,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LINE_COUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_ROUTE TO QNMREAD;

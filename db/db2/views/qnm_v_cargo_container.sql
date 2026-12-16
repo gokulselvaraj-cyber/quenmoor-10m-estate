@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_CONTAINER: read-only projection of cargo container for the portal and reporting
+CREATE VIEW QNM.V_CARGO_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.CARGO_REF,
+         t.LINE_COUNT,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         t.TAX_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_CONTAINER TO QNMREAD;

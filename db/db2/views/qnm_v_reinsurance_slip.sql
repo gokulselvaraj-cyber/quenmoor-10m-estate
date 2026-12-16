@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_SLIP: read-only projection of reinsurance slip for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_SLIP AS
+  SELECT t.SLIP_NO,
+         t.REINSURANCE_REF,
+         t.GROSS_AMOUNT,
+         t.PERIL_CODE,
+         t.CARGO_CLASS,
+         t.CONTACT_EMAIL,
+         t.RESERVE_AMOUNT,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_SLIP TO QNMREAD;

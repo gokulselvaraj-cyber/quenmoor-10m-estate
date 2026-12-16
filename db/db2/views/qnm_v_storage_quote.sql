@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_QUOTE: read-only projection of storage quote for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.STORAGE_REF,
+         t.CREATED_TS,
+         t.SURVEYOR_REF,
+         t.APPROVED_FLAG,
+         t.BROKER_REF,
+         t.CREATED_BY,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_QUOTE TO QNMREAD;

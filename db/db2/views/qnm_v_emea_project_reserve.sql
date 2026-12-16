@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_RESERVE: read-only projection of emea project reserve for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.PROJECT_REF,
+         t.CONTACT_EMAIL,
+         t.TREATY_REF,
+         t.RATE_PCT,
+         t.INSURED_NAME,
+         t.REMARKS,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_RESERVE TO QNMREAD;

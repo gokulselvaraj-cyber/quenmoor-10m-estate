@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_ALLOCATION: read-only projection of emea cargo allocation for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.CARGO_REF,
+         t.STATUS_CODE,
+         t.RATE_PCT,
+         t.GROSS_AMOUNT,
+         t.BROKER_REF,
+         t.SURVEYOR_REF,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_ALLOCATION t
+   WHERE t.ALLOCATION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_ALLOCATION TO QNMREAD;

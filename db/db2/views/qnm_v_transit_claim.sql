@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_CLAIM: read-only projection of transit claim for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.TRANSIT_REF,
+         t.GROSS_WEIGHT_KG,
+         t.NET_AMOUNT,
+         t.BROKER_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_CLAIM TO QNMREAD;

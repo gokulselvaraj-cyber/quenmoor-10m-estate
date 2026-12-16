@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_INCIDENT: read-only projection of broker incident for the portal and reporting
+CREATE VIEW QNM.V_BROKER_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.BROKER_REF,
+         t.CREATED_TS,
+         t.EXPIRY_DATE,
+         t.EFFECTIVE_DATE,
+         t.CURRENCY_CODE,
+         t.STATUS_CODE,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_INCIDENT TO QNMREAD;

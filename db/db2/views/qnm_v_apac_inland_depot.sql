@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_DEPOT: read-only projection of apac inland depot for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.INLAND_REF,
+         t.PORT_OF_LOADING,
+         t.GROSS_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.CARGO_CLASS,
+         t.VOYAGE_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_DEPOT TO QNMREAD;

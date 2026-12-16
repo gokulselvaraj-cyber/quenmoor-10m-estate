@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_PAYMENT: read-only projection of hull payment for the portal and reporting
+CREATE VIEW QNM.V_HULL_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.HULL_REF,
+         t.PORT_OF_DISCHARGE,
+         t.LINE_COUNT,
+         t.LIEN_FLAG,
+         t.VESSEL_NAME,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_PAYMENT TO QNMREAD;

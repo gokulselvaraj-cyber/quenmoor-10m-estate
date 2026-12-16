@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_INSPECTION: read-only projection of transit inspection for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.TRANSIT_REF,
+         t.BROKER_REF,
+         t.CREATED_TS,
+         t.LINE_COUNT,
+         t.CONTACT_EMAIL,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_INSPECTION t
+   WHERE t.INSPECTION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_INSPECTION TO QNMREAD;

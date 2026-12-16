@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_DEPOT: read-only projection of emea storage depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.STORAGE_REF,
+         t.SURVEYOR_REF,
+         t.CARGO_CLASS,
+         t.CURRENCY_CODE,
+         t.PERIL_CODE,
+         t.CONTAINER_COUNT,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_DEPOT TO QNMREAD;

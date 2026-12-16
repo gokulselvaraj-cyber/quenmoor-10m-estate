@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_PAYMENT: read-only projection of emea storage payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.STORAGE_REF,
+         t.PERIL_CODE,
+         t.VOYAGE_REF,
+         t.INSURED_NAME,
+         t.PRIORITY,
+         t.PORT_OF_LOADING,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_PAYMENT TO QNMREAD;

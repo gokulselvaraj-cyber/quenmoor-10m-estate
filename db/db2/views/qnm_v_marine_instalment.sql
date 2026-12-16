@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_INSTALMENT: read-only projection of marine instalment for the portal and reporting
+CREATE VIEW QNM.V_MARINE_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.MARINE_REF,
+         t.CANCELLED_FLAG,
+         t.SURVEYOR_REF,
+         t.EXPIRY_DATE,
+         t.BROKER_REF,
+         t.CREATED_TS,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_MARINE_INSTALMENT TO QNMREAD;

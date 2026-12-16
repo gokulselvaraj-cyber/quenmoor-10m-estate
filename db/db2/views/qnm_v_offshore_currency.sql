@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_CURRENCY: read-only projection of offshore currency for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.OFFSHORE_REF,
+         t.COUNTRY_CODE,
+         t.LINE_COUNT,
+         t.BROKER_REF,
+         t.VOYAGE_REF,
+         t.TREATY_REF,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_CURRENCY TO QNMREAD;

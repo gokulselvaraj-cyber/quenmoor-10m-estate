@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_BINDER: read-only projection of apac fleet binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_BINDER AS
+  SELECT t.BINDER_NO,
+         t.FLEET_REF,
+         t.VOYAGE_REF,
+         t.PORT_OF_LOADING,
+         t.CURRENCY_CODE,
+         t.CANCELLED_FLAG,
+         t.TREATY_REF,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_BINDER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_BINDER TO QNMREAD;

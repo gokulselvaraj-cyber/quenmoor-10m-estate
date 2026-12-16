@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_SALVAGE: read-only projection of emea storage salvage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.STORAGE_REF,
+         t.UPDATED_TS,
+         t.TREATY_REF,
+         t.RESERVE_AMOUNT,
+         t.SUM_INSURED,
+         t.TAX_AMOUNT,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_SALVAGE TO QNMREAD;

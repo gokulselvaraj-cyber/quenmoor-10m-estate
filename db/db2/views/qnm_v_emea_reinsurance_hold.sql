@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_REINSURANCE_HOLD: read-only projection of emea reinsurance hold for the portal and reporting
+CREATE VIEW QNM.V_EMEA_REINSURANCE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.REINSURANCE_REF,
+         t.LIEN_FLAG,
+         t.SETTLEMENT_DATE,
+         t.TREATY_REF,
+         t.CANCELLED_FLAG,
+         t.LINE_COUNT,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_REINSURANCE_HOLD t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_REINSURANCE_HOLD TO QNMREAD;

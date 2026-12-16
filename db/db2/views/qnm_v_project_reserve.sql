@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_RESERVE: read-only projection of project reserve for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.PROJECT_REF,
+         t.CONTAINER_COUNT,
+         t.CREATED_TS,
+         t.GROSS_AMOUNT,
+         t.QUANTITY,
+         t.BROKER_REF,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_RESERVE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_RESERVE TO QNMREAD;

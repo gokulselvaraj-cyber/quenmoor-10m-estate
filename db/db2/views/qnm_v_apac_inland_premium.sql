@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_PREMIUM: read-only projection of apac inland premium for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.INLAND_REF,
+         t.RESERVE_AMOUNT,
+         t.CREATED_TS,
+         t.COUNTRY_CODE,
+         t.CREATED_BY,
+         t.TREATY_REF,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_PREMIUM TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_CARRIER: read-only projection of emea fleet carrier for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.FLEET_REF,
+         t.PORT_OF_LOADING,
+         t.SURVEYOR_REF,
+         t.APPROVED_FLAG,
+         t.TAX_AMOUNT,
+         t.EXPIRY_DATE,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_CARRIER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_REINSURANCE_POLICY: read-only projection of apac reinsurance policy for the portal and reporting
+CREATE VIEW QNM.V_APAC_REINSURANCE_POLICY AS
+  SELECT t.POLICY_NO,
+         t.REINSURANCE_REF,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.RATE_PCT,
+         t.PERIL_CODE,
+         t.TAX_AMOUNT,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_REINSURANCE_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_REINSURANCE_POLICY TO QNMREAD;

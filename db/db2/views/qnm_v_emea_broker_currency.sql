@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_CURRENCY: read-only projection of emea broker currency for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.BROKER_REF,
+         t.EFFECTIVE_DATE,
+         t.SETTLEMENT_DATE,
+         t.RATE_PCT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.UPDATED_TS,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_CURRENCY TO QNMREAD;

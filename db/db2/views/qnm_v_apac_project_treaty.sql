@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_TREATY: read-only projection of apac project treaty for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_TREATY AS
+  SELECT t.TREATY_NO,
+         t.PROJECT_REF,
+         t.CURRENCY_CODE,
+         t.PERIL_CODE,
+         t.TAX_AMOUNT,
+         t.BROKER_REF,
+         t.COUNTRY_CODE,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_TREATY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_TREATY TO QNMREAD;

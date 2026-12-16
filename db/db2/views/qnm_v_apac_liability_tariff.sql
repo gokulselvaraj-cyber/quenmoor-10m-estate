@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_TARIFF: read-only projection of apac liability tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.LIABILITY_REF,
+         t.GROSS_WEIGHT_KG,
+         t.RATE_PCT,
+         t.GROSS_AMOUNT,
+         t.COUNTRY_CODE,
+         t.CONTAINER_COUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_TARIFF TO QNMREAD;

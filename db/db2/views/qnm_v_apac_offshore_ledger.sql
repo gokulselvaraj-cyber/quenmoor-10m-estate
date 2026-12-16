@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_LEDGER: read-only projection of apac offshore ledger for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.OFFSHORE_REF,
+         t.BROKER_REF,
+         t.LIEN_FLAG,
+         t.RATE_PCT,
+         t.GROSS_WEIGHT_KG,
+         t.SUM_INSURED,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_LEDGER TO QNMREAD;

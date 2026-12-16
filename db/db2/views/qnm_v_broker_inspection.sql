@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_INSPECTION: read-only projection of broker inspection for the portal and reporting
+CREATE VIEW QNM.V_BROKER_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         t.CANCELLED_FLAG,
+         t.CREATED_TS,
+         t.COUNTRY_CODE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_INSPECTION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_INSPECTION TO QNMREAD;

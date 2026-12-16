@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_REFERRAL: read-only projection of inland referral for the portal and reporting
+CREATE VIEW QNM.V_INLAND_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.INLAND_REF,
+         t.VESSEL_NAME,
+         t.VOYAGE_REF,
+         t.SETTLEMENT_DATE,
+         t.EXPIRY_DATE,
+         t.TAX_AMOUNT,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_REFERRAL TO QNMREAD;

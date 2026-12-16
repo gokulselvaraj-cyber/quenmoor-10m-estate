@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_EXCLUSION: read-only projection of project exclusion for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.PROJECT_REF,
+         t.LINE_COUNT,
+         t.TREATY_REF,
+         t.PORT_OF_DISCHARGE,
+         t.EFFECTIVE_DATE,
+         t.VESSEL_NAME,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_EXCLUSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_EXCLUSION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_TARIFF: read-only projection of apac marine tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.MARINE_REF,
+         t.RESERVE_AMOUNT,
+         t.QUANTITY,
+         t.CREATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_TARIFF TO QNMREAD;

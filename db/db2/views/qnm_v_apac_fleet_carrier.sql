@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_CARRIER: read-only projection of apac fleet carrier for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.FLEET_REF,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         t.SURVEYOR_REF,
+         t.VOYAGE_REF,
+         t.CREATED_TS,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_CARRIER TO QNMREAD;

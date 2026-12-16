@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_DOCUMENT: read-only projection of cargo document for the portal and reporting
+CREATE VIEW QNM.V_CARGO_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.CARGO_REF,
+         t.VOYAGE_REF,
+         t.CREATED_BY,
+         t.CURRENCY_CODE,
+         t.CONTACT_EMAIL,
+         t.NET_AMOUNT,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_DOCUMENT TO QNMREAD;

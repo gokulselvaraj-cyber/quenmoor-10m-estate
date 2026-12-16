@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_DEPOT: read-only projection of apac project depot for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.PROJECT_REF,
+         t.SUM_INSURED,
+         t.CONTACT_EMAIL,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_DEPOT TO QNMREAD;

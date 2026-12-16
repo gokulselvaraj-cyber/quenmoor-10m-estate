@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_SLIP: read-only projection of apac storage slip for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_SLIP AS
+  SELECT t.SLIP_NO,
+         t.STORAGE_REF,
+         t.LINE_COUNT,
+         t.EXPIRY_DATE,
+         t.QUANTITY,
+         t.GROSS_AMOUNT,
+         t.COUNTRY_CODE,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_SLIP TO QNMREAD;

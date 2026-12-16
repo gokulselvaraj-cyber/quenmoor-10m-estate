@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_ADJUSTER: read-only projection of transit adjuster for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.TRANSIT_REF,
+         t.RESERVE_AMOUNT,
+         t.SURVEYOR_REF,
+         t.CARGO_CLASS,
+         t.UPDATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_ADJUSTER TO QNMREAD;

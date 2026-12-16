@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_SALVAGE: read-only projection of cargo salvage for the portal and reporting
+CREATE VIEW QNM.V_CARGO_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.CARGO_REF,
+         t.COUNTRY_CODE,
+         t.RESERVE_AMOUNT,
+         t.NET_AMOUNT,
+         t.CREATED_BY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_SALVAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_CARGO_SALVAGE TO QNMREAD;

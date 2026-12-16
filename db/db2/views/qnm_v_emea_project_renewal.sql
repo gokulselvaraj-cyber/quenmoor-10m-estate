@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_RENEWAL: read-only projection of emea project renewal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.PROJECT_REF,
+         t.STATUS_CODE,
+         t.PRIORITY,
+         t.SUM_INSURED,
+         t.EXPIRY_DATE,
+         t.CONTAINER_COUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_RENEWAL TO QNMREAD;

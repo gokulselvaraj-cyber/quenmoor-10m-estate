@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_SURVEYOR: read-only projection of emea broker surveyor for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.BROKER_REF,
+         t.NET_AMOUNT,
+         t.UPDATED_TS,
+         t.PRIORITY,
+         t.CANCELLED_FLAG,
+         t.CARGO_CLASS,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_SURVEYOR t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_SURVEYOR TO QNMREAD;

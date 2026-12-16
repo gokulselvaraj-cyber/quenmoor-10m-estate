@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_INCIDENT: read-only projection of transit incident for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.TRANSIT_REF,
+         t.VESSEL_NAME,
+         t.STATUS_CODE,
+         t.CONTACT_EMAIL,
+         t.BROKER_REF,
+         t.CONTAINER_COUNT,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_INCIDENT TO QNMREAD;

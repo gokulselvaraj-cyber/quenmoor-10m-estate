@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_VOYAGE: read-only projection of emea cargo voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.CARGO_REF,
+         t.VESSEL_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.LIEN_FLAG,
+         t.EFFECTIVE_DATE,
+         t.EXPIRY_DATE,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_VOYAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_VOYAGE TO QNMREAD;

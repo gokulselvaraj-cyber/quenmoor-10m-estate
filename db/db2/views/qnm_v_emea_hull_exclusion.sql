@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_EXCLUSION: read-only projection of emea hull exclusion for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.HULL_REF,
+         t.PORT_OF_DISCHARGE,
+         t.VOYAGE_REF,
+         t.VESSEL_NAME,
+         t.LINE_COUNT,
+         t.EXPIRY_DATE,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_EXCLUSION TO QNMREAD;

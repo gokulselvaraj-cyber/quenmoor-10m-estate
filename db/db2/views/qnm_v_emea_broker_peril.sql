@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_PERIL: read-only projection of emea broker peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_PERIL AS
+  SELECT t.PERIL_NO,
+         t.BROKER_REF,
+         t.VESSEL_NAME,
+         t.GROSS_WEIGHT_KG,
+         t.LINE_COUNT,
+         t.CONTAINER_COUNT,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_PERIL TO QNMREAD;

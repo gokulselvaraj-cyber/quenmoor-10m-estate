@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_WARRANTY: read-only projection of broker warranty for the portal and reporting
+CREATE VIEW QNM.V_BROKER_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.BROKER_REF,
+         t.INSURED_NAME,
+         t.CONTAINER_COUNT,
+         t.VESSEL_NAME,
+         t.SUM_INSURED,
+         t.PORT_OF_DISCHARGE,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_WARRANTY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_WARRANTY TO QNMREAD;

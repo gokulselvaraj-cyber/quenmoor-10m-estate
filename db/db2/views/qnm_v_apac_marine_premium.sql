@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_PREMIUM: read-only projection of apac marine premium for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.MARINE_REF,
+         t.APPROVED_FLAG,
+         t.TAX_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.UPDATED_TS,
+         t.CREATED_BY,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_PREMIUM TO QNMREAD;

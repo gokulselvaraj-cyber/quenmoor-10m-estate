@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_TREATY: read-only projection of emea storage treaty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_TREATY AS
+  SELECT t.TREATY_NO,
+         t.STORAGE_REF,
+         t.EFFECTIVE_DATE,
+         t.TAX_AMOUNT,
+         t.BROKER_REF,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_TREATY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_RENEWAL: read-only projection of emea broker renewal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.BROKER_REF,
+         t.TREATY_REF,
+         t.CURRENCY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CREATED_TS,
+         t.GROSS_WEIGHT_KG,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_RENEWAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_RENEWAL TO QNMREAD;

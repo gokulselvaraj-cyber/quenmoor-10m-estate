@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_SALVAGE: read-only projection of apac hull salvage for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.HULL_REF,
+         t.CARGO_CLASS,
+         t.COUNTRY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.CREATED_BY,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_SALVAGE TO QNMREAD;

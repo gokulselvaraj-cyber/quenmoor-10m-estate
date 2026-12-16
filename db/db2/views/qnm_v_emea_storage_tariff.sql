@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_TARIFF: read-only projection of emea storage tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.STORAGE_REF,
+         t.VOYAGE_REF,
+         t.CARGO_CLASS,
+         t.APPROVED_FLAG,
+         t.PERIL_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_TARIFF TO QNMREAD;

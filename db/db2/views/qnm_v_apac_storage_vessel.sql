@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_VESSEL: read-only projection of apac storage vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.STORAGE_REF,
+         t.GROSS_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.PERIL_CODE,
+         t.GROSS_WEIGHT_KG,
+         t.LINE_COUNT,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_VESSEL TO QNMREAD;

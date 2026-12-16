@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_INSURED: read-only projection of emea inland insured for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_INSURED AS
+  SELECT t.INSURED_NO,
+         t.INLAND_REF,
+         t.PORT_OF_DISCHARGE,
+         t.GROSS_WEIGHT_KG,
+         t.EFFECTIVE_DATE,
+         t.COUNTRY_CODE,
+         t.EXPIRY_DATE,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_INSURED TO QNMREAD;

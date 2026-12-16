@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_LINESLIP: read-only projection of hull lineslip for the portal and reporting
+CREATE VIEW QNM.V_HULL_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.HULL_REF,
+         t.TAX_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.APPROVED_FLAG,
+         t.CARGO_CLASS,
+         t.SUM_INSURED,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_LINESLIP TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_EXPOSURE: read-only projection of broker exposure for the portal and reporting
+CREATE VIEW QNM.V_BROKER_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.BROKER_REF,
+         t.REMARKS,
+         t.CANCELLED_FLAG,
+         t.SURVEYOR_REF,
+         t.PORT_OF_DISCHARGE,
+         t.CURRENCY_CODE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_EXPOSURE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_EXPOSURE TO QNMREAD;

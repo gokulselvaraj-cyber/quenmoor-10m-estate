@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_RECOVERY: read-only projection of transit recovery for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.TRANSIT_REF,
+         t.INSURED_NAME,
+         t.BROKER_REF,
+         t.CREATED_BY,
+         t.COUNTRY_CODE,
+         t.GROSS_AMOUNT,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_RECOVERY TO QNMREAD;

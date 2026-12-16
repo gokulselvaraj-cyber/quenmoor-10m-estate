@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_CONTAINER: read-only projection of emea inland container for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.INLAND_REF,
+         t.LINE_COUNT,
+         t.PERIL_CODE,
+         t.NET_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.REMARKS,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_CONTAINER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_CONTAINER TO QNMREAD;

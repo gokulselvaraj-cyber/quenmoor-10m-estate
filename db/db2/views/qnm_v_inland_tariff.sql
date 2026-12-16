@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_TARIFF: read-only projection of inland tariff for the portal and reporting
+CREATE VIEW QNM.V_INLAND_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.INLAND_REF,
+         t.TREATY_REF,
+         t.PORT_OF_LOADING,
+         t.EFFECTIVE_DATE,
+         t.INSURED_NAME,
+         t.LIEN_FLAG,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_TARIFF TO QNMREAD;

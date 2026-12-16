@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_INSURED: read-only projection of apac marine insured for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_INSURED AS
+  SELECT t.INSURED_NO,
+         t.MARINE_REF,
+         t.VESSEL_NAME,
+         t.QUANTITY,
+         t.SURVEYOR_REF,
+         t.UPDATED_TS,
+         t.SETTLEMENT_DATE,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_INSURED TO QNMREAD;

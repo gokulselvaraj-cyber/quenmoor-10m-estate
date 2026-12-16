@@ -1,0 +1,27 @@
+      * ==================================================================
+      * COPYBOOK : BORL03R9 - GULF LIABILITY BORDEREAU RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  BORL03R9.
+           05  BORL-REC-TYPE        PIC X(2).
+           05  BORL-BORDEREAU-NO          PIC X(12).
+           05  BORL-LIABILITY-REF         PIC X(16).
+           05  BORL-NET-AMOUNT            PIC S9(11)V99 COMP-3.
+           05  BORL-EXPIRY-DATE           PIC 9(8).
+           05  BORL-EXPIRY-DATE-R REDEFINES BORL-EXPIRY-DATE.
+               10  BORL-YYYY  PIC 9(4).
+               10  BORL-MM    PIC 99.
+               10  BORL-DD    PIC 99.
+           05  BORL-RATE-PCT              PIC S9(11)V99 COMP-3.
+           05  BORL-VESSEL-NAME           PIC X(40).
+           05  BORL-CONTACT-EMAIL         PIC X(80).
+           05  BORL-PORT-OF-DISCHARGE     PIC X(5).
+           05  BORL-DEDUCTIBLE-AMOUNT     PIC S9(11)V99 COMP-3.
+           05  BORL-SETTLEMENT-DATE       PIC 9(8).
+           05  BORL-SETTLEMENT-DATE-R REDEFINES BORL-SETTLEMENT-DATE.
+               10  BORL-YYYY  PIC 9(4).
+               10  BORL-MM    PIC 99.
+               10  BORL-DD    PIC 99.
+           05  BORL-LIEN-FLAG             PIC X.
+           05  BORL-PORT-OF-LOADING       PIC X(5).
+           05  BORL-FILLER          PIC X(37).

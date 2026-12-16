@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_ROUTE: read-only projection of emea inland route for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.INLAND_REF,
+         t.PRIORITY,
+         t.APPROVED_FLAG,
+         t.CONTACT_EMAIL,
+         t.EFFECTIVE_DATE,
+         t.INSURED_NAME,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_ROUTE t
+   WHERE t.ROUTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_ROUTE TO QNMREAD;

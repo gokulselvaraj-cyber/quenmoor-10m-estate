@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_PORT: read-only projection of reinsurance port for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_PORT AS
+  SELECT t.PORT_NO,
+         t.REINSURANCE_REF,
+         t.STATUS_CODE,
+         t.RESERVE_AMOUNT,
+         t.SUM_INSURED,
+         t.BROKER_REF,
+         t.CURRENCY_CODE,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_PORT t
+   WHERE t.PORT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_PORT TO QNMREAD;

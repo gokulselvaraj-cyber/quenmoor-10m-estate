@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_PREMIUM: read-only projection of emea inland premium for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.INLAND_REF,
+         t.CANCELLED_FLAG,
+         t.CURRENCY_CODE,
+         t.RESERVE_AMOUNT,
+         t.COUNTRY_CODE,
+         t.EFFECTIVE_DATE,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_PREMIUM t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_PREMIUM TO QNMREAD;

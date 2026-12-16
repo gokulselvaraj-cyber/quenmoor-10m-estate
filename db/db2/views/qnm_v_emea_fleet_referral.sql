@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_REFERRAL: read-only projection of emea fleet referral for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.FLEET_REF,
+         t.TREATY_REF,
+         t.COUNTRY_CODE,
+         t.RESERVE_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.VESSEL_NAME,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_REFERRAL TO QNMREAD;

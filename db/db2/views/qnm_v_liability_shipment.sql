@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_SHIPMENT: read-only projection of liability shipment for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.LIABILITY_REF,
+         t.QUANTITY,
+         t.EXPIRY_DATE,
+         t.VOYAGE_REF,
+         t.VESSEL_NAME,
+         t.PORT_OF_LOADING,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_SHIPMENT TO QNMREAD;

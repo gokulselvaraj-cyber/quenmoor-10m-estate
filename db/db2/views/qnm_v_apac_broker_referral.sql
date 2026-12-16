@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_REFERRAL: read-only projection of apac broker referral for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.BROKER_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.UPDATED_TS,
+         t.GROSS_AMOUNT,
+         t.NET_AMOUNT,
+         t.LIEN_FLAG,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_REFERRAL TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_WARRANTY: read-only projection of apac cargo warranty for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.CARGO_REF,
+         t.CREATED_TS,
+         t.STATUS_CODE,
+         t.TAX_AMOUNT,
+         t.PERIL_CODE,
+         t.CARGO_CLASS,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_WARRANTY TO QNMREAD;

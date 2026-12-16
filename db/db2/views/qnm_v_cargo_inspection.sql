@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_INSPECTION: read-only projection of cargo inspection for the portal and reporting
+CREATE VIEW QNM.V_CARGO_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.CARGO_REF,
+         t.CANCELLED_FLAG,
+         t.PORT_OF_DISCHARGE,
+         t.VESSEL_NAME,
+         t.CURRENCY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_INSPECTION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_CARGO_INSPECTION TO QNMREAD;

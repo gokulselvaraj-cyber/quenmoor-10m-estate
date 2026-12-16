@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_DEPOT: read-only projection of emea marine depot for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.MARINE_REF,
+         t.CANCELLED_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CREATED_BY,
+         t.COUNTRY_CODE,
+         t.SURVEYOR_REF,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_DEPOT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_DEPOT TO QNMREAD;

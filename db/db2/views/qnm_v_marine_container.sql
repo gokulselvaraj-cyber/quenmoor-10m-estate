@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_CONTAINER: read-only projection of marine container for the portal and reporting
+CREATE VIEW QNM.V_MARINE_CONTAINER AS
+  SELECT t.CONTAINER_NO,
+         t.MARINE_REF,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         t.PERIL_CODE,
+         t.RESERVE_AMOUNT,
+         t.QUANTITY,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_CONTAINER t
+   WHERE t.CONTAINER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_CONTAINER TO QNMREAD;

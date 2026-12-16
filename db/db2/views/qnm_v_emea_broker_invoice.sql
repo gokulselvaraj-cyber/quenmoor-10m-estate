@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_INVOICE: read-only projection of emea broker invoice for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.BROKER_REF,
+         t.CARGO_CLASS,
+         t.TAX_AMOUNT,
+         t.CREATED_BY,
+         t.NET_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_INVOICE TO QNMREAD;

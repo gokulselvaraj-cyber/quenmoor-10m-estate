@@ -1,0 +1,27 @@
+      * ==================================================================
+      * COPYBOOK : EXPS00WX - EMEA STORAGE EXPOSURE RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  EXPS00WX.
+           05  EXPS-REC-TYPE        PIC X(2).
+           05  EXPS-EXPOSURE-NO           PIC X(12).
+           05  EXPS-STORAGE-REF           PIC X(10).
+           05  EXPS-GROSS-AMOUNT          PIC S9(11)V99 COMP-3.
+           05  EXPS-RATE-PCT              PIC S9(11)V99 COMP-3.
+           05  EXPS-QUANTITY              PIC S9(9) COMP.
+           05  EXPS-SETTLEMENT-DATE       PIC 9(8).
+           05  EXPS-SETTLEMENT-DATE-R REDEFINES EXPS-SETTLEMENT-DATE.
+               10  EXPS-YYYY  PIC 9(4).
+               10  EXPS-MM    PIC 99.
+               10  EXPS-DD    PIC 99.
+           05  EXPS-CANCELLED-FLAG        PIC X.
+           05  EXPS-PORT-OF-LOADING       PIC X(5).
+           05  EXPS-BROKER-REF            PIC X(14).
+           05  EXPS-EXPIRY-DATE           PIC 9(8).
+           05  EXPS-EXPIRY-DATE-R REDEFINES EXPS-EXPIRY-DATE.
+               10  EXPS-YYYY  PIC 9(4).
+               10  EXPS-MM    PIC 99.
+               10  EXPS-DD    PIC 99.
+           05  EXPS-CREATED-BY            PIC X(12).
+           05  EXPS-VOYAGE-REF            PIC X(16).
+           05  EXPS-FILLER          PIC X(25).

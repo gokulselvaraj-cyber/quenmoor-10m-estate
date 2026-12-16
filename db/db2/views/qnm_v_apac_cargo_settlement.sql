@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_SETTLEMENT: read-only projection of apac cargo settlement for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_SETTLEMENT AS
+  SELECT t.SETTLEMENT_NO,
+         t.CARGO_REF,
+         t.UPDATED_TS,
+         t.CURRENCY_CODE,
+         t.LINE_COUNT,
+         t.SUM_INSURED,
+         t.RATE_PCT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_SETTLEMENT t
+   WHERE t.SETTLEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_SETTLEMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_CLAUSE: read-only projection of apac project clause for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.PROJECT_REF,
+         t.CREATED_BY,
+         t.NET_AMOUNT,
+         t.TREATY_REF,
+         t.CONTACT_EMAIL,
+         t.EXPIRY_DATE,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_CLAUSE TO QNMREAD;

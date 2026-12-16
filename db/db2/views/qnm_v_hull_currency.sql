@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_CURRENCY: read-only projection of hull currency for the portal and reporting
+CREATE VIEW QNM.V_HULL_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.HULL_REF,
+         t.GROSS_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.VOYAGE_REF,
+         t.EXPIRY_DATE,
+         t.QUANTITY,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_CURRENCY TO QNMREAD;

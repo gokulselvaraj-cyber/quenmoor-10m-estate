@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_POLICY: read-only projection of offshore policy for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_POLICY AS
+  SELECT t.POLICY_NO,
+         t.OFFSHORE_REF,
+         t.REMARKS,
+         t.SURVEYOR_REF,
+         t.CONTAINER_COUNT,
+         t.PERIL_CODE,
+         t.APPROVED_FLAG,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_POLICY TO QNMREAD;

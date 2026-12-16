@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_DEPOT: read-only projection of apac offshore depot for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.OFFSHORE_REF,
+         t.SETTLEMENT_DATE,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_DEPOT TO QNMREAD;

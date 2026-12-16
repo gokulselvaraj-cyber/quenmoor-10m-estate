@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_SLIP: read-only projection of emea liability slip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_SLIP AS
+  SELECT t.SLIP_NO,
+         t.LIABILITY_REF,
+         t.PORT_OF_LOADING,
+         t.COUNTRY_CODE,
+         t.VOYAGE_REF,
+         t.RATE_PCT,
+         t.NET_AMOUNT,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_SLIP TO QNMREAD;

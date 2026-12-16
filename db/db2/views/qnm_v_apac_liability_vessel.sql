@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_VESSEL: read-only projection of apac liability vessel for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.LIABILITY_REF,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         t.CARGO_CLASS,
+         t.REMARKS,
+         t.NET_AMOUNT,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_VESSEL TO QNMREAD;

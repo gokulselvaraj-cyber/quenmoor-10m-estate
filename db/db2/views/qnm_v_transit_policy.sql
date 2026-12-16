@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_POLICY: read-only projection of transit policy for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_POLICY AS
+  SELECT t.POLICY_NO,
+         t.TRANSIT_REF,
+         t.SURVEYOR_REF,
+         t.COUNTRY_CODE,
+         t.RATE_PCT,
+         t.PORT_OF_LOADING,
+         t.TAX_AMOUNT,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_POLICY TO QNMREAD;

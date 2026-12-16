@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_TARIFF: read-only projection of apac inland tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.INLAND_REF,
+         t.PRIORITY,
+         t.EFFECTIVE_DATE,
+         t.CREATED_TS,
+         t.CARGO_CLASS,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_TARIFF t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_TARIFF TO QNMREAD;

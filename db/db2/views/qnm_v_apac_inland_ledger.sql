@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_LEDGER: read-only projection of apac inland ledger for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.INLAND_REF,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         t.CARGO_CLASS,
+         t.CONTACT_EMAIL,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_LEDGER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_LEDGER TO QNMREAD;

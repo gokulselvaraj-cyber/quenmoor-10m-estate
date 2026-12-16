@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_TARIFF: read-only projection of project tariff for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.PROJECT_REF,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.LINE_COUNT,
+         t.TAX_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_TARIFF TO QNMREAD;

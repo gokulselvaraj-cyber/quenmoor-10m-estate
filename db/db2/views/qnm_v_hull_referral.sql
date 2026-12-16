@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_REFERRAL: read-only projection of hull referral for the portal and reporting
+CREATE VIEW QNM.V_HULL_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.HULL_REF,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         t.SUM_INSURED,
+         t.CARGO_CLASS,
+         t.GROSS_AMOUNT,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_REFERRAL TO QNMREAD;

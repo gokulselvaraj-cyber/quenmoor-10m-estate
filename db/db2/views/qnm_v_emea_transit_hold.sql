@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_HOLD: read-only projection of emea transit hold for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_HOLD AS
+  SELECT t.HOLD_NO,
+         t.TRANSIT_REF,
+         t.CANCELLED_FLAG,
+         t.RATE_PCT,
+         t.RESERVE_AMOUNT,
+         t.EXPIRY_DATE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_HOLD t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_HOLD TO QNMREAD;

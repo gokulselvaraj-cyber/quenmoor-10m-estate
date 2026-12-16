@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_CLAUSE: read-only projection of transit clause for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.TRANSIT_REF,
+         t.SURVEYOR_REF,
+         t.COUNTRY_CODE,
+         t.TAX_AMOUNT,
+         t.APPROVED_FLAG,
+         t.PRIORITY,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_CLAUSE TO QNMREAD;

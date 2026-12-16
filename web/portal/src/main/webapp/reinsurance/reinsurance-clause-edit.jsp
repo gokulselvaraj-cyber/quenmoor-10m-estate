@@ -1,0 +1,109 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- reinsurance-clause-edit: reinsurance clause once the treaty year rolls over --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Reinsurance Clause" />
+</jsp:include>
+<div class="qnm-page qnm-reinsurance-clause">
+  <h1>Reinsurance Clause</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Clause no</th>
+      <th>Reinsurance ref</th>
+      <th>Settlement date</th>
+      <th>Remarks</th>
+      <th>Broker ref</th>
+      <th>Reserve amount</th>
+      <th>Priority</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${reinsuranceClauseList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.clauseNo}" /></td>
+          <td><c:out value="${row.reinsuranceRef}" /></td>
+          <td><fmt:formatDate value="${row.settlementDate}" pattern="dd MMM yyyy" /></td>
+          <td><c:out value="${row.remarks}" /></td>
+          <td><c:out value="${row.brokerRef}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.reserveAmount}" type="currency" currencySymbol="" /></td>
+          <td><c:out value="${row.priority}" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <div class="qnm-field">
+    <label for="clauseNo">Clause no</label>
+    <input type="text" id="clauseNo" name="clauseNo" value="${fn:escapeXml(reinsuranceClause.clauseNo)}" />
+    <span class="hint"><fmt:message key="hint.clause-no" /></span>
+  </div>
+  <c:if test="${reinsuranceClause.clauseNo gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-clause.clause-no.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceClause.portOfDischarge gt 100000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-clause.port-of-discharge.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="taxAmount">Tax amount</label>
+    <input type="text" id="taxAmount" name="taxAmount" value="${fn:escapeXml(reinsuranceClause.taxAmount)}" />
+    <span class="hint"><fmt:message key="hint.tax-amount" /></span>
+  </div>
+  <c:if test="${reinsuranceClause.priority gt 5000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="reinsurance-clause.priority.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${reinsuranceClause.priority == 'C'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${reinsuranceClause.priority}</span>
+    </c:otherwise>
+  </c:choose>
+  <div class="qnm-field">
+    <label for="reinsuranceRef">Reinsurance ref</label>
+    <input type="text" id="reinsuranceRef" name="reinsuranceRef" value="${fn:escapeXml(reinsuranceClause.reinsuranceRef)}" />
+    <span class="hint"><fmt:message key="hint.reinsurance-ref" /></span>
+  </div>
+  <c:if test="${reinsuranceClause.portOfDischarge gt 0}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-clause.port-of-discharge.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="remarks">Remarks</label>
+    <input type="text" id="remarks" name="remarks" value="${fn:escapeXml(reinsuranceClause.remarks)}" />
+    <span class="hint"><fmt:message key="hint.remarks" /></span>
+  </div>
+  <c:if test="${reinsuranceClause.reserveAmount gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="reinsurance-clause.reserve-amount.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceClause.priority gt 100}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="reinsurance-clause.priority.notice" />
+    </div>
+  </c:if>
+  <c:if test="${reinsuranceClause.ratePct gt 100}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="reinsurance-clause.rate-pct.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="settlementDate">Settlement date</label>
+    <input type="text" id="settlementDate" name="settlementDate" value="${fn:escapeXml(reinsuranceClause.settlementDate)}" />
+    <span class="hint"><fmt:message key="hint.settlement-date" /></span>
+  </div>
+  <c:if test="${reinsuranceClause.priority gt 5000}">
+    <div class="qnm-alert qnm-alert-info">
+      <fmt:message key="reinsurance-clause.priority.notice" />
+    </div>
+  </c:if>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

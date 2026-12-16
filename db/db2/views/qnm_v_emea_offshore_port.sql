@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_PORT: read-only projection of emea offshore port for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_PORT AS
+  SELECT t.PORT_NO,
+         t.OFFSHORE_REF,
+         t.CANCELLED_FLAG,
+         t.CREATED_TS,
+         t.TREATY_REF,
+         t.VOYAGE_REF,
+         t.UPDATED_TS,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_PORT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_PORT TO QNMREAD;

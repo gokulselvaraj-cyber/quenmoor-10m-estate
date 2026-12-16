@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_WARRANTY: read-only projection of apac inland warranty for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.INLAND_REF,
+         t.TAX_AMOUNT,
+         t.VOYAGE_REF,
+         t.BROKER_REF,
+         t.RATE_PCT,
+         t.COUNTRY_CODE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_WARRANTY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_WARRANTY TO QNMREAD;

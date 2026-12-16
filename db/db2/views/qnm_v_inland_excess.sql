@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_EXCESS: read-only projection of inland excess for the portal and reporting
+CREATE VIEW QNM.V_INLAND_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.INLAND_REF,
+         t.COUNTRY_CODE,
+         t.REMARKS,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.CONTAINER_COUNT,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_EXCESS TO QNMREAD;

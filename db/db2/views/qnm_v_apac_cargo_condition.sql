@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_CONDITION: read-only projection of apac cargo condition for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.CARGO_REF,
+         t.GROSS_AMOUNT,
+         t.RATE_PCT,
+         t.RESERVE_AMOUNT,
+         t.LINE_COUNT,
+         t.REMARKS,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_CONDITION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_CONDITION TO QNMREAD;

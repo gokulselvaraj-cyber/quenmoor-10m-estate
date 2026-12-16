@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_VESSEL: read-only projection of emea liability vessel for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.LIABILITY_REF,
+         t.LIEN_FLAG,
+         t.TREATY_REF,
+         t.CANCELLED_FLAG,
+         t.QUANTITY,
+         t.RESERVE_AMOUNT,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_VESSEL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_VESSEL TO QNMREAD;

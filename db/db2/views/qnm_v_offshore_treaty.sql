@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_TREATY: read-only projection of offshore treaty for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_TREATY AS
+  SELECT t.TREATY_NO,
+         t.OFFSHORE_REF,
+         t.CREATED_TS,
+         t.PERIL_CODE,
+         t.TREATY_REF,
+         t.CREATED_BY,
+         t.QUANTITY,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_TREATY TO QNMREAD;

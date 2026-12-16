@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_RESERVE: read-only projection of emea marine reserve for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.MARINE_REF,
+         t.CURRENCY_CODE,
+         t.CONTAINER_COUNT,
+         t.VOYAGE_REF,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_RESERVE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_RESERVE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_TREATY: read-only projection of apac storage treaty for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_TREATY AS
+  SELECT t.TREATY_NO,
+         t.STORAGE_REF,
+         t.CURRENCY_CODE,
+         t.UPDATED_TS,
+         t.RESERVE_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.TAX_AMOUNT,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_TREATY TO QNMREAD;

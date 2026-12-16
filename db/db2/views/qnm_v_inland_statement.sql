@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_STATEMENT: read-only projection of inland statement for the portal and reporting
+CREATE VIEW QNM.V_INLAND_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.INLAND_REF,
+         t.UPDATED_TS,
+         t.CREATED_TS,
+         t.PORT_OF_DISCHARGE,
+         t.COUNTRY_CODE,
+         t.PORT_OF_LOADING,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_STATEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_STATEMENT TO QNMREAD;

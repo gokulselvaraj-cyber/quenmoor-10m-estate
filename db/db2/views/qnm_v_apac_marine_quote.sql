@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_QUOTE: read-only projection of apac marine quote for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.MARINE_REF,
+         t.UPDATED_TS,
+         t.TREATY_REF,
+         t.APPROVED_FLAG,
+         t.RESERVE_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_QUOTE TO QNMREAD;

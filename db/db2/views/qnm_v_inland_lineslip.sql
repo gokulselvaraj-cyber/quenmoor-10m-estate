@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_LINESLIP: read-only projection of inland lineslip for the portal and reporting
+CREATE VIEW QNM.V_INLAND_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.INLAND_REF,
+         t.APPROVED_FLAG,
+         t.PRIORITY,
+         t.BROKER_REF,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_LINESLIP t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_LINESLIP TO QNMREAD;

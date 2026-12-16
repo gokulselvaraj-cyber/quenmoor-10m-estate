@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_ADJUSTER: read-only projection of apac marine adjuster for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.MARINE_REF,
+         t.EXPIRY_DATE,
+         t.PORT_OF_LOADING,
+         t.GROSS_AMOUNT,
+         t.TAX_AMOUNT,
+         t.PRIORITY,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_ADJUSTER TO QNMREAD;

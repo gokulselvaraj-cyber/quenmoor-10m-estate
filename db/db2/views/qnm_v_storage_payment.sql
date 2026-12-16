@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_PAYMENT: read-only projection of storage payment for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.STORAGE_REF,
+         t.VOYAGE_REF,
+         t.CREATED_TS,
+         t.INSURED_NAME,
+         t.NET_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_PAYMENT TO QNMREAD;

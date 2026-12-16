@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_INVOICE: read-only projection of storage invoice for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.STORAGE_REF,
+         t.RATE_PCT,
+         t.LINE_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.SURVEYOR_REF,
+         t.INSURED_NAME,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_INVOICE TO QNMREAD;

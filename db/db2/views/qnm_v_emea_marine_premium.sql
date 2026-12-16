@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_PREMIUM: read-only projection of emea marine premium for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.MARINE_REF,
+         t.GROSS_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         t.EFFECTIVE_DATE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_PREMIUM TO QNMREAD;

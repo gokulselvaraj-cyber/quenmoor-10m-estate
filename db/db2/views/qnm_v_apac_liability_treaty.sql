@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_TREATY: read-only projection of apac liability treaty for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_TREATY AS
+  SELECT t.TREATY_NO,
+         t.LIABILITY_REF,
+         t.CARGO_CLASS,
+         t.APPROVED_FLAG,
+         t.LINE_COUNT,
+         t.CREATED_BY,
+         t.NET_AMOUNT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_TREATY TO QNMREAD;

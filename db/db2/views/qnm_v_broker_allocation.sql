@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_ALLOCATION: read-only projection of broker allocation for the portal and reporting
+CREATE VIEW QNM.V_BROKER_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.BROKER_REF,
+         t.GROSS_WEIGHT_KG,
+         t.SURVEYOR_REF,
+         t.NET_AMOUNT,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_ALLOCATION t
+   WHERE t.ALLOCATION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_ALLOCATION TO QNMREAD;

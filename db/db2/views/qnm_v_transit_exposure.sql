@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_EXPOSURE: read-only projection of transit exposure for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.TRANSIT_REF,
+         t.CURRENCY_CODE,
+         t.PORT_OF_LOADING,
+         t.CONTAINER_COUNT,
+         t.QUANTITY,
+         t.PERIL_CODE,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_EXPOSURE TO QNMREAD;

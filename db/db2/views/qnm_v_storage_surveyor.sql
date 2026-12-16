@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_SURVEYOR: read-only projection of storage surveyor for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.STORAGE_REF,
+         t.NET_AMOUNT,
+         t.APPROVED_FLAG,
+         t.RESERVE_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.CREATED_TS,
+         t.TAX_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_SURVEYOR TO QNMREAD;

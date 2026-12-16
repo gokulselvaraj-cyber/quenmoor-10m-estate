@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_RECOVERY: read-only projection of marine recovery for the portal and reporting
+CREATE VIEW QNM.V_MARINE_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.MARINE_REF,
+         t.REMARKS,
+         t.BROKER_REF,
+         t.NET_AMOUNT,
+         t.CURRENCY_CODE,
+         t.CREATED_BY,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_RECOVERY t
+   WHERE t.RECOVERY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_RECOVERY TO QNMREAD;

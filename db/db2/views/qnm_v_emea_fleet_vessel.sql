@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_VESSEL: read-only projection of emea fleet vessel for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.FLEET_REF,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         t.RATE_PCT,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_VESSEL TO QNMREAD;

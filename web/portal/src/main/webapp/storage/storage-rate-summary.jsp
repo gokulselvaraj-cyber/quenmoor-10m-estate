@@ -1,0 +1,100 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- storage-rate-summary: storage rate once the treaty year rolls over --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Storage Rate" />
+</jsp:include>
+<div class="qnm-page qnm-storage-rate">
+  <h1>Storage Rate</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Rate no</th>
+      <th>Storage ref</th>
+      <th>Quantity</th>
+      <th>Status code</th>
+      <th>Approved flag</th>
+      <th>Port of loading</th>
+      <th>Deductible amount</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${storageRateList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.rateNo}" /></td>
+          <td><c:out value="${row.storageRef}" /></td>
+          <td><c:out value="${row.quantity}" /></td>
+          <td><c:out value="${row.statusCode}" /></td>
+          <td><c:out value="${row.approvedFlag}" /></td>
+          <td><c:out value="${row.portOfLoading}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.deductibleAmount}" type="currency" currencySymbol="" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <c:choose>
+    <c:when test="${storageRate.vesselName == 'A'}">
+      <span class="badge badge-ok">Active</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${storageRate.vesselName}</span>
+    </c:otherwise>
+  </c:choose>
+  <div class="qnm-field">
+    <label for="vesselName">Vessel name</label>
+    <input type="text" id="vesselName" name="vesselName" value="${fn:escapeXml(storageRate.vesselName)}" />
+    <span class="hint"><fmt:message key="hint.vessel-name" /></span>
+  </div>
+  <div class="qnm-field">
+    <label for="vesselName">Vessel name</label>
+    <input type="text" id="vesselName" name="vesselName" value="${fn:escapeXml(storageRate.vesselName)}" />
+    <span class="hint"><fmt:message key="hint.vessel-name" /></span>
+  </div>
+  <div class="qnm-field">
+    <label for="portOfDischarge">Port of discharge</label>
+    <input type="text" id="portOfDischarge" name="portOfDischarge" value="${fn:escapeXml(storageRate.portOfDischarge)}" />
+    <span class="hint"><fmt:message key="hint.port-of-discharge" /></span>
+  </div>
+  <c:if test="${storageRate.storageRef gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="storage-rate.storage-ref.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="effectiveDate">Effective date</label>
+    <input type="text" id="effectiveDate" name="effectiveDate" value="${fn:escapeXml(storageRate.effectiveDate)}" />
+    <span class="hint"><fmt:message key="hint.effective-date" /></span>
+  </div>
+  <c:if test="${storageRate.effectiveDate gt 0}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="storage-rate.effective-date.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${storageRate.rateNo == 'C'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${storageRate.rateNo}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${storageRate.statusCode gt 100}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="storage-rate.status-code.notice" />
+    </div>
+  </c:if>
+  <c:if test="${storageRate.contactEmail gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="storage-rate.contact-email.notice" />
+    </div>
+  </c:if>
+  <c:choose>
+    <c:when test="${storageRate.approvedFlag == 'C'}">
+      <span class="badge badge-ok">New</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${storageRate.approvedFlag}</span>
+    </c:otherwise>
+  </c:choose>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

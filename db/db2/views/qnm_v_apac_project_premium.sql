@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_PREMIUM: read-only projection of apac project premium for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.PROJECT_REF,
+         t.LIEN_FLAG,
+         t.BROKER_REF,
+         t.NET_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.CARGO_CLASS,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_PREMIUM t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_PREMIUM TO QNMREAD;

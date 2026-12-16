@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_JOURNAL: read-only projection of emea hull journal for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.HULL_REF,
+         t.INSURED_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         t.SUM_INSURED,
+         t.LINE_COUNT,
+         t.REMARKS,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_JOURNAL TO QNMREAD;

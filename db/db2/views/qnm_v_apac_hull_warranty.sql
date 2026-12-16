@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_WARRANTY: read-only projection of apac hull warranty for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.HULL_REF,
+         t.STATUS_CODE,
+         t.REMARKS,
+         t.VESSEL_NAME,
+         t.GROSS_WEIGHT_KG,
+         t.PERIL_CODE,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_WARRANTY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_SALVAGE: read-only projection of liability salvage for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.LIABILITY_REF,
+         t.PRIORITY,
+         t.VESSEL_NAME,
+         t.CURRENCY_CODE,
+         t.VOYAGE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_SALVAGE TO QNMREAD;

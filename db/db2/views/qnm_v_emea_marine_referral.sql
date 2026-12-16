@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_REFERRAL: read-only projection of emea marine referral for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.MARINE_REF,
+         t.QUANTITY,
+         t.BROKER_REF,
+         t.VESSEL_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         t.REMARKS,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_REFERRAL t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_REFERRAL TO QNMREAD;

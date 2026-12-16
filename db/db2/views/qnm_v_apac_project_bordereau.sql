@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_BORDEREAU: read-only projection of apac project bordereau for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.PROJECT_REF,
+         t.LIEN_FLAG,
+         t.EXPIRY_DATE,
+         t.COUNTRY_CODE,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_BORDEREAU TO QNMREAD;

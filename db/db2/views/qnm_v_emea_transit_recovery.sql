@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_RECOVERY: read-only projection of emea transit recovery for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.TRANSIT_REF,
+         t.PORT_OF_LOADING,
+         t.LINE_COUNT,
+         t.PORT_OF_DISCHARGE,
+         t.PRIORITY,
+         t.COUNTRY_CODE,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_RECOVERY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_RECOVERY TO QNMREAD;

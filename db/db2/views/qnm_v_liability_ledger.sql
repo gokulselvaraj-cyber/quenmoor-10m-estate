@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_LEDGER: read-only projection of liability ledger for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.LIABILITY_REF,
+         t.REMARKS,
+         t.SURVEYOR_REF,
+         t.EXPIRY_DATE,
+         t.CREATED_TS,
+         t.COUNTRY_CODE,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_LEDGER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_INCIDENT: read-only projection of emea marine incident for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.MARINE_REF,
+         t.APPROVED_FLAG,
+         t.CANCELLED_FLAG,
+         t.INSURED_NAME,
+         t.CREATED_TS,
+         t.CONTACT_EMAIL,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_INCIDENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_INCIDENT TO QNMREAD;

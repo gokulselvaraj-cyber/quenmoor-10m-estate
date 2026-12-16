@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_PREMIUM: read-only projection of inland premium for the portal and reporting
+CREATE VIEW QNM.V_INLAND_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.INLAND_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.BROKER_REF,
+         t.EFFECTIVE_DATE,
+         t.CURRENCY_CODE,
+         t.TREATY_REF,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_PREMIUM TO QNMREAD;

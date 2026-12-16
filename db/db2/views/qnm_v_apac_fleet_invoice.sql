@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_INVOICE: read-only projection of apac fleet invoice for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.FLEET_REF,
+         t.CURRENCY_CODE,
+         t.SUM_INSURED,
+         t.GROSS_WEIGHT_KG,
+         t.APPROVED_FLAG,
+         t.CARGO_CLASS,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_INVOICE TO QNMREAD;

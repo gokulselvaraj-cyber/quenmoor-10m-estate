@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_RATE: read-only projection of reinsurance rate for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_RATE AS
+  SELECT t.RATE_NO,
+         t.REINSURANCE_REF,
+         t.EXPIRY_DATE,
+         t.PERIL_CODE,
+         t.CANCELLED_FLAG,
+         t.SURVEYOR_REF,
+         t.SUM_INSURED,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_RATE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_RATE TO QNMREAD;

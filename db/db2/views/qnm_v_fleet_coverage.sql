@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_COVERAGE: read-only projection of fleet coverage for the portal and reporting
+CREATE VIEW QNM.V_FLEET_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.FLEET_REF,
+         t.LIEN_FLAG,
+         t.SETTLEMENT_DATE,
+         t.PORT_OF_LOADING,
+         t.TAX_AMOUNT,
+         t.SUM_INSURED,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_COVERAGE TO QNMREAD;

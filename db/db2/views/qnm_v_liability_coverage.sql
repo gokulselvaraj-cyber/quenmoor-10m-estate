@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_COVERAGE: read-only projection of liability coverage for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.LIABILITY_REF,
+         t.EFFECTIVE_DATE,
+         t.REMARKS,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         t.CANCELLED_FLAG,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_COVERAGE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_COVERAGE TO QNMREAD;

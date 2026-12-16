@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_RESERVE: read-only projection of emea storage reserve for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.STORAGE_REF,
+         t.COUNTRY_CODE,
+         t.VOYAGE_REF,
+         t.UPDATED_TS,
+         t.GROSS_AMOUNT,
+         t.TREATY_REF,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_RESERVE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_RECONCILIATION: read-only projection of emea cargo reconciliation for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_RECONCILIATION AS
+  SELECT t.RECONCILIATION_NO,
+         t.CARGO_REF,
+         t.RATE_PCT,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         t.PRIORITY,
+         t.CREATED_BY,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_RECONCILIATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_RECONCILIATION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_LINESLIP: read-only projection of storage lineslip for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.STORAGE_REF,
+         t.TAX_AMOUNT,
+         t.CREATED_TS,
+         t.RATE_PCT,
+         t.LINE_COUNT,
+         t.BROKER_REF,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_LINESLIP TO QNMREAD;

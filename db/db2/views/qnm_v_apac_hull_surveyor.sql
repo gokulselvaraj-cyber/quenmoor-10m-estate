@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_SURVEYOR: read-only projection of apac hull surveyor for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.HULL_REF,
+         t.GROSS_WEIGHT_KG,
+         t.INSURED_NAME,
+         t.LINE_COUNT,
+         t.SUM_INSURED,
+         t.PORT_OF_LOADING,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_SURVEYOR TO QNMREAD;

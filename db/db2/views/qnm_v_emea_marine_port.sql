@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_PORT: read-only projection of emea marine port for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_PORT AS
+  SELECT t.PORT_NO,
+         t.MARINE_REF,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         t.VESSEL_NAME,
+         t.EXPIRY_DATE,
+         t.CONTAINER_COUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_PORT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_PORT TO QNMREAD;

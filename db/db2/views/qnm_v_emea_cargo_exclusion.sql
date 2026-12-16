@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_EXCLUSION: read-only projection of emea cargo exclusion for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.CARGO_REF,
+         t.INSURED_NAME,
+         t.GROSS_AMOUNT,
+         t.LIEN_FLAG,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_EXCLUSION TO QNMREAD;

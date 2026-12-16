@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_CLAUSE: read-only projection of project clause for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.PROJECT_REF,
+         t.GROSS_WEIGHT_KG,
+         t.EXPIRY_DATE,
+         t.CURRENCY_CODE,
+         t.RESERVE_AMOUNT,
+         t.SETTLEMENT_DATE,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_CLAUSE TO QNMREAD;

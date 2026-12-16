@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_CONDITION: read-only projection of transit condition for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.TRANSIT_REF,
+         t.EXPIRY_DATE,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.COUNTRY_CODE,
+         t.TAX_AMOUNT,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_CONDITION TO QNMREAD;

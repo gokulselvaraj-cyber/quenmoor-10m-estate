@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_EXPOSURE: read-only projection of emea storage exposure for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.STORAGE_REF,
+         t.GROSS_AMOUNT,
+         t.RATE_PCT,
+         t.QUANTITY,
+         t.SETTLEMENT_DATE,
+         t.CANCELLED_FLAG,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_EXPOSURE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_EXPOSURE TO QNMREAD;

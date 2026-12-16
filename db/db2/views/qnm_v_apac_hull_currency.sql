@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_CURRENCY: read-only projection of apac hull currency for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.HULL_REF,
+         t.CREATED_TS,
+         t.CARGO_CLASS,
+         t.APPROVED_FLAG,
+         t.CURRENCY_CODE,
+         t.EXPIRY_DATE,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_CURRENCY TO QNMREAD;

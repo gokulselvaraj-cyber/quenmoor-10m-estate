@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_CURRENCY: read-only projection of inland currency for the portal and reporting
+CREATE VIEW QNM.V_INLAND_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.INLAND_REF,
+         t.EFFECTIVE_DATE,
+         t.CURRENCY_CODE,
+         t.RATE_PCT,
+         t.CONTACT_EMAIL,
+         t.TAX_AMOUNT,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_CURRENCY t
+   WHERE t.CURRENCY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_CURRENCY TO QNMREAD;

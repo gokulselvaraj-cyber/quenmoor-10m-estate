@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_VOYAGE: read-only projection of emea transit voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.TRANSIT_REF,
+         t.INSURED_NAME,
+         t.RATE_PCT,
+         t.VOYAGE_REF,
+         t.QUANTITY,
+         t.TAX_AMOUNT,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_VOYAGE TO QNMREAD;

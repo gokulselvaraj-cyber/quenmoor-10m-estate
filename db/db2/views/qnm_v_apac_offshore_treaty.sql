@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_TREATY: read-only projection of apac offshore treaty for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_TREATY AS
+  SELECT t.TREATY_NO,
+         t.OFFSHORE_REF,
+         t.UPDATED_TS,
+         t.APPROVED_FLAG,
+         t.RATE_PCT,
+         t.PRIORITY,
+         t.EFFECTIVE_DATE,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_TREATY TO QNMREAD;

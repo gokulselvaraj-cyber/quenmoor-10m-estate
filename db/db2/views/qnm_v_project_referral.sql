@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_REFERRAL: read-only projection of project referral for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_REFERRAL AS
+  SELECT t.REFERRAL_NO,
+         t.PROJECT_REF,
+         t.SURVEYOR_REF,
+         t.TREATY_REF,
+         t.PORT_OF_LOADING,
+         t.CREATED_BY,
+         t.LIEN_FLAG,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_REFERRAL t
+   WHERE t.REFERRAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_REFERRAL TO QNMREAD;

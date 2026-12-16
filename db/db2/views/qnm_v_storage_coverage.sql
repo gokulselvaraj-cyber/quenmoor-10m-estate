@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_COVERAGE: read-only projection of storage coverage for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.STORAGE_REF,
+         t.TREATY_REF,
+         t.VOYAGE_REF,
+         t.PERIL_CODE,
+         t.QUANTITY,
+         t.LIEN_FLAG,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_COVERAGE TO QNMREAD;

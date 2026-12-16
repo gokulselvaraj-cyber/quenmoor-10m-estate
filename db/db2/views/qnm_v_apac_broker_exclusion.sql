@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_EXCLUSION: read-only projection of apac broker exclusion for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.BROKER_REF,
+         t.CANCELLED_FLAG,
+         t.CONTACT_EMAIL,
+         t.INSURED_NAME,
+         t.UPDATED_TS,
+         t.PERIL_CODE,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_EXCLUSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_EXCLUSION TO QNMREAD;

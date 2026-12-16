@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_SURVEYOR: read-only projection of emea fleet surveyor for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.FLEET_REF,
+         t.BROKER_REF,
+         t.CONTAINER_COUNT,
+         t.NET_AMOUNT,
+         t.LIEN_FLAG,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_SURVEYOR t
+   WHERE t.SURVEYOR_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_SURVEYOR TO QNMREAD;

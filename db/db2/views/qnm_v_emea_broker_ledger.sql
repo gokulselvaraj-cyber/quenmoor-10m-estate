@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_LEDGER: read-only projection of emea broker ledger for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_LEDGER AS
+  SELECT t.LEDGER_NO,
+         t.BROKER_REF,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         t.TREATY_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LINE_COUNT,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_LEDGER t
+   WHERE t.LEDGER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_LEDGER TO QNMREAD;

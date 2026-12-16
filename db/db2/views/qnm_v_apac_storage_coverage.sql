@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_COVERAGE: read-only projection of apac storage coverage for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.STORAGE_REF,
+         t.TREATY_REF,
+         t.LIEN_FLAG,
+         t.VESSEL_NAME,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_COVERAGE TO QNMREAD;

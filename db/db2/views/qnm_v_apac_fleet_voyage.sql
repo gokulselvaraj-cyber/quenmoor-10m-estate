@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_VOYAGE: read-only projection of apac fleet voyage for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.FLEET_REF,
+         t.VESSEL_NAME,
+         t.SUM_INSURED,
+         t.PORT_OF_DISCHARGE,
+         t.PERIL_CODE,
+         t.STATUS_CODE,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_VOYAGE TO QNMREAD;

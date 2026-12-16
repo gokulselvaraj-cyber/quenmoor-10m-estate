@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_INSTALMENT: read-only projection of apac transit instalment for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.TRANSIT_REF,
+         t.PORT_OF_LOADING,
+         t.EFFECTIVE_DATE,
+         t.CURRENCY_CODE,
+         t.RATE_PCT,
+         t.REMARKS,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_INSTALMENT TO QNMREAD;

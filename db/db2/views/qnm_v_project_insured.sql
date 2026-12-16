@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_INSURED: read-only projection of project insured for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_INSURED AS
+  SELECT t.INSURED_NO,
+         t.PROJECT_REF,
+         t.PORT_OF_DISCHARGE,
+         t.TAX_AMOUNT,
+         t.BROKER_REF,
+         t.NET_AMOUNT,
+         t.UPDATED_TS,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_INSURED t
+   WHERE t.INSURED_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_INSURED TO QNMREAD;

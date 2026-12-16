@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_MANIFEST: read-only projection of project manifest for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.PROJECT_REF,
+         t.INSURED_NAME,
+         t.SURVEYOR_REF,
+         t.TAX_AMOUNT,
+         t.VOYAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_MANIFEST TO QNMREAD;

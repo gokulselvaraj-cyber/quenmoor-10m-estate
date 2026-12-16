@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_EXPOSURE: read-only projection of emea transit exposure for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.TRANSIT_REF,
+         t.LIEN_FLAG,
+         t.CREATED_BY,
+         t.GROSS_WEIGHT_KG,
+         t.RESERVE_AMOUNT,
+         t.TREATY_REF,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_EXPOSURE t
+   WHERE t.EXPOSURE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_EXPOSURE TO QNMREAD;

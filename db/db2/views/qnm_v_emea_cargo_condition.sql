@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_CONDITION: read-only projection of emea cargo condition for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.CARGO_REF,
+         t.LINE_COUNT,
+         t.SETTLEMENT_DATE,
+         t.REMARKS,
+         t.NET_AMOUNT,
+         t.CURRENCY_CODE,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_CONDITION TO QNMREAD;

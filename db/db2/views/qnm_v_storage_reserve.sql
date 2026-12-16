@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_RESERVE: read-only projection of storage reserve for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.STORAGE_REF,
+         t.SETTLEMENT_DATE,
+         t.REMARKS,
+         t.CURRENCY_CODE,
+         t.SUM_INSURED,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_RESERVE TO QNMREAD;

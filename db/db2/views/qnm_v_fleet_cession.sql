@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_CESSION: read-only projection of fleet cession for the portal and reporting
+CREATE VIEW QNM.V_FLEET_CESSION AS
+  SELECT t.CESSION_NO,
+         t.FLEET_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CANCELLED_FLAG,
+         t.APPROVED_FLAG,
+         t.PORT_OF_LOADING,
+         t.CREATED_TS,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_CESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_FLEET_CESSION TO QNMREAD;

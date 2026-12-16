@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_EXCLUSION: read-only projection of inland exclusion for the portal and reporting
+CREATE VIEW QNM.V_INLAND_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.INLAND_REF,
+         t.SURVEYOR_REF,
+         t.PRIORITY,
+         t.CURRENCY_CODE,
+         t.STATUS_CODE,
+         t.INSURED_NAME,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_EXCLUSION TO QNMREAD;

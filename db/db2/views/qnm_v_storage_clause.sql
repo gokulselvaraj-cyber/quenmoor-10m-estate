@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_CLAUSE: read-only projection of storage clause for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.STORAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.QUANTITY,
+         t.INSURED_NAME,
+         t.LIEN_FLAG,
+         t.UPDATED_TS,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_STORAGE_CLAUSE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_COMMISSION: read-only projection of fleet commission for the portal and reporting
+CREATE VIEW QNM.V_FLEET_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.FLEET_REF,
+         t.INSURED_NAME,
+         t.GROSS_AMOUNT,
+         t.CREATED_BY,
+         t.BROKER_REF,
+         t.CARGO_CLASS,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_COMMISSION t
+   WHERE t.COMMISSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_COMMISSION TO QNMREAD;

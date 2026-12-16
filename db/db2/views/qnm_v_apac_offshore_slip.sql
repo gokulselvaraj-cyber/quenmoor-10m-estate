@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_SLIP: read-only projection of apac offshore slip for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_SLIP AS
+  SELECT t.SLIP_NO,
+         t.OFFSHORE_REF,
+         t.RATE_PCT,
+         t.LINE_COUNT,
+         t.APPROVED_FLAG,
+         t.QUANTITY,
+         t.CONTACT_EMAIL,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_SLIP t
+   WHERE t.SLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_SLIP TO QNMREAD;

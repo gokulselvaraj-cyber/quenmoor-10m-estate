@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_DOCUMENT: read-only projection of emea hull document for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.HULL_REF,
+         t.BROKER_REF,
+         t.VOYAGE_REF,
+         t.REMARKS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.EFFECTIVE_DATE,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_DOCUMENT TO QNMREAD;

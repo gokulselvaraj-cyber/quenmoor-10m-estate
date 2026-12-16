@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_COMMISSION: read-only projection of project commission for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.PROJECT_REF,
+         t.NET_AMOUNT,
+         t.SUM_INSURED,
+         t.CREATED_TS,
+         t.LIEN_FLAG,
+         t.QUANTITY,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_COMMISSION t
+   WHERE t.COMMISSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_COMMISSION TO QNMREAD;

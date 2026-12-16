@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_CARRIER: read-only projection of apac offshore carrier for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.OFFSHORE_REF,
+         t.SUM_INSURED,
+         t.CURRENCY_CODE,
+         t.RATE_PCT,
+         t.COUNTRY_CODE,
+         t.QUANTITY,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_CARRIER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_INSTALMENT: read-only projection of inland instalment for the portal and reporting
+CREATE VIEW QNM.V_INLAND_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.INLAND_REF,
+         t.COUNTRY_CODE,
+         t.SUM_INSURED,
+         t.INSURED_NAME,
+         t.RATE_PCT,
+         t.TAX_AMOUNT,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_INSTALMENT t
+   WHERE t.INSTALMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_INSTALMENT TO QNMREAD;

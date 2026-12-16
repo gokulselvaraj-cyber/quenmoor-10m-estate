@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_SETTLEMENT: read-only projection of hull settlement for the portal and reporting
+CREATE VIEW QNM.V_HULL_SETTLEMENT AS
+  SELECT t.SETTLEMENT_NO,
+         t.HULL_REF,
+         t.VESSEL_NAME,
+         t.RATE_PCT,
+         t.EFFECTIVE_DATE,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_SETTLEMENT t
+   WHERE t.SETTLEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_SETTLEMENT TO QNMREAD;

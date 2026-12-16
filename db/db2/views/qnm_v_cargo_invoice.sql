@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_INVOICE: read-only projection of cargo invoice for the portal and reporting
+CREATE VIEW QNM.V_CARGO_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.CARGO_REF,
+         t.RESERVE_AMOUNT,
+         t.PRIORITY,
+         t.LIEN_FLAG,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_INVOICE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_WARRANTY: read-only projection of fleet warranty for the portal and reporting
+CREATE VIEW QNM.V_FLEET_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.FLEET_REF,
+         t.VOYAGE_REF,
+         t.SURVEYOR_REF,
+         t.PORT_OF_LOADING,
+         t.PORT_OF_DISCHARGE,
+         t.PERIL_CODE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_WARRANTY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_FLEET_WARRANTY TO QNMREAD;

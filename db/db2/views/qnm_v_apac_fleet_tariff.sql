@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_TARIFF: read-only projection of apac fleet tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.FLEET_REF,
+         t.CONTACT_EMAIL,
+         t.EXPIRY_DATE,
+         t.LINE_COUNT,
+         t.TAX_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_TARIFF t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_TARIFF TO QNMREAD;

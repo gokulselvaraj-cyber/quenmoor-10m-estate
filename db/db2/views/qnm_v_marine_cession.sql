@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_CESSION: read-only projection of marine cession for the portal and reporting
+CREATE VIEW QNM.V_MARINE_CESSION AS
+  SELECT t.CESSION_NO,
+         t.MARINE_REF,
+         t.LINE_COUNT,
+         t.CREATED_BY,
+         t.CONTAINER_COUNT,
+         t.RATE_PCT,
+         t.CONTACT_EMAIL,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_CESSION TO QNMREAD;

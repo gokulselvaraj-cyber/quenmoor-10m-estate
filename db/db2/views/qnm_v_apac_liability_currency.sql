@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_CURRENCY: read-only projection of apac liability currency for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.LIABILITY_REF,
+         t.CREATED_TS,
+         t.CARGO_CLASS,
+         t.SUM_INSURED,
+         t.RATE_PCT,
+         t.TREATY_REF,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_CURRENCY TO QNMREAD;

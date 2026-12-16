@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_CESSION: read-only projection of project cession for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_CESSION AS
+  SELECT t.CESSION_NO,
+         t.PROJECT_REF,
+         t.INSURED_NAME,
+         t.EFFECTIVE_DATE,
+         t.PRIORITY,
+         t.EXPIRY_DATE,
+         t.VESSEL_NAME,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_CESSION TO QNMREAD;

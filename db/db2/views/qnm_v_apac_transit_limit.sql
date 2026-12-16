@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_LIMIT: read-only projection of apac transit limit for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.TRANSIT_REF,
+         t.APPROVED_FLAG,
+         t.CURRENCY_CODE,
+         t.SETTLEMENT_DATE,
+         t.GROSS_AMOUNT,
+         t.VOYAGE_REF,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_LIMIT TO QNMREAD;

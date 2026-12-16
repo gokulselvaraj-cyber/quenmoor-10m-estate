@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_CARRIER: read-only projection of emea hull carrier for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.HULL_REF,
+         t.CONTACT_EMAIL,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         t.CONTAINER_COUNT,
+         t.UPDATED_TS,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_CARRIER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_CARRIER TO QNMREAD;

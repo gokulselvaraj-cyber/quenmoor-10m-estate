@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_ROUTE: read-only projection of apac offshore route for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.OFFSHORE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.BROKER_REF,
+         t.COUNTRY_CODE,
+         t.PERIL_CODE,
+         t.PRIORITY,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_ROUTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_ROUTE TO QNMREAD;

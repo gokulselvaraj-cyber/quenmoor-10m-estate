@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_DOCUMENT: read-only projection of hull document for the portal and reporting
+CREATE VIEW QNM.V_HULL_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.HULL_REF,
+         t.RATE_PCT,
+         t.SUM_INSURED,
+         t.PRIORITY,
+         t.SETTLEMENT_DATE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_DOCUMENT TO QNMREAD;

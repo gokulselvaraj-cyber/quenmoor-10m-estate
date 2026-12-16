@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_INSPECTION: read-only projection of apac inland inspection for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_INSPECTION AS
+  SELECT t.INSPECTION_NO,
+         t.INLAND_REF,
+         t.EFFECTIVE_DATE,
+         t.TREATY_REF,
+         t.INSURED_NAME,
+         t.VOYAGE_REF,
+         t.STATUS_CODE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_INSPECTION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_INSPECTION TO QNMREAD;

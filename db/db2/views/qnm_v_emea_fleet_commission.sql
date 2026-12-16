@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_COMMISSION: read-only projection of emea fleet commission for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.FLEET_REF,
+         t.GROSS_AMOUNT,
+         t.PRIORITY,
+         t.VESSEL_NAME,
+         t.UPDATED_TS,
+         t.LINE_COUNT,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_COMMISSION t
+   WHERE t.COMMISSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_COMMISSION TO QNMREAD;

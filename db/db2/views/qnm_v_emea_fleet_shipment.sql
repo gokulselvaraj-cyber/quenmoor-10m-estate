@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_SHIPMENT: read-only projection of emea fleet shipment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.FLEET_REF,
+         t.CANCELLED_FLAG,
+         t.REMARKS,
+         t.CONTACT_EMAIL,
+         t.PERIL_CODE,
+         t.RESERVE_AMOUNT,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_SHIPMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_SHIPMENT TO QNMREAD;

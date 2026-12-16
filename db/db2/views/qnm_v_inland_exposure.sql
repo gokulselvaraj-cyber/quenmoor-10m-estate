@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_EXPOSURE: read-only projection of inland exposure for the portal and reporting
+CREATE VIEW QNM.V_INLAND_EXPOSURE AS
+  SELECT t.EXPOSURE_NO,
+         t.INLAND_REF,
+         t.RESERVE_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.SETTLEMENT_DATE,
+         t.EXPIRY_DATE,
+         t.PERIL_CODE,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_EXPOSURE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_EXPOSURE TO QNMREAD;

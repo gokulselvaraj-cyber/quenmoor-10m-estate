@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_AUDIT: read-only projection of emea marine audit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.MARINE_REF,
+         t.INSURED_NAME,
+         t.QUANTITY,
+         t.RESERVE_AMOUNT,
+         t.CARGO_CLASS,
+         t.GROSS_WEIGHT_KG,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_AUDIT t
+   WHERE t.AUDIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_AUDIT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_COVERAGE: read-only projection of apac broker coverage for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.BROKER_REF,
+         t.UPDATED_TS,
+         t.CREATED_TS,
+         t.CARGO_CLASS,
+         t.CURRENCY_CODE,
+         t.SURVEYOR_REF,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_COVERAGE TO QNMREAD;

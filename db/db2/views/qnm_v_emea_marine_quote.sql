@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_QUOTE: read-only projection of emea marine quote for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.MARINE_REF,
+         t.GROSS_AMOUNT,
+         t.INSURED_NAME,
+         t.PRIORITY,
+         t.PORT_OF_LOADING,
+         t.CONTAINER_COUNT,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_QUOTE TO QNMREAD;

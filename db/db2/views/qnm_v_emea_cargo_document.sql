@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_DOCUMENT: read-only projection of emea cargo document for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.CARGO_REF,
+         t.CONTACT_EMAIL,
+         t.NET_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.SUM_INSURED,
+         t.CREATED_BY,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_DOCUMENT TO QNMREAD;

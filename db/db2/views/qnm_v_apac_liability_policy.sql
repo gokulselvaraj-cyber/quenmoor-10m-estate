@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_POLICY: read-only projection of apac liability policy for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_POLICY AS
+  SELECT t.POLICY_NO,
+         t.LIABILITY_REF,
+         t.RATE_PCT,
+         t.UPDATED_TS,
+         t.SETTLEMENT_DATE,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_POLICY TO QNMREAD;

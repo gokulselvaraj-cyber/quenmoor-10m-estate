@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_INCIDENT: read-only projection of apac storage incident for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_INCIDENT AS
+  SELECT t.INCIDENT_NO,
+         t.STORAGE_REF,
+         t.GROSS_WEIGHT_KG,
+         t.PRIORITY,
+         t.NET_AMOUNT,
+         t.PERIL_CODE,
+         t.APPROVED_FLAG,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_INCIDENT t
+   WHERE t.INCIDENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_INCIDENT TO QNMREAD;

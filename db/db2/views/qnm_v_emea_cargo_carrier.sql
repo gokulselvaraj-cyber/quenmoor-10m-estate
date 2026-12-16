@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_CARRIER: read-only projection of emea cargo carrier for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.CARGO_REF,
+         t.LINE_COUNT,
+         t.EXPIRY_DATE,
+         t.GROSS_WEIGHT_KG,
+         t.VOYAGE_REF,
+         t.CREATED_TS,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_CARRIER TO QNMREAD;

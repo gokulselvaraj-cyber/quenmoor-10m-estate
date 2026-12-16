@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_CURRENCY: read-only projection of apac fleet currency for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.FLEET_REF,
+         t.GROSS_WEIGHT_KG,
+         t.CANCELLED_FLAG,
+         t.LIEN_FLAG,
+         t.RATE_PCT,
+         t.PERIL_CODE,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_CURRENCY TO QNMREAD;

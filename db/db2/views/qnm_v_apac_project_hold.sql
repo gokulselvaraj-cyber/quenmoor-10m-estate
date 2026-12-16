@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_HOLD: read-only projection of apac project hold for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_HOLD AS
+  SELECT t.HOLD_NO,
+         t.PROJECT_REF,
+         t.CREATED_TS,
+         t.VESSEL_NAME,
+         t.LINE_COUNT,
+         t.CARGO_CLASS,
+         t.SETTLEMENT_DATE,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_HOLD TO QNMREAD;

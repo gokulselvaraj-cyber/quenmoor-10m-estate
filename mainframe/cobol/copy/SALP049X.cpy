@@ -1,0 +1,22 @@
+      * ==================================================================
+      * COPYBOOK : SALP049X - BALTIC PROJECT SALVAGE RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  SALP049X.
+           05  SALP-REC-TYPE        PIC X(2).
+           05  SALP-SALVAGE-NO            PIC X(12).
+           05  SALP-PROJECT-REF           PIC X(16).
+           05  SALP-CONTAINER-COUNT       PIC S9(9) COMP.
+           05  SALP-SURVEYOR-REF          PIC X(12).
+           05  SALP-CONTACT-EMAIL         PIC X(80).
+           05  SALP-EFFECTIVE-DATE        PIC 9(8).
+           05  SALP-EFFECTIVE-DATE-R REDEFINES SALP-EFFECTIVE-DATE.
+               10  SALP-YYYY  PIC 9(4).
+               10  SALP-MM    PIC 99.
+               10  SALP-DD    PIC 99.
+           05  SALP-RESERVE-AMOUNT        PIC S9(11)V99 COMP-3.
+           05  SALP-CURRENCY-CODE         PIC X(3).
+           05  SALP-VESSEL-NAME           PIC X(40).
+           05  SALP-COUNTRY-CODE          PIC X(2).
+           05  SALP-TAX-AMOUNT            PIC S9(11)V99 COMP-3.
+           05  SALP-FILLER          PIC X(37).

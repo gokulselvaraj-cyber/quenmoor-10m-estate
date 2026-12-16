@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_BINDER: read-only projection of apac cargo binder for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_BINDER AS
+  SELECT t.BINDER_NO,
+         t.CARGO_REF,
+         t.CREATED_BY,
+         t.CONTACT_EMAIL,
+         t.QUANTITY,
+         t.GROSS_AMOUNT,
+         t.INSURED_NAME,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_BINDER TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_WARRANTY: read-only projection of emea hull warranty for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.HULL_REF,
+         t.VOYAGE_REF,
+         t.PERIL_CODE,
+         t.PORT_OF_LOADING,
+         t.QUANTITY,
+         t.SURVEYOR_REF,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_WARRANTY t
+   WHERE t.WARRANTY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_WARRANTY TO QNMREAD;

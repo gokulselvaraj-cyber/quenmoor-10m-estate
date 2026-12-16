@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_RENEWAL: read-only projection of broker renewal for the portal and reporting
+CREATE VIEW QNM.V_BROKER_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.BROKER_REF,
+         t.COUNTRY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PERIL_CODE,
+         t.REMARKS,
+         t.GROSS_AMOUNT,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_RENEWAL TO QNMREAD;

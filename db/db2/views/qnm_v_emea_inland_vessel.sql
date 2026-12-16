@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_VESSEL: read-only projection of emea inland vessel for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_VESSEL AS
+  SELECT t.VESSEL_NO,
+         t.INLAND_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.VOYAGE_REF,
+         t.INSURED_NAME,
+         t.TAX_AMOUNT,
+         t.RATE_PCT,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_VESSEL t
+   WHERE t.VESSEL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_VESSEL TO QNMREAD;

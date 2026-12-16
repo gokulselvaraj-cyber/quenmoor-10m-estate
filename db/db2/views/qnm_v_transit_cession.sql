@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_CESSION: read-only projection of transit cession for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_CESSION AS
+  SELECT t.CESSION_NO,
+         t.TRANSIT_REF,
+         t.CARGO_CLASS,
+         t.LIEN_FLAG,
+         t.CREATED_TS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.NET_AMOUNT,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_CESSION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_SHIPMENT: read-only projection of emea inland shipment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.INLAND_REF,
+         t.TAX_AMOUNT,
+         t.VESSEL_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         t.TREATY_REF,
+         t.EFFECTIVE_DATE,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_SHIPMENT t
+   WHERE t.SHIPMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_SHIPMENT TO QNMREAD;

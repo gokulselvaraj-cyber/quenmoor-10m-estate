@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_CLAIM: read-only projection of reinsurance claim for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_CLAIM AS
+  SELECT t.CLAIM_NO,
+         t.REINSURANCE_REF,
+         t.EXPIRY_DATE,
+         t.CARGO_CLASS,
+         t.SETTLEMENT_DATE,
+         t.TAX_AMOUNT,
+         t.LIEN_FLAG,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_CLAIM t
+   WHERE t.CLAIM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_CLAIM TO QNMREAD;

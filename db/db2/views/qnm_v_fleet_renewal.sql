@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_RENEWAL: read-only projection of fleet renewal for the portal and reporting
+CREATE VIEW QNM.V_FLEET_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.FLEET_REF,
+         t.CURRENCY_CODE,
+         t.CONTAINER_COUNT,
+         t.EFFECTIVE_DATE,
+         t.GROSS_AMOUNT,
+         t.EXPIRY_DATE,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_RENEWAL TO QNMREAD;

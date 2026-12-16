@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_CARRIER: read-only projection of apac marine carrier for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_CARRIER AS
+  SELECT t.CARRIER_NO,
+         t.MARINE_REF,
+         t.LIEN_FLAG,
+         t.RATE_PCT,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.UPDATED_TS,
+         t.PORT_OF_LOADING,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_CARRIER t
+   WHERE t.CARRIER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_CARRIER TO QNMREAD;

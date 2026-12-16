@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_MANIFEST: read-only projection of transit manifest for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.TRANSIT_REF,
+         t.EXPIRY_DATE,
+         t.PRIORITY,
+         t.CONTAINER_COUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CARGO_CLASS,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_MANIFEST t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_MANIFEST TO QNMREAD;

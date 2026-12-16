@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_CESSION: read-only projection of apac offshore cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_CESSION AS
+  SELECT t.CESSION_NO,
+         t.OFFSHORE_REF,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         t.QUANTITY,
+         t.VESSEL_NAME,
+         t.CANCELLED_FLAG,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_CESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_CESSION TO QNMREAD;

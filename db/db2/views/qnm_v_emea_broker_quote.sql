@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_QUOTE: read-only projection of emea broker quote for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.BROKER_REF,
+         t.STATUS_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.NET_AMOUNT,
+         t.UPDATED_TS,
+         t.PERIL_CODE,
+         t.INSURED_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_QUOTE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_INSTALMENT: read-only projection of emea storage instalment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.STORAGE_REF,
+         t.CANCELLED_FLAG,
+         t.SUM_INSURED,
+         t.PRIORITY,
+         t.VESSEL_NAME,
+         t.CREATED_BY,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_INSTALMENT TO QNMREAD;

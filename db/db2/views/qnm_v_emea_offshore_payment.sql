@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_PAYMENT: read-only projection of emea offshore payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.OFFSHORE_REF,
+         t.LINE_COUNT,
+         t.UPDATED_TS,
+         t.PORT_OF_LOADING,
+         t.PRIORITY,
+         t.GROSS_AMOUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_PAYMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_PAYMENT TO QNMREAD;

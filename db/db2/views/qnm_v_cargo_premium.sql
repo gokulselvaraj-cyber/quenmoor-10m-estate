@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_PREMIUM: read-only projection of cargo premium for the portal and reporting
+CREATE VIEW QNM.V_CARGO_PREMIUM AS
+  SELECT t.PREMIUM_NO,
+         t.CARGO_REF,
+         t.CREATED_TS,
+         t.PRIORITY,
+         t.LINE_COUNT,
+         t.PORT_OF_DISCHARGE,
+         t.QUANTITY,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_PREMIUM t
+   WHERE t.PREMIUM_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_PREMIUM TO QNMREAD;

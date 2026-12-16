@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_DEPOT: read-only projection of apac transit depot for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.TRANSIT_REF,
+         t.VOYAGE_REF,
+         t.COUNTRY_CODE,
+         t.EFFECTIVE_DATE,
+         t.PORT_OF_LOADING,
+         t.UPDATED_TS,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_DEPOT t
+   WHERE t.DEPOT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_DEPOT TO QNMREAD;

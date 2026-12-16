@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_OFFSHORE_RATE: read-only projection of apac offshore rate for the portal and reporting
+CREATE VIEW QNM.V_APAC_OFFSHORE_RATE AS
+  SELECT t.RATE_NO,
+         t.OFFSHORE_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.QUANTITY,
+         t.PRIORITY,
+         t.TREATY_REF,
+         t.SURVEYOR_REF,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_OFFSHORE_RATE t
+   WHERE t.RATE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_OFFSHORE_RATE TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_SALVAGE: read-only projection of emea fleet salvage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.FLEET_REF,
+         t.RESERVE_AMOUNT,
+         t.CARGO_CLASS,
+         t.VOYAGE_REF,
+         t.QUANTITY,
+         t.LINE_COUNT,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_SALVAGE TO QNMREAD;

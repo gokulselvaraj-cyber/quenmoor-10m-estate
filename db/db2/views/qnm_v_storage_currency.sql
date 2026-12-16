@@ -1,0 +1,16 @@
+-- View QNM.V_STORAGE_CURRENCY: read-only projection of storage currency for the portal and reporting
+CREATE VIEW QNM.V_STORAGE_CURRENCY AS
+  SELECT t.CURRENCY_NO,
+         t.STORAGE_REF,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.CONTACT_EMAIL,
+         t.CREATED_TS,
+         t.SURVEYOR_REF,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.STORAGE_CURRENCY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_STORAGE_CURRENCY TO QNMREAD;

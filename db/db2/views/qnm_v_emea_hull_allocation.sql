@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_ALLOCATION: read-only projection of emea hull allocation for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.HULL_REF,
+         t.CREATED_BY,
+         t.COUNTRY_CODE,
+         t.STATUS_CODE,
+         t.CARGO_CLASS,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_ALLOCATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_ALLOCATION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_LINESLIP: read-only projection of liability lineslip for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.LIABILITY_REF,
+         t.INSURED_NAME,
+         t.STATUS_CODE,
+         t.COUNTRY_CODE,
+         t.PERIL_CODE,
+         t.RATE_PCT,
+         t.CARGO_CLASS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_LINESLIP TO QNMREAD;

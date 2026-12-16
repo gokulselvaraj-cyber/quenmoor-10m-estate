@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_PORT: read-only projection of emea storage port for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_PORT AS
+  SELECT t.PORT_NO,
+         t.STORAGE_REF,
+         t.CREATED_TS,
+         t.SETTLEMENT_DATE,
+         t.RESERVE_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.TAX_AMOUNT,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_PORT t
+   WHERE t.PORT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_PORT TO QNMREAD;

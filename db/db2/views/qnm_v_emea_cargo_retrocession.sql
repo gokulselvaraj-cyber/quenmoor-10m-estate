@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_RETROCESSION: read-only projection of emea cargo retrocession for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_RETROCESSION AS
+  SELECT t.RETROCESSION_NO,
+         t.CARGO_REF,
+         t.QUANTITY,
+         t.GROSS_AMOUNT,
+         t.APPROVED_FLAG,
+         t.CANCELLED_FLAG,
+         t.NET_AMOUNT,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_RETROCESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_RETROCESSION TO QNMREAD;

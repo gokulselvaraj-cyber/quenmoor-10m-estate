@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_JOURNAL: read-only projection of offshore journal for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_JOURNAL AS
+  SELECT t.JOURNAL_NO,
+         t.OFFSHORE_REF,
+         t.RATE_PCT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.EXPIRY_DATE,
+         t.CONTAINER_COUNT,
+         t.EFFECTIVE_DATE,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_JOURNAL t
+   WHERE t.JOURNAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_JOURNAL TO QNMREAD;

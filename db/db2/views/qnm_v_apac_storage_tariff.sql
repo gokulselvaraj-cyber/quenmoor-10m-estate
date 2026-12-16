@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_TARIFF: read-only projection of apac storage tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.STORAGE_REF,
+         t.COUNTRY_CODE,
+         t.CANCELLED_FLAG,
+         t.VOYAGE_REF,
+         t.STATUS_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_TARIFF t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_TARIFF TO QNMREAD;

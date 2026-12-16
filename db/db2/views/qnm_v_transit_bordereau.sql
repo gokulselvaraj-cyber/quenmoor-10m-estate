@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_BORDEREAU: read-only projection of transit bordereau for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.TRANSIT_REF,
+         t.TREATY_REF,
+         t.REMARKS,
+         t.RESERVE_AMOUNT,
+         t.INSURED_NAME,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_BORDEREAU t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_BORDEREAU TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_HOLD: read-only projection of apac broker hold for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_HOLD AS
+  SELECT t.HOLD_NO,
+         t.BROKER_REF,
+         t.GROSS_WEIGHT_KG,
+         t.SETTLEMENT_DATE,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         t.COUNTRY_CODE,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_HOLD t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_HOLD TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_RESERVE: read-only projection of transit reserve for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_RESERVE AS
+  SELECT t.RESERVE_NO,
+         t.TRANSIT_REF,
+         t.COUNTRY_CODE,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         t.CONTAINER_COUNT,
+         t.PERIL_CODE,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_RESERVE t
+   WHERE t.RESERVE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_RESERVE TO QNMREAD;

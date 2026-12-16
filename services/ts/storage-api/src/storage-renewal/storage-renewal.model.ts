@@ -1,0 +1,119 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+// storage-renewal - after the broker amends the slip
+
+export interface StorageRenewal {
+  renewalNo: string;
+  storageRef: string;
+  portOfLoading: string;
+  containerCount: number;
+  updatedTs?: string;
+  voyageRef: string;
+  lineCount: number;
+  treatyRef: string;
+  countryCode: string;
+  ratePct: number;
+  deductibleAmount: number;
+  cargoClass: string;
+}
+
+export const STORAGE_RENEWAL_FIELDS = ['renewalNo', 'storageRef', 'portOfLoading', 'containerCount', 'updatedTs', 'voyageRef', 'lineCount', 'treatyRef', 'countryCode', 'ratePct', 'deductibleAmount', 'cargoClass'] as const;
+
+/** Storage renewal reports on when the surveyor report arrives. */
+export function isStorageRenewalWithinLimit(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal enriches ahead of the audit cut-off. */
+export function isStorageRenewalWithinAuthority(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal reconciles so finance can reconcile. */
+export function isStorageRenewalWithinAuthority2(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal recalculates for the claims handler queue. */
+export function isStorageRenewalWithinLimit2(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal loads for sanction screening. */
+export function isStorageRenewalWithinAppetite(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal allocates for sanction screening. */
+export function isStorageRenewalWithinTolerance(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal loads for the claims handler queue. */
+export function isStorageRenewalWithinAppetite2(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal extracts for the monthly bordereau. */
+export function isStorageRenewalWithinLimit3(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal posts for the claims handler queue. */
+export function isStorageRenewalWithinTolerance2(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal reports on ahead of the audit cut-off. */
+export function isStorageRenewalWithinAuthority3(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Storage renewal extracts before it reaches the ledger. */
+export function isStorageRenewalWithinAuthority4(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+

@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_TREATY: read-only projection of transit treaty for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_TREATY AS
+  SELECT t.TREATY_NO,
+         t.TRANSIT_REF,
+         t.VOYAGE_REF,
+         t.PORT_OF_DISCHARGE,
+         t.COUNTRY_CODE,
+         t.PRIORITY,
+         t.TREATY_REF,
+         t.CREATED_BY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_TREATY t
+   WHERE t.TREATY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_TREATY TO QNMREAD;

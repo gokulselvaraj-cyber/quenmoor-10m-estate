@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_CERTIFICATE: read-only projection of transit certificate for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_CERTIFICATE AS
+  SELECT t.CERTIFICATE_NO,
+         t.TRANSIT_REF,
+         t.STATUS_CODE,
+         t.COUNTRY_CODE,
+         t.SURVEYOR_REF,
+         t.CURRENCY_CODE,
+         t.TAX_AMOUNT,
+         t.TREATY_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_CERTIFICATE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_CERTIFICATE TO QNMREAD;

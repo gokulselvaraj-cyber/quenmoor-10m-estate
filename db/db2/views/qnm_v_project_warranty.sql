@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_WARRANTY: read-only projection of project warranty for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_WARRANTY AS
+  SELECT t.WARRANTY_NO,
+         t.PROJECT_REF,
+         t.CANCELLED_FLAG,
+         t.CREATED_BY,
+         t.PRIORITY,
+         t.RESERVE_AMOUNT,
+         t.STATUS_CODE,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_WARRANTY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_WARRANTY TO QNMREAD;

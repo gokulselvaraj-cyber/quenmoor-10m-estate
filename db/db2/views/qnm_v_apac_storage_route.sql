@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_ROUTE: read-only projection of apac storage route for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_ROUTE AS
+  SELECT t.ROUTE_NO,
+         t.STORAGE_REF,
+         t.CANCELLED_FLAG,
+         t.CONTAINER_COUNT,
+         t.VESSEL_NAME,
+         t.CREATED_BY,
+         t.CURRENCY_CODE,
+         t.SETTLEMENT_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_ROUTE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_ROUTE TO QNMREAD;

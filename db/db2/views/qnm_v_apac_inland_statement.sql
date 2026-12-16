@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_STATEMENT: read-only projection of apac inland statement for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.INLAND_REF,
+         t.PORT_OF_DISCHARGE,
+         t.VESSEL_NAME,
+         t.LIEN_FLAG,
+         t.PRIORITY,
+         t.UPDATED_TS,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_STATEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_STATEMENT TO QNMREAD;

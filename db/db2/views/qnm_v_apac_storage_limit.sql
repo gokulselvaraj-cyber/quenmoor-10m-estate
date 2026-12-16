@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_STORAGE_LIMIT: read-only projection of apac storage limit for the portal and reporting
+CREATE VIEW QNM.V_APAC_STORAGE_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.STORAGE_REF,
+         t.TAX_AMOUNT,
+         t.VOYAGE_REF,
+         t.SUM_INSURED,
+         t.BROKER_REF,
+         t.CANCELLED_FLAG,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_STORAGE_LIMIT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_STORAGE_LIMIT TO QNMREAD;

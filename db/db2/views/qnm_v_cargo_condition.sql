@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_CONDITION: read-only projection of cargo condition for the portal and reporting
+CREATE VIEW QNM.V_CARGO_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.CARGO_REF,
+         t.CONTAINER_COUNT,
+         t.CREATED_TS,
+         t.CREATED_BY,
+         t.SUM_INSURED,
+         t.VOYAGE_REF,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_CONDITION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_PERIL: read-only projection of emea marine peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_PERIL AS
+  SELECT t.PERIL_NO,
+         t.MARINE_REF,
+         t.STATUS_CODE,
+         t.CREATED_BY,
+         t.TAX_AMOUNT,
+         t.EXPIRY_DATE,
+         t.PRIORITY,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_PERIL TO QNMREAD;

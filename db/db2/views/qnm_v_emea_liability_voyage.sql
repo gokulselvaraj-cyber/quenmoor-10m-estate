@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_VOYAGE: read-only projection of emea liability voyage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.LIABILITY_REF,
+         t.APPROVED_FLAG,
+         t.REMARKS,
+         t.CURRENCY_CODE,
+         t.CREATED_BY,
+         t.QUANTITY,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_VOYAGE TO QNMREAD;

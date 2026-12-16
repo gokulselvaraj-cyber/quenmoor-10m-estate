@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_EXCLUSION: read-only projection of marine exclusion for the portal and reporting
+CREATE VIEW QNM.V_MARINE_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.MARINE_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.GROSS_AMOUNT,
+         t.SURVEYOR_REF,
+         t.CURRENCY_CODE,
+         t.CREATED_BY,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_EXCLUSION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_STORAGE_QUOTE: read-only projection of emea storage quote for the portal and reporting
+CREATE VIEW QNM.V_EMEA_STORAGE_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.STORAGE_REF,
+         t.LINE_COUNT,
+         t.PORT_OF_DISCHARGE,
+         t.GROSS_WEIGHT_KG,
+         t.STATUS_CODE,
+         t.GROSS_AMOUNT,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_STORAGE_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_STORAGE_QUOTE TO QNMREAD;

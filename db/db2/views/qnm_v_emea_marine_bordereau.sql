@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_BORDEREAU: read-only projection of emea marine bordereau for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.MARINE_REF,
+         t.RATE_PCT,
+         t.PERIL_CODE,
+         t.PRIORITY,
+         t.SURVEYOR_REF,
+         t.TREATY_REF,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_BORDEREAU t
+   WHERE t.BORDEREAU_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_BORDEREAU TO QNMREAD;

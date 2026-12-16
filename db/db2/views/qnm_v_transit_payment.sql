@@ -1,0 +1,16 @@
+-- View QNM.V_TRANSIT_PAYMENT: read-only projection of transit payment for the portal and reporting
+CREATE VIEW QNM.V_TRANSIT_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.TRANSIT_REF,
+         t.BROKER_REF,
+         t.RESERVE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_BY,
+         t.VOYAGE_REF,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.TRANSIT_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_TRANSIT_PAYMENT TO QNMREAD;

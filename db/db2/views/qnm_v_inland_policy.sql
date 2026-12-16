@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_POLICY: read-only projection of inland policy for the portal and reporting
+CREATE VIEW QNM.V_INLAND_POLICY AS
+  SELECT t.POLICY_NO,
+         t.INLAND_REF,
+         t.PERIL_CODE,
+         t.TREATY_REF,
+         t.CREATED_BY,
+         t.SURVEYOR_REF,
+         t.QUANTITY,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_INLAND_POLICY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_BINDER: read-only projection of emea liability binder for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_BINDER AS
+  SELECT t.BINDER_NO,
+         t.LIABILITY_REF,
+         t.UPDATED_TS,
+         t.RATE_PCT,
+         t.PORT_OF_LOADING,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_BINDER t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_BINDER TO QNMREAD;

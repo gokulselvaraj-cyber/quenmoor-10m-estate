@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_EXCESS: read-only projection of emea offshore excess for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_EXCESS AS
+  SELECT t.EXCESS_NO,
+         t.OFFSHORE_REF,
+         t.REMARKS,
+         t.CONTACT_EMAIL,
+         t.NET_AMOUNT,
+         t.COUNTRY_CODE,
+         t.LIEN_FLAG,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_EXCESS t
+   WHERE t.EXCESS_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_EXCESS TO QNMREAD;

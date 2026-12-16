@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_RENEWAL: read-only projection of cargo renewal for the portal and reporting
+CREATE VIEW QNM.V_CARGO_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.CARGO_REF,
+         t.SURVEYOR_REF,
+         t.LINE_COUNT,
+         t.GROSS_AMOUNT,
+         t.CONTAINER_COUNT,
+         t.CARGO_CLASS,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_RENEWAL TO QNMREAD;

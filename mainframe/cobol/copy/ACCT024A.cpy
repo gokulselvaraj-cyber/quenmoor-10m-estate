@@ -1,0 +1,21 @@
+      * ==================================================================
+      * COPYBOOK : ACCT024A - AMER TRANSIT ACCUMULATION RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  ACCT024A.
+           05  ACCT-REC-TYPE        PIC X(2).
+           05  ACCT-ACCUMULATION-NO       PIC X(12).
+           05  ACCT-TRANSIT-REF           PIC X(12).
+           05  ACCT-SURVEYOR-REF          PIC X(12).
+           05  ACCT-TREATY-REF            PIC X(12).
+           05  ACCT-STATUS-CODE           PIC X(3).
+           05  ACCT-CREATED-TS            PIC X(26).
+           05  ACCT-CONTACT-EMAIL         PIC X(80).
+           05  ACCT-BROKER-REF            PIC X(14).
+           05  ACCT-EFFECTIVE-DATE        PIC 9(8).
+           05  ACCT-EFFECTIVE-DATE-R REDEFINES ACCT-EFFECTIVE-DATE.
+               10  ACCT-YYYY  PIC 9(4).
+               10  ACCT-MM    PIC 99.
+               10  ACCT-DD    PIC 99.
+           05  ACCT-DEDUCTIBLE-AMOUNT     PIC S9(11)V99 COMP-3.
+           05  ACCT-FILLER          PIC X(26).

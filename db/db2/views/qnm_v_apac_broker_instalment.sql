@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_INSTALMENT: read-only projection of apac broker instalment for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_BY,
+         t.CANCELLED_FLAG,
+         t.RATE_PCT,
+         t.EXPIRY_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_INSTALMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_INSTALMENT TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_POLICY: read-only projection of apac broker policy for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_POLICY AS
+  SELECT t.POLICY_NO,
+         t.BROKER_REF,
+         t.SETTLEMENT_DATE,
+         t.INSURED_NAME,
+         t.RATE_PCT,
+         t.RESERVE_AMOUNT,
+         t.SUM_INSURED,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_POLICY TO QNMREAD;

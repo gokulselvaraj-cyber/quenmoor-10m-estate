@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_CERTIFICATE: read-only projection of broker certificate for the portal and reporting
+CREATE VIEW QNM.V_BROKER_CERTIFICATE AS
+  SELECT t.CERTIFICATE_NO,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.REMARKS,
+         t.EXPIRY_DATE,
+         t.VOYAGE_REF,
+         t.LIEN_FLAG,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_CERTIFICATE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_CERTIFICATE TO QNMREAD;

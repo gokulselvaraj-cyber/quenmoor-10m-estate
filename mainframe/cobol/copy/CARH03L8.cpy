@@ -1,0 +1,22 @@
+      * ==================================================================
+      * COPYBOOK : CARH03L8 - GULF HULL CARRIER RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  CARH03L8.
+           05  CARH-REC-TYPE        PIC X(2).
+           05  CARH-CARRIER-NO            PIC X(12).
+           05  CARH-HULL-REF              PIC X(16).
+           05  CARH-SETTLEMENT-DATE       PIC 9(8).
+           05  CARH-SETTLEMENT-DATE-R REDEFINES CARH-SETTLEMENT-DATE.
+               10  CARH-YYYY  PIC 9(4).
+               10  CARH-MM    PIC 99.
+               10  CARH-DD    PIC 99.
+           05  CARH-PERIL-CODE            PIC X(4).
+           05  CARH-LINE-COUNT            PIC S9(9) COMP.
+           05  CARH-CANCELLED-FLAG        PIC X.
+           05  CARH-TREATY-REF            PIC X(12).
+           05  CARH-QUANTITY              PIC S9(9) COMP.
+           05  CARH-CARGO-CLASS           PIC X(4).
+           05  CARH-BROKER-REF            PIC X(14).
+           05  CARH-PRIORITY              PIC S9(9) COMP.
+           05  CARH-FILLER          PIC X(36).

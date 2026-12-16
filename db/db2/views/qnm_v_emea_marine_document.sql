@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_DOCUMENT: read-only projection of emea marine document for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_DOCUMENT AS
+  SELECT t.DOCUMENT_NO,
+         t.MARINE_REF,
+         t.UPDATED_TS,
+         t.LIEN_FLAG,
+         t.CARGO_CLASS,
+         t.QUANTITY,
+         t.SETTLEMENT_DATE,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_DOCUMENT t
+   WHERE t.DOCUMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_DOCUMENT TO QNMREAD;

@@ -1,0 +1,132 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
+<%-- broker-settlement-list: broker settlement so finance can reconcile --%>
+<jsp:include page="/WEB-INF/jspf/header.jspf">
+    <jsp:param name="title" value="Broker Settlement" />
+</jsp:include>
+<div class="qnm-page qnm-broker-settlement">
+  <h1>Broker Settlement</h1>
+  <table class="qnm-grid">
+    <thead><tr>
+      <th>Settlement no</th>
+      <th>Broker ref</th>
+      <th>Peril code</th>
+      <th>Quantity</th>
+      <th>Reserve amount</th>
+      <th>Lien flag</th>
+      <th>Remarks</th>
+    </tr></thead>
+    <tbody>
+      <c:forEach var="row" items="${brokerSettlementList}" varStatus="st">
+        <tr class="${st.index % 2 == 0 ? 'even' : 'odd'}">
+          <td><c:out value="${row.settlementNo}" /></td>
+          <td><c:out value="${row.brokerRef}" /></td>
+          <td><c:out value="${row.perilCode}" /></td>
+          <td><c:out value="${row.quantity}" /></td>
+          <td class="num"><fmt:formatNumber value="${row.reserveAmount}" type="currency" currencySymbol="" /></td>
+          <td><c:out value="${row.lienFlag}" /></td>
+          <td><c:out value="${row.remarks}" /></td>
+        </tr>
+      </c:forEach>
+    </tbody>
+  </table>
+  <div class="qnm-field">
+    <label for="remarks">Remarks</label>
+    <input type="text" id="remarks" name="remarks" value="${fn:escapeXml(brokerSettlement.remarks)}" />
+    <span class="hint"><fmt:message key="hint.remarks" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${brokerSettlement.quantity == 'C'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${brokerSettlement.quantity}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${brokerSettlement.voyageRef gt 100000}">
+    <div class="qnm-alert qnm-alert-refer">
+      <fmt:message key="broker-settlement.voyage-ref.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="quantity">Quantity</label>
+    <input type="text" id="quantity" name="quantity" value="${fn:escapeXml(brokerSettlement.quantity)}" />
+    <span class="hint"><fmt:message key="hint.quantity" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${brokerSettlement.remarks == 'C'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${brokerSettlement.remarks}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:choose>
+    <c:when test="${brokerSettlement.brokerRef == 'R'}">
+      <span class="badge badge-ok">New</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${brokerSettlement.brokerRef}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:choose>
+    <c:when test="${brokerSettlement.settlementNo == 'C'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${brokerSettlement.settlementNo}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:choose>
+    <c:when test="${brokerSettlement.settlementNo == 'N'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${brokerSettlement.settlementNo}</span>
+    </c:otherwise>
+  </c:choose>
+  <div class="qnm-field">
+    <label for="remarks">Remarks</label>
+    <input type="text" id="remarks" name="remarks" value="${fn:escapeXml(brokerSettlement.remarks)}" />
+    <span class="hint"><fmt:message key="hint.remarks" /></span>
+  </div>
+  <c:if test="${brokerSettlement.quantity gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="broker-settlement.quantity.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="portOfLoading">Port of loading</label>
+    <input type="text" id="portOfLoading" name="portOfLoading" value="${fn:escapeXml(brokerSettlement.portOfLoading)}" />
+    <span class="hint"><fmt:message key="hint.port-of-loading" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${brokerSettlement.cancelledFlag == 'N'}">
+      <span class="badge badge-ok">Referred</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${brokerSettlement.cancelledFlag}</span>
+    </c:otherwise>
+  </c:choose>
+  <c:if test="${brokerSettlement.perilCode gt 100000}">
+    <div class="qnm-alert qnm-alert-warn">
+      <fmt:message key="broker-settlement.peril-code.notice" />
+    </div>
+  </c:if>
+  <div class="qnm-field">
+    <label for="cancelledFlag">Cancelled flag</label>
+    <input type="text" id="cancelledFlag" name="cancelledFlag" value="${fn:escapeXml(brokerSettlement.cancelledFlag)}" />
+    <span class="hint"><fmt:message key="hint.cancelled-flag" /></span>
+  </div>
+  <c:choose>
+    <c:when test="${brokerSettlement.settlementNo == 'N'}">
+      <span class="badge badge-ok">Closed</span>
+    </c:when>
+    <c:otherwise>
+      <span class="badge">${brokerSettlement.settlementNo}</span>
+    </c:otherwise>
+  </c:choose>
+</div>
+<jsp:include page="/WEB-INF/jspf/footer.jspf" />

@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_STATEMENT: read-only projection of cargo statement for the portal and reporting
+CREATE VIEW QNM.V_CARGO_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.CARGO_REF,
+         t.LIEN_FLAG,
+         t.COUNTRY_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.CREATED_TS,
+         t.QUANTITY,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_STATEMENT t
+   WHERE t.STATEMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_STATEMENT TO QNMREAD;

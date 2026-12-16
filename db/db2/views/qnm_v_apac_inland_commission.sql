@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_COMMISSION: read-only projection of apac inland commission for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_COMMISSION AS
+  SELECT t.COMMISSION_NO,
+         t.INLAND_REF,
+         t.SUM_INSURED,
+         t.COUNTRY_CODE,
+         t.SETTLEMENT_DATE,
+         t.CREATED_BY,
+         t.QUANTITY,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_COMMISSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_COMMISSION TO QNMREAD;

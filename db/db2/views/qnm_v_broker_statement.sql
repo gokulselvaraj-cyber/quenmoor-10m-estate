@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_STATEMENT: read-only projection of broker statement for the portal and reporting
+CREATE VIEW QNM.V_BROKER_STATEMENT AS
+  SELECT t.STATEMENT_NO,
+         t.BROKER_REF,
+         t.EFFECTIVE_DATE,
+         t.RATE_PCT,
+         t.TREATY_REF,
+         t.GROSS_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_STATEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_STATEMENT TO QNMREAD;

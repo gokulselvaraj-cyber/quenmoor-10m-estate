@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_CESSION: read-only projection of emea hull cession for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_CESSION AS
+  SELECT t.CESSION_NO,
+         t.HULL_REF,
+         t.CURRENCY_CODE,
+         t.DEDUCTIBLE_AMOUNT,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.RESERVE_AMOUNT,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_CESSION TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_OFFSHORE_INVOICE: read-only projection of offshore invoice for the portal and reporting
+CREATE VIEW QNM.V_OFFSHORE_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.OFFSHORE_REF,
+         t.VOYAGE_REF,
+         t.SURVEYOR_REF,
+         t.PRIORITY,
+         t.CONTAINER_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.OFFSHORE_INVOICE t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_OFFSHORE_INVOICE TO QNMREAD;

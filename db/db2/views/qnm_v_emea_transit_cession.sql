@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_CESSION: read-only projection of emea transit cession for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_CESSION AS
+  SELECT t.CESSION_NO,
+         t.TRANSIT_REF,
+         t.CREATED_BY,
+         t.VESSEL_NAME,
+         t.REMARKS,
+         t.CREATED_TS,
+         t.CONTACT_EMAIL,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_CESSION TO QNMREAD;

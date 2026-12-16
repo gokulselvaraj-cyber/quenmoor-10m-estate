@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_CESSION: read-only projection of emea fleet cession for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_CESSION AS
+  SELECT t.CESSION_NO,
+         t.FLEET_REF,
+         t.SURVEYOR_REF,
+         t.CREATED_BY,
+         t.RESERVE_AMOUNT,
+         t.NET_AMOUNT,
+         t.CREATED_TS,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_CESSION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_CESSION TO QNMREAD;

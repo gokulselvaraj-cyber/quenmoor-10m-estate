@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_INLAND_LINESLIP: read-only projection of emea inland lineslip for the portal and reporting
+CREATE VIEW QNM.V_EMEA_INLAND_LINESLIP AS
+  SELECT t.LINESLIP_NO,
+         t.INLAND_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CONTACT_EMAIL,
+         t.TAX_AMOUNT,
+         t.LIEN_FLAG,
+         t.VOYAGE_REF,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_INLAND_LINESLIP t
+   WHERE t.LINESLIP_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_INLAND_LINESLIP TO QNMREAD;

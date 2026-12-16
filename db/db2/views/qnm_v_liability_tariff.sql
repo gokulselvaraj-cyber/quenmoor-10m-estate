@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_TARIFF: read-only projection of liability tariff for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.LIABILITY_REF,
+         t.LIEN_FLAG,
+         t.PORT_OF_DISCHARGE,
+         t.CONTAINER_COUNT,
+         t.BROKER_REF,
+         t.VESSEL_NAME,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_TARIFF TO QNMREAD;

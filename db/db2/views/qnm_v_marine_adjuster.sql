@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_ADJUSTER: read-only projection of marine adjuster for the portal and reporting
+CREATE VIEW QNM.V_MARINE_ADJUSTER AS
+  SELECT t.ADJUSTER_NO,
+         t.MARINE_REF,
+         t.CONTAINER_COUNT,
+         t.CREATED_TS,
+         t.TREATY_REF,
+         t.SURVEYOR_REF,
+         t.RESERVE_AMOUNT,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_ADJUSTER t
+   WHERE t.ADJUSTER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_ADJUSTER TO QNMREAD;

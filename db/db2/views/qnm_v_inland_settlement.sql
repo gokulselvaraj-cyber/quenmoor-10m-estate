@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_SETTLEMENT: read-only projection of inland settlement for the portal and reporting
+CREATE VIEW QNM.V_INLAND_SETTLEMENT AS
+  SELECT t.SETTLEMENT_NO,
+         t.INLAND_REF,
+         t.CANCELLED_FLAG,
+         t.LIEN_FLAG,
+         t.EFFECTIVE_DATE,
+         t.CREATED_BY,
+         t.CONTAINER_COUNT,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_SETTLEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_SETTLEMENT TO QNMREAD;

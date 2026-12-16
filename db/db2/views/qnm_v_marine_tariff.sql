@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_TARIFF: read-only projection of marine tariff for the portal and reporting
+CREATE VIEW QNM.V_MARINE_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.MARINE_REF,
+         t.GROSS_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.NET_AMOUNT,
+         t.RATE_PCT,
+         t.CREATED_BY,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_TARIFF TO QNMREAD;

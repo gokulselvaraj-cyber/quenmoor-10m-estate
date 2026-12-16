@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_BORDEREAU: read-only projection of fleet bordereau for the portal and reporting
+CREATE VIEW QNM.V_FLEET_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.FLEET_REF,
+         t.PERIL_CODE,
+         t.CONTACT_EMAIL,
+         t.PRIORITY,
+         t.GROSS_WEIGHT_KG,
+         t.STATUS_CODE,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_BORDEREAU t
+   WHERE t.BORDEREAU_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_BORDEREAU TO QNMREAD;

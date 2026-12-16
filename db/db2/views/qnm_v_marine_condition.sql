@@ -1,0 +1,16 @@
+-- View QNM.V_MARINE_CONDITION: read-only projection of marine condition for the portal and reporting
+CREATE VIEW QNM.V_MARINE_CONDITION AS
+  SELECT t.CONDITION_NO,
+         t.MARINE_REF,
+         t.QUANTITY,
+         t.VOYAGE_REF,
+         t.RESERVE_AMOUNT,
+         t.TAX_AMOUNT,
+         t.PERIL_CODE,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.MARINE_CONDITION t
+   WHERE t.CONDITION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_MARINE_CONDITION TO QNMREAD;

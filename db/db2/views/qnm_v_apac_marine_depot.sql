@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_MARINE_DEPOT: read-only projection of apac marine depot for the portal and reporting
+CREATE VIEW QNM.V_APAC_MARINE_DEPOT AS
+  SELECT t.DEPOT_NO,
+         t.MARINE_REF,
+         t.RESERVE_AMOUNT,
+         t.LINE_COUNT,
+         t.CANCELLED_FLAG,
+         t.PRIORITY,
+         t.NET_AMOUNT,
+         t.CURRENCY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_MARINE_DEPOT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_MARINE_DEPOT TO QNMREAD;

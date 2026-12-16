@@ -1,0 +1,16 @@
+-- View QNM.V_HULL_EXCLUSION: read-only projection of hull exclusion for the portal and reporting
+CREATE VIEW QNM.V_HULL_EXCLUSION AS
+  SELECT t.EXCLUSION_NO,
+         t.HULL_REF,
+         t.EFFECTIVE_DATE,
+         t.LIEN_FLAG,
+         t.TAX_AMOUNT,
+         t.CREATED_BY,
+         t.DEDUCTIBLE_AMOUNT,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.HULL_EXCLUSION t
+   WHERE t.EXCLUSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_HULL_EXCLUSION TO QNMREAD;

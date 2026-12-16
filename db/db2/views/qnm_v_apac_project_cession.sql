@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_CESSION: read-only projection of apac project cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_CESSION AS
+  SELECT t.CESSION_NO,
+         t.PROJECT_REF,
+         t.QUANTITY,
+         t.PERIL_CODE,
+         t.CURRENCY_CODE,
+         t.VESSEL_NAME,
+         t.DEDUCTIBLE_AMOUNT,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_CESSION TO QNMREAD;

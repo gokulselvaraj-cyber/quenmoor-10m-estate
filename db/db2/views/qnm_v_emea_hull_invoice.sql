@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_HULL_INVOICE: read-only projection of emea hull invoice for the portal and reporting
+CREATE VIEW QNM.V_EMEA_HULL_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.HULL_REF,
+         t.SURVEYOR_REF,
+         t.VOYAGE_REF,
+         t.TREATY_REF,
+         t.PORT_OF_LOADING,
+         t.APPROVED_FLAG,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_HULL_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_HULL_INVOICE TO QNMREAD;

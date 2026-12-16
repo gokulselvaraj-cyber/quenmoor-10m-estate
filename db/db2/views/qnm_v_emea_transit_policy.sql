@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_TRANSIT_POLICY: read-only projection of emea transit policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_TRANSIT_POLICY AS
+  SELECT t.POLICY_NO,
+         t.TRANSIT_REF,
+         t.BROKER_REF,
+         t.CARGO_CLASS,
+         t.LINE_COUNT,
+         t.GROSS_AMOUNT,
+         t.VESSEL_NAME,
+         t.EFFECTIVE_DATE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_TRANSIT_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_TRANSIT_POLICY TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_REINSURANCE_HOLD: read-only projection of reinsurance hold for the portal and reporting
+CREATE VIEW QNM.V_REINSURANCE_HOLD AS
+  SELECT t.HOLD_NO,
+         t.REINSURANCE_REF,
+         t.CARGO_CLASS,
+         t.COUNTRY_CODE,
+         t.GROSS_AMOUNT,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.REINSURANCE_HOLD t
+   WHERE t.HOLD_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_REINSURANCE_HOLD TO QNMREAD;

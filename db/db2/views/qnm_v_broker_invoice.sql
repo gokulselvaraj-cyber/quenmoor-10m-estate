@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_INVOICE: read-only projection of broker invoice for the portal and reporting
+CREATE VIEW QNM.V_BROKER_INVOICE AS
+  SELECT t.INVOICE_NO,
+         t.BROKER_REF,
+         t.UPDATED_TS,
+         t.EFFECTIVE_DATE,
+         t.PRIORITY,
+         t.CURRENCY_CODE,
+         t.GROSS_AMOUNT,
+         t.LIEN_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_INVOICE t
+   WHERE t.INVOICE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_BROKER_INVOICE TO QNMREAD;

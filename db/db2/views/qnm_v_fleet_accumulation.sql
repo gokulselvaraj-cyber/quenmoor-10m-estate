@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_ACCUMULATION: read-only projection of fleet accumulation for the portal and reporting
+CREATE VIEW QNM.V_FLEET_ACCUMULATION AS
+  SELECT t.ACCUMULATION_NO,
+         t.FLEET_REF,
+         t.LINE_COUNT,
+         t.VOYAGE_REF,
+         t.CREATED_TS,
+         t.QUANTITY,
+         t.PERIL_CODE,
+         t.COUNTRY_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_ACCUMULATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_FLEET_ACCUMULATION TO QNMREAD;

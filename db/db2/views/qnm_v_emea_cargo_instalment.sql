@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_INSTALMENT: read-only projection of emea cargo instalment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_INSTALMENT AS
+  SELECT t.INSTALMENT_NO,
+         t.CARGO_REF,
+         t.LIEN_FLAG,
+         t.TREATY_REF,
+         t.NET_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_INSTALMENT t
+   WHERE t.INSTALMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_INSTALMENT TO QNMREAD;

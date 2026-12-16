@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_TARIFF: read-only projection of emea project tariff for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.PROJECT_REF,
+         t.CONTAINER_COUNT,
+         t.NET_AMOUNT,
+         t.SURVEYOR_REF,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.UPDATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_TARIFF TO QNMREAD;

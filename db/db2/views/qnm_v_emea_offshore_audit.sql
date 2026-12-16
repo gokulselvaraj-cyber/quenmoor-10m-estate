@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_OFFSHORE_AUDIT: read-only projection of emea offshore audit for the portal and reporting
+CREATE VIEW QNM.V_EMEA_OFFSHORE_AUDIT AS
+  SELECT t.AUDIT_NO,
+         t.OFFSHORE_REF,
+         t.SUM_INSURED,
+         t.RATE_PCT,
+         t.BROKER_REF,
+         t.SETTLEMENT_DATE,
+         t.LIEN_FLAG,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_OFFSHORE_AUDIT t
+   WHERE t.AUDIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_OFFSHORE_AUDIT TO QNMREAD;

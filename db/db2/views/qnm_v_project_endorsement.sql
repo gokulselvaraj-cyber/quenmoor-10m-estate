@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_ENDORSEMENT: read-only projection of project endorsement for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_ENDORSEMENT AS
+  SELECT t.ENDORSEMENT_NO,
+         t.PROJECT_REF,
+         t.STATUS_CODE,
+         t.UPDATED_TS,
+         t.GROSS_AMOUNT,
+         t.LIEN_FLAG,
+         t.REMARKS,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_ENDORSEMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_PROJECT_ENDORSEMENT TO QNMREAD;

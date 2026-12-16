@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_MARINE_CLAUSE: read-only projection of emea marine clause for the portal and reporting
+CREATE VIEW QNM.V_EMEA_MARINE_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.MARINE_REF,
+         t.VOYAGE_REF,
+         t.RESERVE_AMOUNT,
+         t.LINE_COUNT,
+         t.CURRENCY_CODE,
+         t.PORT_OF_DISCHARGE,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_MARINE_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_MARINE_CLAUSE TO QNMREAD;

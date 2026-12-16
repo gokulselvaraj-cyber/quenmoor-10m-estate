@@ -1,0 +1,16 @@
+-- View QNM.V_CARGO_COVERAGE: read-only projection of cargo coverage for the portal and reporting
+CREATE VIEW QNM.V_CARGO_COVERAGE AS
+  SELECT t.COVERAGE_NO,
+         t.CARGO_REF,
+         t.CONTACT_EMAIL,
+         t.VESSEL_NAME,
+         t.CONTAINER_COUNT,
+         t.LIEN_FLAG,
+         t.INSURED_NAME,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.CARGO_COVERAGE t
+   WHERE t.COVERAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_CARGO_COVERAGE TO QNMREAD;

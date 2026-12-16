@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_PROJECT_SALVAGE: read-only projection of emea project salvage for the portal and reporting
+CREATE VIEW QNM.V_EMEA_PROJECT_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.PROJECT_REF,
+         t.CURRENCY_CODE,
+         t.PERIL_CODE,
+         t.EFFECTIVE_DATE,
+         t.CREATED_BY,
+         t.PORT_OF_LOADING,
+         t.GROSS_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_PROJECT_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_PROJECT_SALVAGE TO QNMREAD;

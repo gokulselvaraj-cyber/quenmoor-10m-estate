@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_HOLD: read-only projection of emea liability hold for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_HOLD AS
+  SELECT t.HOLD_NO,
+         t.LIABILITY_REF,
+         t.CANCELLED_FLAG,
+         t.CONTACT_EMAIL,
+         t.PRIORITY,
+         t.STATUS_CODE,
+         t.TAX_AMOUNT,
+         t.RATE_PCT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_HOLD t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_HOLD TO QNMREAD;

@@ -1,0 +1,16 @@
+-- View QNM.V_BROKER_SURVEYOR: read-only projection of broker surveyor for the portal and reporting
+CREATE VIEW QNM.V_BROKER_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.BROKER_REF,
+         t.GROSS_WEIGHT_KG,
+         t.RATE_PCT,
+         t.COUNTRY_CODE,
+         t.CANCELLED_FLAG,
+         t.TAX_AMOUNT,
+         t.SUM_INSURED,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.BROKER_SURVEYOR t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_BROKER_SURVEYOR TO QNMREAD;

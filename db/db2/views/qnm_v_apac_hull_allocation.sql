@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_HULL_ALLOCATION: read-only projection of apac hull allocation for the portal and reporting
+CREATE VIEW QNM.V_APAC_HULL_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.HULL_REF,
+         t.TAX_AMOUNT,
+         t.CARGO_CLASS,
+         t.CREATED_TS,
+         t.CANCELLED_FLAG,
+         t.GROSS_WEIGHT_KG,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_HULL_ALLOCATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_HULL_ALLOCATION TO QNMREAD;

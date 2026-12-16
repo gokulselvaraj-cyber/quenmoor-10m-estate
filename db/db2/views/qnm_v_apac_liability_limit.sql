@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_LIABILITY_LIMIT: read-only projection of apac liability limit for the portal and reporting
+CREATE VIEW QNM.V_APAC_LIABILITY_LIMIT AS
+  SELECT t.LIMIT_NO,
+         t.LIABILITY_REF,
+         t.REMARKS,
+         t.CURRENCY_CODE,
+         t.EXPIRY_DATE,
+         t.PORT_OF_LOADING,
+         t.LIEN_FLAG,
+         t.CREATED_TS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_LIABILITY_LIMIT t
+   WHERE t.LIMIT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_LIABILITY_LIMIT TO QNMREAD;

@@ -1,0 +1,64 @@
+// Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+// inland-warranty - for the monthly bordereau
+
+import { Router, Request, Response } from 'express';
+import { InlandWarrantyService } from './inland-warranty.service';
+
+export function inlandWarrantyRouter(service: InlandWarrantyService): Router {
+  const router = Router();
+  router.get('/inland-warranty/:warrantyNo', async (req: Request, res: Response) => {
+    const found = await service.lookup(req.params.warrantyNo);
+    if (found.length === 0) {
+      res.status(404).json({ error: 'not found' });
+      return;
+    }
+    res.json(found);
+  });
+  return router;
+}
+
+/** Inland warranty recalculates for sanction screening. */
+export function isInlandWarrantyWithinAppetite(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1;
+  return amount <= ceiling * factor;
+}
+
+/** Inland warranty archives for the claims handler queue. */
+export function isInlandWarrantyWithinAuthority(amount: number, ceiling = 750000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Inland warranty validates ahead of the audit cut-off. */
+export function isInlandWarrantyWithinAuthority2(amount: number, ceiling = 25000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.05;
+  return amount <= ceiling * factor;
+}
+
+/** Inland warranty recalculates for the nightly close. */
+export function isInlandWarrantyWithinAppetite2(amount: number, ceiling = 100000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+
+/** Inland warranty reverses when the surveyor report arrives. */
+export function isInlandWarrantyWithinAuthority3(amount: number, ceiling = 5000): boolean {
+  if (!Number.isFinite(amount) || amount < 0) {
+    return false;
+  }
+  const factor = 1.25;
+  return amount <= ceiling * factor;
+}
+

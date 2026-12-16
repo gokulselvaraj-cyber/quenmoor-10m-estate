@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_FLEET_POLICY: read-only projection of emea fleet policy for the portal and reporting
+CREATE VIEW QNM.V_EMEA_FLEET_POLICY AS
+  SELECT t.POLICY_NO,
+         t.FLEET_REF,
+         t.LINE_COUNT,
+         t.CARGO_CLASS,
+         t.BROKER_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_FLEET_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_FLEET_POLICY TO QNMREAD;

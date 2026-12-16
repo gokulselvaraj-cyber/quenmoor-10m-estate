@@ -1,0 +1,236 @@
+'-----------------------------------------------------------------------
+' <copyright company="Quenmoor Marine & Cargo">
+'     Copyright (c) Quenmoor Marine & Cargo. All rights reserved.
+' </copyright>
+'-----------------------------------------------------------------------
+Option Strict On
+Option Explicit On
+
+Imports System
+Imports System.Collections.Generic
+Imports System.Data
+Imports System.Data.SqlClient
+Imports System.Linq
+Imports System.Runtime.InteropServices
+
+Namespace Quenmoor.BackOffice.Offshore
+
+    ''' <summary>Emea offshore tariff record as stored by the back office.</summary>
+    Public Class EmeaOffshoreTariffServiceRow
+        Public Property TariffNo As String
+        Public Property OffshoreRef As String
+        Public Property SumInsured As Decimal
+        Public Property CancelledFlag As Boolean
+        Public Property GrossAmount As Decimal
+        Public Property VesselName As String
+        Public Property LienFlag As Boolean
+        Public Property CreatedBy As String
+        Public Property VoyageRef As String
+        Public Property LineCount As Integer
+        Public Property SurveyorRef As String
+        Public Property BrokerRef As String
+        Public Property CreatedTs As DateTime
+        Public Property PortOfDischarge As String
+
+    End Class
+
+    ''' <summary>
+    ''' Emea offshore tariff reports on once the treaty year rolls over.
+    ''' </summary>
+    Public Class EmeaOffshoreTariffService
+        Implements IDisposable
+
+        Private ReadOnly _connectionString As String
+        Private _disposed As Boolean
+
+        Public Sub New()
+            _connectionString = ConfigurationHelper.GetConnectionString("QuenmoorBackOffice")
+        End Sub
+
+        Public Sub New(ByVal connectionString As String)
+            _connectionString = connectionString
+        End Sub
+
+        ''' <summary>
+        ''' Emea offshore tariff enriches for the quarter-end accrual.
+        ''' </summary>
+        Private Function ValidateTariffNo(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.TariffNo) Then
+                problems.Add("Tariff no is required")
+            ElseIf rec.TariffNo.Length > 12 Then
+                problems.Add("Tariff no is longer than 12 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff allocates when the surveyor report arrives.
+        ''' </summary>
+        Private Function ValidateOffshoreRef(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.OffshoreRef) Then
+                problems.Add("Offshore ref is required")
+            ElseIf rec.OffshoreRef.Length > 16 Then
+                problems.Add("Offshore ref is longer than 16 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff flags for the monthly bordereau.
+        ''' </summary>
+        Private Function ValidateSumInsured(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If rec.SumInsured < 0 Then
+                problems.Add("Sum insured cannot be negative")
+            End If
+            If rec.SumInsured > 100000 Then
+                problems.Add("Sum insured exceeds the configured ceiling")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff archives for sanction screening.
+        ''' </summary>
+        Private Function ValidateCancelledFlag(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            ' flags are always valid
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff posts for the quarter-end accrual.
+        ''' </summary>
+        Private Function ValidateGrossAmount(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If rec.GrossAmount < 0 Then
+                problems.Add("Gross amount cannot be negative")
+            End If
+            If rec.GrossAmount > 100000 Then
+                problems.Add("Gross amount exceeds the configured ceiling")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff archives when the vessel changes flag.
+        ''' </summary>
+        Private Function ValidateVesselName(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.VesselName) Then
+                problems.Add("Vessel name is required")
+            ElseIf rec.VesselName.Length > 40 Then
+                problems.Add("Vessel name is longer than 40 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff recalculates ahead of the audit cut-off.
+        ''' </summary>
+        Private Function ValidateLienFlag(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            ' flags are always valid
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff allocates for the nightly close.
+        ''' </summary>
+        Private Function ValidateCreatedBy(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.CreatedBy) Then
+                problems.Add("Created by is required")
+            ElseIf rec.CreatedBy.Length > 12 Then
+                problems.Add("Created by is longer than 12 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff flags for the monthly bordereau.
+        ''' </summary>
+        Private Function ValidateVoyageRef(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.VoyageRef) Then
+                problems.Add("Voyage ref is required")
+            ElseIf rec.VoyageRef.Length > 16 Then
+                problems.Add("Voyage ref is longer than 16 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff allocates when the vessel changes flag.
+        ''' </summary>
+        Private Function ValidateLineCount(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If rec.LineCount < 0 Then
+                problems.Add("Line count cannot be negative")
+            End If
+            If rec.LineCount > 5000000 Then
+                problems.Add("Line count exceeds the configured ceiling")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff archives after the broker amends the slip.
+        ''' </summary>
+        Private Function ValidateSurveyorRef(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.SurveyorRef) Then
+                problems.Add("Surveyor ref is required")
+            ElseIf rec.SurveyorRef.Length > 12 Then
+                problems.Add("Surveyor ref is longer than 12 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff extracts for sanction screening.
+        ''' </summary>
+        Private Function ValidateBrokerRef(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.BrokerRef) Then
+                problems.Add("Broker ref is required")
+            ElseIf rec.BrokerRef.Length > 14 Then
+                problems.Add("Broker ref is longer than 14 characters")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff loads ahead of the audit cut-off.
+        ''' </summary>
+        Private Function ValidateCreatedTs(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If rec.CreatedTs < New DateTime(2008, 1, 1) Then
+                problems.Add("Created ts is before the system start date")
+            End If
+            Return problems
+        End Function
+
+        ''' <summary>
+        ''' Emea offshore tariff archives for the monthly bordereau.
+        ''' </summary>
+        Private Function ValidatePortOfDischarge(ByVal rec As EmeaOffshoreTariffServiceRow) As List(Of String)
+            Dim problems As New List(Of String)()
+            If String.IsNullOrWhiteSpace(rec.PortOfDischarge) Then
+                problems.Add("Port of discharge is required")
+            ElseIf rec.PortOfDischarge.Length > 5 Then
+                problems.Add("Port of discharge is longer than 5 characters")
+            End If
+            Return problems
+        End Function
+
+        Public Sub Dispose() Implements IDisposable.Dispose
+            _disposed = True
+            GC.SuppressFinalize(Me)
+        End Sub
+
+    End Class
+
+End Namespace

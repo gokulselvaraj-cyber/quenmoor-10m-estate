@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_MANIFEST: read-only projection of apac broker manifest for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_MANIFEST AS
+  SELECT t.MANIFEST_NO,
+         t.BROKER_REF,
+         t.CONTACT_EMAIL,
+         t.SUM_INSURED,
+         t.CONTAINER_COUNT,
+         t.RATE_PCT,
+         t.VOYAGE_REF,
+         t.NET_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_MANIFEST t
+   WHERE t.MANIFEST_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_MANIFEST TO QNMREAD;

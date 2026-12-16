@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_INLAND_SURVEYOR: read-only projection of apac inland surveyor for the portal and reporting
+CREATE VIEW QNM.V_APAC_INLAND_SURVEYOR AS
+  SELECT t.SURVEYOR_NO,
+         t.INLAND_REF,
+         t.BROKER_REF,
+         t.GROSS_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.EXPIRY_DATE,
+         t.PORT_OF_LOADING,
+         t.PRIORITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_INLAND_SURVEYOR t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_INLAND_SURVEYOR TO QNMREAD;

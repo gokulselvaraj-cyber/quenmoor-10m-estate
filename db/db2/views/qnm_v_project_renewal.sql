@@ -1,0 +1,16 @@
+-- View QNM.V_PROJECT_RENEWAL: read-only projection of project renewal for the portal and reporting
+CREATE VIEW QNM.V_PROJECT_RENEWAL AS
+  SELECT t.RENEWAL_NO,
+         t.PROJECT_REF,
+         t.APPROVED_FLAG,
+         t.GROSS_WEIGHT_KG,
+         t.CONTAINER_COUNT,
+         t.STATUS_CODE,
+         t.RESERVE_AMOUNT,
+         t.CONTACT_EMAIL,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.PROJECT_RENEWAL t
+   WHERE t.RENEWAL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_PROJECT_RENEWAL TO QNMREAD;

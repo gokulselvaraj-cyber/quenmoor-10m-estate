@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_BROKER_BORDEREAU: read-only projection of emea broker bordereau for the portal and reporting
+CREATE VIEW QNM.V_EMEA_BROKER_BORDEREAU AS
+  SELECT t.BORDEREAU_NO,
+         t.BROKER_REF,
+         t.PERIL_CODE,
+         t.SURVEYOR_REF,
+         t.SUM_INSURED,
+         t.LINE_COUNT,
+         t.VOYAGE_REF,
+         t.APPROVED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_BROKER_BORDEREAU t
+   WHERE t.BORDEREAU_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_BROKER_BORDEREAU TO QNMREAD;

@@ -1,0 +1,24 @@
+      * ==================================================================
+      * COPYBOOK : BINL018S - APAC LIABILITY BINDER RECORD
+      * LENGTH   : FIXED, SEE LAYOUT BELOW (EBCDIC)
+      * ==================================================================
+       01  BINL018S.
+           05  BINL-REC-TYPE        PIC X(2).
+           05  BINL-BINDER-NO             PIC X(12).
+           05  BINL-LIABILITY-REF         PIC X(12).
+           05  BINL-COUNTRY-CODE          PIC X(2).
+           05  BINL-EXPIRY-DATE           PIC 9(8).
+           05  BINL-EXPIRY-DATE-R REDEFINES BINL-EXPIRY-DATE.
+               10  BINL-YYYY  PIC 9(4).
+               10  BINL-MM    PIC 99.
+               10  BINL-DD    PIC 99.
+           05  BINL-RATE-PCT              PIC S9(11)V99 COMP-3.
+           05  BINL-REMARKS               PIC X(120).
+           05  BINL-RESERVE-AMOUNT        PIC S9(11)V99 COMP-3.
+           05  BINL-UPDATED-TS            PIC X(26).
+           05  BINL-CONTACT-EMAIL         PIC X(80).
+           05  BINL-VOYAGE-REF            PIC X(16).
+           05  BINL-TREATY-REF            PIC X(12).
+           05  BINL-PRIORITY              PIC S9(9) COMP.
+           05  BINL-PORT-OF-DISCHARGE     PIC X(5).
+           05  BINL-FILLER          PIC X(20).

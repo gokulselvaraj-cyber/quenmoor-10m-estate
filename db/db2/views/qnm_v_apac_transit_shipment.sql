@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_TRANSIT_SHIPMENT: read-only projection of apac transit shipment for the portal and reporting
+CREATE VIEW QNM.V_APAC_TRANSIT_SHIPMENT AS
+  SELECT t.SHIPMENT_NO,
+         t.TRANSIT_REF,
+         t.PORT_OF_LOADING,
+         t.SUM_INSURED,
+         t.NET_AMOUNT,
+         t.APPROVED_FLAG,
+         t.PORT_OF_DISCHARGE,
+         t.CANCELLED_FLAG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_TRANSIT_SHIPMENT t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_TRANSIT_SHIPMENT TO QNMREAD;

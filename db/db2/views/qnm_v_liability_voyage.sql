@@ -1,0 +1,16 @@
+-- View QNM.V_LIABILITY_VOYAGE: read-only projection of liability voyage for the portal and reporting
+CREATE VIEW QNM.V_LIABILITY_VOYAGE AS
+  SELECT t.VOYAGE_NO,
+         t.LIABILITY_REF,
+         t.CREATED_BY,
+         t.CONTAINER_COUNT,
+         t.LINE_COUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.CURRENCY_CODE,
+         t.BROKER_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.LIABILITY_VOYAGE t
+   WHERE t.VOYAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_LIABILITY_VOYAGE TO QNMREAD;

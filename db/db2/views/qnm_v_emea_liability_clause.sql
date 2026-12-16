@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_CLAUSE: read-only projection of emea liability clause for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_CLAUSE AS
+  SELECT t.CLAUSE_NO,
+         t.LIABILITY_REF,
+         t.SUM_INSURED,
+         t.CURRENCY_CODE,
+         t.GROSS_AMOUNT,
+         t.TAX_AMOUNT,
+         t.CREATED_TS,
+         t.STATUS_CODE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_CLAUSE t
+   WHERE t.CLAUSE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_CLAUSE TO QNMREAD;

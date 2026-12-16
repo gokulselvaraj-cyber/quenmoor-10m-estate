@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_TARIFF: read-only projection of apac project tariff for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_TARIFF AS
+  SELECT t.TARIFF_NO,
+         t.PROJECT_REF,
+         t.VESSEL_NAME,
+         t.CONTAINER_COUNT,
+         t.GROSS_WEIGHT_KG,
+         t.SETTLEMENT_DATE,
+         t.SUM_INSURED,
+         t.LINE_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_TARIFF t
+   WHERE t.TARIFF_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_TARIFF TO QNMREAD;

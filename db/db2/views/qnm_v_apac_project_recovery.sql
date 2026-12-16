@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_PROJECT_RECOVERY: read-only projection of apac project recovery for the portal and reporting
+CREATE VIEW QNM.V_APAC_PROJECT_RECOVERY AS
+  SELECT t.RECOVERY_NO,
+         t.PROJECT_REF,
+         t.GROSS_AMOUNT,
+         t.CANCELLED_FLAG,
+         t.SUM_INSURED,
+         t.NET_AMOUNT,
+         t.INSURED_NAME,
+         t.RESERVE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_PROJECT_RECOVERY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_PROJECT_RECOVERY TO QNMREAD;

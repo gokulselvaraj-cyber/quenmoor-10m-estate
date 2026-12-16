@@ -1,0 +1,16 @@
+-- View QNM.V_INLAND_ALLOCATION: read-only projection of inland allocation for the portal and reporting
+CREATE VIEW QNM.V_INLAND_ALLOCATION AS
+  SELECT t.ALLOCATION_NO,
+         t.INLAND_REF,
+         t.DEDUCTIBLE_AMOUNT,
+         t.LIEN_FLAG,
+         t.GROSS_WEIGHT_KG,
+         t.CANCELLED_FLAG,
+         t.NET_AMOUNT,
+         t.CONTAINER_COUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.INLAND_ALLOCATION t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_INLAND_ALLOCATION TO QNMREAD;

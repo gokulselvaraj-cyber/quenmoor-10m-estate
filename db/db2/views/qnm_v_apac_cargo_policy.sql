@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_POLICY: read-only projection of apac cargo policy for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_POLICY AS
+  SELECT t.POLICY_NO,
+         t.CARGO_REF,
+         t.CURRENCY_CODE,
+         t.EXPIRY_DATE,
+         t.CONTACT_EMAIL,
+         t.PRIORITY,
+         t.CANCELLED_FLAG,
+         t.QUANTITY,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_POLICY t
+   WHERE t.CANCELLED_FLAG <> 'Y'
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_POLICY TO QNMREAD;

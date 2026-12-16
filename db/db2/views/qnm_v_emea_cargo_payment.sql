@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_CARGO_PAYMENT: read-only projection of emea cargo payment for the portal and reporting
+CREATE VIEW QNM.V_EMEA_CARGO_PAYMENT AS
+  SELECT t.PAYMENT_NO,
+         t.CARGO_REF,
+         t.INSURED_NAME,
+         t.CURRENCY_CODE,
+         t.EXPIRY_DATE,
+         t.LIEN_FLAG,
+         t.DEDUCTIBLE_AMOUNT,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_CARGO_PAYMENT t
+   WHERE t.PAYMENT_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_CARGO_PAYMENT TO QNMREAD;

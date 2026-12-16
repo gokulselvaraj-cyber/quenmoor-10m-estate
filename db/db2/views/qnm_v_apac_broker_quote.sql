@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_BROKER_QUOTE: read-only projection of apac broker quote for the portal and reporting
+CREATE VIEW QNM.V_APAC_BROKER_QUOTE AS
+  SELECT t.QUOTE_NO,
+         t.BROKER_REF,
+         t.EFFECTIVE_DATE,
+         t.PORT_OF_LOADING,
+         t.TREATY_REF,
+         t.QUANTITY,
+         t.GROSS_AMOUNT,
+         t.GROSS_WEIGHT_KG,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_BROKER_QUOTE t
+   WHERE t.QUOTE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_BROKER_QUOTE TO QNMREAD;

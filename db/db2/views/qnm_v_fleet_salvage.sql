@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_SALVAGE: read-only projection of fleet salvage for the portal and reporting
+CREATE VIEW QNM.V_FLEET_SALVAGE AS
+  SELECT t.SALVAGE_NO,
+         t.FLEET_REF,
+         t.STATUS_CODE,
+         t.INSURED_NAME,
+         t.PORT_OF_DISCHARGE,
+         t.LIEN_FLAG,
+         t.PERIL_CODE,
+         t.VOYAGE_REF,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_SALVAGE t
+   WHERE t.SALVAGE_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_SALVAGE TO QNMREAD;

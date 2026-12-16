@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_CARGO_CESSION: read-only projection of apac cargo cession for the portal and reporting
+CREATE VIEW QNM.V_APAC_CARGO_CESSION AS
+  SELECT t.CESSION_NO,
+         t.CARGO_REF,
+         t.QUANTITY,
+         t.GROSS_WEIGHT_KG,
+         t.CONTACT_EMAIL,
+         t.LIEN_FLAG,
+         t.CONTAINER_COUNT,
+         t.PORT_OF_DISCHARGE,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_CARGO_CESSION t
+   WHERE t.CESSION_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_CARGO_CESSION TO QNMREAD;

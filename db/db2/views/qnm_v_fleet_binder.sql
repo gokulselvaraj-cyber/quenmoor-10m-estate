@@ -1,0 +1,16 @@
+-- View QNM.V_FLEET_BINDER: read-only projection of fleet binder for the portal and reporting
+CREATE VIEW QNM.V_FLEET_BINDER AS
+  SELECT t.BINDER_NO,
+         t.FLEET_REF,
+         t.QUANTITY,
+         t.SETTLEMENT_DATE,
+         t.SUM_INSURED,
+         t.BROKER_REF,
+         t.LINE_COUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.FLEET_BINDER t
+   WHERE t.BINDER_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_FLEET_BINDER TO QNMREAD;

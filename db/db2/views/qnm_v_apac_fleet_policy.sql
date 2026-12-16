@@ -1,0 +1,16 @@
+-- View QNM.V_APAC_FLEET_POLICY: read-only projection of apac fleet policy for the portal and reporting
+CREATE VIEW QNM.V_APAC_FLEET_POLICY AS
+  SELECT t.POLICY_NO,
+         t.FLEET_REF,
+         t.PORT_OF_LOADING,
+         t.VOYAGE_REF,
+         t.RESERVE_AMOUNT,
+         t.DEDUCTIBLE_AMOUNT,
+         t.PORT_OF_DISCHARGE,
+         t.REMARKS,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.APAC_FLEET_POLICY t
+   WHERE t.POLICY_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_APAC_FLEET_POLICY TO QNMREAD;

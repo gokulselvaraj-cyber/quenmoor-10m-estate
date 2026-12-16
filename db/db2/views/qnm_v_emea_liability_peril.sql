@@ -1,0 +1,16 @@
+-- View QNM.V_EMEA_LIABILITY_PERIL: read-only projection of emea liability peril for the portal and reporting
+CREATE VIEW QNM.V_EMEA_LIABILITY_PERIL AS
+  SELECT t.PERIL_NO,
+         t.LIABILITY_REF,
+         t.COUNTRY_CODE,
+         t.LINE_COUNT,
+         t.CARGO_CLASS,
+         t.PRIORITY,
+         t.CONTACT_EMAIL,
+         t.VESSEL_NAME,
+         CASE WHEN t.STATUS_CODE = 'C' THEN 'CLOSED' ELSE 'OPEN' END AS STATE_TEXT
+    FROM QNM.EMEA_LIABILITY_PERIL t
+   WHERE t.PERIL_NO IS NOT NULL
+;
+
+GRANT SELECT ON QNM.V_EMEA_LIABILITY_PERIL TO QNMREAD;
